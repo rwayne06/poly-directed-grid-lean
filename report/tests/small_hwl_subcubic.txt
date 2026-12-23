@@ -1,0 +1,18 @@
+== eq:Hwl-count (lines 3765-3769): symbolic check over the whole range w, l >= 1
+  8w^2l - k_H with w = 1+a, l = 1+b: 4 a^0 b^1 + 5 a^1 b^0 + 11 a^1 b^1 + 5 a^2 b^0 + 7 a^2 b^1
+  sympy cross-check: 7*a**2*b + 5*a**2 + 11*a*b + 5*a + 4*b
+  all coefficients nonnegative; equality only at w = l = 1; term-wise bounds hold; at l = 0
+  (excluded by the hypothesis) the bound fails, as it must: PASS
+== def:Hwl (3752-3763) and line 3765: counts for w, l in 1..5, all or random bijections
+  769 digraphs H_{w,l}: counts as in line 3765, k_H formula and bound (3769): PASS
+  (information: every choice of the bijections gives a digraph isomorphic to chi = identity)
+== lem:subcubic (lines 6224-6242)
+  3356 constructions (all H with <= 4 vertices, 600 random with 5..7, four assignments each):
+  digraph, |V|, |E| bounds, disjoint ends of added arcs, total degree <= 3: PASS
+  equality |V(H_3)| = 3k_H in 20 cases, |E(H_3)| = 3k_H in 20 cases (exactly the arcless H)
+== def:expansion (3742-3745) and lem:read-path (3773-3801): 2000 random H_{w,l}-expansions
+  instances per (w, l): [((1, 1), 174), ((1, 2), 174), ((1, 3), 165), ((1, 5), 171), ((2, 1), 163), ((2, 2), 168), ((2, 3), 171), ((2, 4), 154), ((3, 1), 164), ((3, 2), 177), ((3, 3), 168), ((4, 1), 151)] time 22s
+  every construction is a path of well-linked sets of width w and length l, good in U and in D: PASS
+
+checks: 67025, failures: 0, time 23s
+RESULT: PASS

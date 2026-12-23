@@ -1,0 +1,55 @@
+====================================================================================================
+Section 12: layout, good windows, slices (small analogues of the parameters)
+====================================================================================================
+
+--- Part A: def:layout and the facts stated after it ---
+[PASS] sec_stage2_slab.layout_cover (main.tex 7402): P+2 stretches of bg and P+1 spacers of s indices cover [1,(P+2)bg+(P+1)s] [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] def_layout (main.tex 7398): each stretch is partitioned consecutively into b windows of g = h_0 L indices [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] sec_stage2_slab.windows_disjoint (main.tex 7403): the windows are pairwise disjoint [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] sec_stage2_slab.window_vs_spacer (main.tex 7404): a window of T_t' lies below J_t iff t' <= t, above iff t' >= t+1 [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] def_layout (main.tex 7389-7391): a window = h_0 blocks of L; band = first ell indices, unused = last index [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] eq_stage2_bands (main.tex 7414-7417): u in band p, v in band p' > p of one window: f(u) <= f(v) - 2 [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] eq_stage2_bands (main.tex 7417): the gap 2 is attained for consecutive bands (the bound is exact) [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] sec_stage2_slab.bands_spaced (main.tex 7418): vertices in pairwise distinct bands of one window form a spaced set [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] sec_stage2_slab.layout_bounds (main.tex 7405): every spacer starts at or after index bg + 1 [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] eq_stage2_layout (main.tex 7407-7412): with (P+2)bg+(P+1)s < l' and bg >= 2r (boundary values): bands in [1,l'-1], spacers in [2r,l'-1] [1344 layouts, ell<=5, h_0<=4, b<=3, s<=7, P<=3]  -- all hold
+[PASS] def_layout (main.tex 7395-7397): max T_t + 1 = min J_t (general parameters, symbolic)  -- exact identity
+[PASS] def_layout (main.tex 7395-7397): max J_t + 1 = min T_{t+1} (general parameters, symbolic)  -- exact identity
+[PASS] def_layout (main.tex 7398): the b-th window ends at max T_t (general parameters, symbolic)  -- exact identity
+[PASS] def_layout (main.tex 7391): the unused index of block p is the index after band p (general parameters, symbolic)  -- exact identity
+[PASS] def_layout (main.tex 7390): the h_0-th block ends at the end of the window (general parameters, symbolic)  -- exact identity
+[PASS] sec_stage2_slab.layout_cover (main.tex 7402): max T_{P+1} = (P+2)bg + (P+1)s (general parameters, symbolic)  -- exact identity
+[PASS] eq_stage2_bands (main.tex 7414-7417): min(band p') - max(band p) = (p'-p) L - ell + 1 >= 2 for p' >= p+1 (general parameters, symbolic)  -- gap = -ell*p + ell*pp - ell - p + pp + 1; at p' = p+1: 2
+
+--- Part B: lem:good-windows, good windows on the expected sides, lem:ordered-middle (iii) ---
+[PASS] lem_good_windows.step_sides (main.tex 7501-7502): for m_t in J_t with m_t <= max J_t - 2, each window of an adjacent stretch is entirely <= m_t or >= m_t+3  -- all hold (exhaustive over small layouts and all admissible m_t)
+[PASS] lem_good_windows.step_sides (control) (main.tex 7476): control: m_t = max J_t - 1 would violate the step, so the condition m_t <= max J_t - 2 is used  -- J_0 = (4, 7), m = 6
+[PASS] lem_good_windows (main.tex 7496-7506): every stretch has at least b - 4r = 4m_1 good windows [1440 instances, r,m_1 in {1,2}, b = 4r+4m_1]  -- all hold; min over instances of (#good - 4m_1): middle stretches 0, end stretches 2; bound attained exactly in 647 middle stretches (end stretches reach b - 2r in 1877 cases)
+[PASS] sec_stage2_slab.good_window_sides (main.tex 7493): a good window lies in Bef(Omega^(t)) for every spacer J_t below it and outside it for every spacer above it  -- all hold
+[PASS] lem_ordered_middle.om_slab (main.tex 7573-7575): good windows of middle stretches lie in Slab; W_0 misses Bef(Omega*); W_circ lies in Bef(Omega_circ)  -- all hold
+
+--- Part C: lem:locate-cut, every-other selection (exhaustive) ---
+[PASS] lem_locate_cut.step_choose (main.tex 7190-7192): 2r+1 distinct indices <= m+1 (>= m+3): every other one gives a spaced set of size r+1; f(x) <= f(y)-2  -- 22930 pairs of index sets, r <= 3: all hold
+[PASS] lem_locate_cut.step_route (control) (main.tex 7143,7191): control: if (S2) counted clusters from m+2 on, a vertex at m+1 and one at m+2 would violate f(x) <= f(y)-2
+
+--- Part D: lem:slice-or-cycle on abstract chains of nested sets ---
+[PASS] def_slice.monotone (main.tex 7150-7151): (S1) at m gives (S1) at every m' <= m, and (S2) at m gives (S2) at every m' >= m [3000 random sets]  -- all hold
+    2026 chains accepted (1974 generated chains rejected because a member lacks the property of lem:locate-cut); 4620 intervals; case (S1 at q) 2726, splice case 1894 (several admissible Y in 1893)
+[PASS] lem_slice_or_cycle.step_q (main.tex 7206-7209): q' = q+(2r+1)ell+1 >= 2r; the empty cut has (S1) at q' and the full cut fails it  -- all hold
+[PASS] lem_slice_or_cycle.step_q (main.tex 7209): the first index i failing (S1) at q' satisfies i >= 1  -- all hold
+[PASS] lem_slice_or_cycle.step_case1 (main.tex 7211-7214): case 1: the largest m in [q,q'] with (S1) has m < q', fails (S1) at m+1, has (S2) at m  -- all hold
+[PASS] lem_slice_or_cycle.step_case2_Y (main.tex 7217): case 2: Omega_i has (S2) at q-1  -- all hold
+[PASS] lem_slice_or_cycle.step_case2_Y (main.tex 7218-7223): one of the 2r+1 intervals of ell indices of [q+2,q'] lies in Bef(Omega_i); Y in [1,l'-1], m in J, m <= max J - 2  -- all hold
+[PASS] lem_slice_or_cycle.step_splice_def (main.tex 7321-7324): Omega_{i-1} <= Omega^m <= Omega_i  -- all hold
+[PASS] lem_slice_or_cycle.step_splice_slice (main.tex 7328-7330): X(Omega^m) <= X(Omega_{i-1}) u X(Omega_i)  -- all hold
+[PASS] lem_slice_or_cycle.step_splice_slice (main.tex 7332-7334): the splice has (S1) and (S2) at m  -- all hold
+[PASS] lem_slice_or_cycle (main.tex 7201): m_t in J_t and m_t <= max J_t - 2  -- all hold
+[PASS] lem_slice_or_cycle.step_nesting (main.tex 7356): Omega_{i_t - 1} <= Omega^(t) <= Omega_{i_t}  -- all hold
+[PASS] lem_slice_or_cycle.step_nesting (main.tex 7357): i_t is non-increasing in t  -- all hold
+[PASS] lem_slice_or_cycle.step_nesting (main.tex 7358-7369): Omega^(0) >= Omega^(1) >= ... >= Omega^(d)  -- all hold
+    consecutive pairs of slices by the case of the nesting proof: {'i_t = i_t+1, cut/splice': 66, 'i_t = i_t+1, splice/splice': 961, 'i_t > i_t+1': 1567}
+[PASS] lem_slice_or_cycle.step_nesting (coverage) (main.tex 7358-7369): the cases i_t > i_t+1, and i_t = i_t+1 with Omega^(t) = Omega_i or a splice, all occur; with i_t = i_t+1 the slice for J_t+1 is always a splice  -- {'i_t = i_t+1, cut/splice': 66, 'i_t = i_t+1, splice/splice': 961, 'i_t > i_t+1': 1567}
+[PASS] lem_slice_or_cycle (coverage) (main.tex 7211-7224): both cases of the proof and several admissible Y occur in the sample  -- case 1: 2726, case 2: 1894, several Y: 1893
+
+====================================================================================================
+SUMMARY: 39 checks, 39 PASS, 0 FAIL

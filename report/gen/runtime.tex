@@ -1,0 +1,301 @@
+% Section "Running time" (written by hand). Lean names link to their statements.
+The paper bounds the running times of three algorithms, all in Section~15: in
+\texttt{thm:long-cycle-algorithm}, which finds
+$k$ pairwise disjoint cycles of length at least $\ell$, or reports that there are none, in time
+$\mathcal{O}(n^{c(k\ell+p(r))})$ with an exponent bounded by a polynomial in $k+\ell$ (the sentence of
+the introduction at line 352 restates it), and in the two algorithms that its proof uses, the width
+test of \texttt{prop:clms-width-test} (time $2^{\mathcal{O}(q\log q)}n^{\mathcal{O}(1)}$, from [CLMS22,
+Theorem~2.19]) and the linkage algorithm of \texttt{prop:jrst-linkage} (time
+$\mathcal{O}(n^{4k+12w+23}+n^{c_0})$, from [Johnson2001, (4.8)] with (4.4), (4.6), (4.7), and [CLMS22,
+Theorem~2.19]). The other mentions of running times in the paper concern the literature (for instance,
+line 3892 on [CLMS22, Theorem~2.17], and the algorithms cited in Section~15) and are not formalized.
+
+\textbf{The time bounds themselves are not formalized.} Lean has no standard model of computation: no
+statement of the formalization says that an algorithm runs within a time bound, and the time bounds of
+the cited algorithms are not assumptions of any proof. Everything else is stated and proved in Lean:
+what each algorithm outputs, why its output is correct, the counts of steps that the paper states, and
+the arithmetic of the exponents (Section~\ref{sec:time-lean}). The cost of every step was checked by
+the review instead (Section~\ref{sec:time-review}). Section~\ref{sec:time-points} records what the
+output-only model leaves out.
+
+\subsection{What is proved in Lean}\label{sec:time-lean}
+
+\paragraph{The cited algorithms, through their outputs.} A cited algorithm enters the formalization as
+a specification of what it outputs, without its running time.
+\begin{itemize}
+\item \emph{The width test.} A width test is a pair of functions: a predicate
+  \texttt{reportsHaven D q} (``the test reports a haven of order $q$ in $D$'') and a function
+  \texttt{decomp D q = (Y, Θ, Ω)} (``the arboreal decomposition that the test produces'').
+  \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} requires, for every digraph $D$ with a vertex and every $q\ge1$, that a
+  reported haven exists, and that, when no haven is reported, \texttt{decomp D q} is an arboreal
+  decomposition of $D$ of width at most $3q-2$ (an integer, so that $3q-2$ is not truncated). The
+  paper's restatement \hyperref[lean-Paper.Statements.prop-clms-width-test]{\texttt{prop\_\allowbreak{}clms\_\allowbreak{}width\_\allowbreak{}test}} (every digraph with a vertex has a haven of order $q$
+  or an arboreal decomposition of width at most $3q-2$) is proved from the cited result
+  \hyperref[lean-Paper.Cited.CLMS22-thm-2-19]{\texttt{CLMS22\_\allowbreak{}thm\_\allowbreak{}2\_\allowbreak{}19}}, stated with the notions of [CLMS22], through the translation of line 10197
+  (\hyperref[lean-Paper.Statements.sec-algorithms.clms-havens]{\texttt{sec\_\allowbreak{}algorithms.\allowbreak{}clms\_\allowbreak{}havens}}, \hyperref[lean-Paper.Statements.rem-clms.arboreal-iff]{\texttt{rem\_\allowbreak{}clms.\allowbreak{}arboreal\_\allowbreak{}iff}}, \hyperref[lean-Paper.Statements.rem-clms.width-eq]{\texttt{rem\_\allowbreak{}clms.\allowbreak{}width\_\allowbreak{}eq}}). This
+  specification has content: it is the cited theorem without its running time. A width test exists by
+  \hyperref[lean-Paper.Statements.prop-clms-width-test]{\texttt{prop\_\allowbreak{}clms\_\allowbreak{}width\_\allowbreak{}test}}.
+\item \emph{The linkage algorithm.} \hyperref[lean-Paper.Defs.IsLinkageAnswer]{\texttt{IsLinkageAnswer}} specifies an answer function
+  \texttt{ans D Y Θ Ω x y}: for every arboreal decomposition $(Y,\Theta,\Omega)$ of $D$ of width at
+  most $w$ and all vertices $x_i,y_i$ of $D$, it answers \texttt{true} exactly when $D$ has pairwise
+  disjoint paths $Q_1,\dots,Q_k$ with $Q_i$ from $x_i$ to $y_i$ (\hyperref[lean-Paper.Defs.HasPrescribedLinkage]{\texttt{HasPrescribedLinkage}}). The
+  statement \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} is the existence of such a function for all $k\ge1$ and $w\ge0$,
+  written out (\texttt{Paper.Checks.Algorithms} checks the equivalence by \texttt{Iff.rfl}). Its proof
+  follows the derivation of lines 10220--10224 from the cited result \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}}, the output
+  of [Johnson2001, (4.8)], stated for every decomposition, as in its source: the answer runs the width
+  test with $q=w+2$ (\hyperref[lean-Paper.Statements.prop-jrst-linkage.step-nonempty]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}nonempty}}, \hyperref[lean-Paper.Statements.prop-jrst-linkage.step-no-haven]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}no\_\allowbreak{}haven}},
+  \hyperref[lean-Paper.Statements.prop-jrst-linkage.step-width]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}width}}) and answers with (4.8) for $w'=3w+5$
+  (\hyperref[lean-Paper.Statements.prop-jrst-linkage.step-exponent]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}exponent}}) and $M=\{1,\dots,n\}$
+  (\hyperref[lean-Paper.Statements.prop-jrst-linkage.step-problem-inclusion]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}problem\_\allowbreak{}inclusion}}) on the decomposition produced, which is a
+  decomposition in the sense of [Johnson2001] by \hyperref[lean-Paper.Statements.sec-main-patterns.decomp-compat]{\texttt{sec\_\allowbreak{}main\_\allowbreak{}patterns.\allowbreak{}decomp\_\allowbreak{}compat}}.
+\end{itemize}
+
+\paragraph{The algorithm for long cycles.} \hyperref[lean-Paper.Defs.LongCycleDecision]{\texttt{LongCycleDecision}} is the answer of the decision
+algorithm of the proof (lines 10247--10266), for a width test \texttt{(reportsHaven, decomp)} and a
+linkage algorithm \texttt{ans}: it answers yes on $D$ if and only if some family $P$ of $k$ pairwise
+disjoint paths with exactly $\ell$ vertices (\hyperref[lean-Paper.Defs.IsPathFamily]{\texttt{IsPathFamily}}), with ends $s_i$ and $t_i$, leads to a
+yes answer, that is, the width test reports a haven of order $b+1$ in the digraph $D'$ obtained by
+deleting the inner vertices of the paths (\hyperref[lean-Paper.Defs.familyResidual]{\texttt{familyResidual}}), or \texttt{ans}, applied to $D'$, to
+the decomposition \texttt{decomp D' (b+1)} that the width test produced and to the terminals $t_i$
+(sources) and $s_i$ (sinks), answers \texttt{true}. \hyperref[lean-Paper.Defs.selfReduce]{\texttt{selfReduce}} is the recovery of the cycles by
+deletions of arcs (lines 10270--10275). With $r=\max\{2,k,\lceil\ell/2\rceil\}$ (\hyperref[lean-Paper.Defs.longCycleR]{\texttt{longCycleR}}) and
+$b=p(r)$, the statement \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm}} says, for all $k\ge1$, $\ell\ge2$ and every type
+of vertices:
+\begin{enumerate}
+\item a width test and a linkage algorithm for $k$ pairs and width $3b+1$ exist;
+\item for every width test and every such linkage algorithm, the decision answers yes on $D$ exactly
+  when $D$ contains $k$ pairwise disjoint cycles of length at least $\ell$ (``or correctly reports that
+  no such family exists'');
+\item after a yes answer, for every list of the arcs of $D$, each once, the final digraph of the
+  self-reduction is a subgraph of $D$ whose arcs are exactly those of a family of $k$ pairwise disjoint
+  cycles of $D$ of length at least $\ell$ (``finds'');
+\item for every $c\ge0$ there is a polynomial $Q$ with real coefficients such that
+  $c(k\ell+p(r))\le Q(k+\ell)$ for all $k\ge1$ and $\ell\ge2$ (``In particular, the exponent is bounded
+  by a polynomial in $k+\ell$'').
+\end{enumerate}
+The correctness of the decision is \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decision-correct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decision\_\allowbreak{}correct}}, proved from
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-haven-branch]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}haven\_\allowbreak{}branch}} (itself from
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-dtw-Dprime]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}dtw\_\allowbreak{}Dprime}}, \texttt{thm:grid-main},
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-minor-of-subgraph]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}minor\_\allowbreak{}of\_\allowbreak{}subgraph}}, \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-grid-cycles]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}grid\_\allowbreak{}cycles}}
+and \texttt{lem:butterfly-cycles}), \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-yes-correct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}yes\_\allowbreak{}correct}},
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-no-correct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}no\_\allowbreak{}correct}}, and the two steps that show that the input given to the
+linkage algorithm meets the hypotheses of its specification,
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-Dprime-verts]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}Dprime\_\allowbreak{}verts}} and \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decomp-width]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decomp\_\allowbreak{}width}}.
+The recovery rests on \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-monotone]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}monotone}},
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-minimal]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}minimal}} and \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-read-cycles]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}read\_\allowbreak{}cycles}}.
+
+\paragraph{Counts of steps and arithmetic of the exponents.} Every count and every computation with
+exponents that the paper states in Section~15 is a claim with a statement and a proof of its own; the
+table lists them (lines of \texttt{paper/main.tex}; $n=|V(D)|$, $r$ and $b=p(r)$ as above, $c_0\le c_1$
+and $c_2$ real constants).
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}P{0.35}P{0.12}P{0.49}@{}}
+\toprule
+\textbf{Statement} & \textbf{Lines} & \textbf{What it states} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\hyperref[lean-Paper.Statements.prop-jrst-linkage.step-jrst-bound]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}jrst\_\allowbreak{}bound}} & 10220--10221 & the exponents of (4.6) and (4.7) give
+$\alpha=4(k+w')+2$, and (4.4) gives $\alpha+1=4k+4w'+3$ \\
+\hyperref[lean-Paper.Statements.prop-jrst-linkage.step-exponent]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}exponent}} & 10224 & width $3w+4=w'-1$ for $w'=3w+5$, and
+$4k+4(3w+5)+3=4k+12w+23$ \\
+\hyperref[lean-Paper.Statements.par-jrst-correctness.exponent]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}exponent}} & 10385--10386 & $4k+4w+7$ for width $w$, $4k+12w+23$ for width
+$3w+4$, and $4k+12w+23\le23(k+w+1)$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-b-pos]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}b\_\allowbreak{}pos}} & 10245--10246 & $r\ge2$ and $p(r)>0$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-enum-count]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}enum\_\allowbreak{}count}} & 10247--10249 & the families of $k$ pairwise disjoint
+paths with $\ell$ vertices form a finite set with at most $n^{k\ell}$ elements \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-ends-distinct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}ends\_\allowbreak{}distinct}} & 10250 & $s_i\ne t_i$, since $\ell\ge2$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-remark-direct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}remark\_\allowbreak{}direct}} & 10258 & running (4.8) directly, with $w'=3b+2$:
+$4k+4(3b+2)+3=4k+12b+11\le4k+36b+35$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-cost-per-family]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}cost\_\allowbreak{}per\_\allowbreak{}family}} & 10268 & $4k+12(3b+1)+23=4k+36b+35$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decision-time]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decision\_\allowbreak{}time}} & 10269 &
+$n^{k\ell}(n^{c_1}+n^{4k+36b+35}+n^{c_0})\le3n^{k\ell+c_1+4k+36b+35}$ for $n\ge1$, $0\le c_1$; and for
+every $c_1\ge0$ some $c_2$, depending only on $c_1$, satisfies
+$k\ell+c_1+4k+36b+35\le c_2(k\ell+b)$ for all $k\ge1$, $\ell\ge2$, $b\ge1$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-calls]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}calls}} & 10276 & $|E(D)|+1\le n^2$ calls of the decision algorithm
+for $n\ge1$ (no loops, no parallel arcs) \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-total]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}total}} & 10277 & $n^2\,n^{c_2m}+n^2\le2n^{(c_2+1)m}$ for $n\ge1$,
+$c_2\ge0$ and $m=k\ell+b\ge2$ \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-poly-exponent]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}poly\_\allowbreak{}exponent}} & 10279--10281 & $2\le r\le k+\ell$,
+$k\ell\le(k+\ell)^2$, and $p(r)\le Cr^d\le C(k+\ell)^d$ for every rational polynomial that agrees with
+$p$ on the integers at least $2$, with $d$ its degree and $C$ the sum of the absolute values of its
+coefficients \\
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm}}, last part & 10241 & for every $c\ge0$ some real polynomial $Q$
+satisfies $c(k\ell+p(r))\le Q(k+\ell)$ \\
+\hyperref[lean-Paper.Statements.sec-algorithms.cycle-packing-l2]{\texttt{sec\_\allowbreak{}algorithms.\allowbreak{}cycle\_\allowbreak{}packing\_\allowbreak{}l2}} & 10284--10285 & for $\ell=2$ the problem is directed cycle
+packing, and the exponent $c(2k+p(r))$ is bounded by a polynomial in $k$ \\
+\hyperref[lean-Paper.Statements.sec-intro.long-cycle-width]{\texttt{sec\_\allowbreak{}intro.\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}width}} & 356 & the width $3p(r)+1$ of the decomposition is bounded by a
+polynomial in $k+\ell$ \\
+\end{longtable}}
+
+These claims are hypotheses of the proofs in which the paper states them. Since the time bound is not
+formalized, the proof of \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm}} does not use
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-enum-count]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}enum\_\allowbreak{}count}}, \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-cost-per-family]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}cost\_\allowbreak{}per\_\allowbreak{}family}},
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decision-time]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decision\_\allowbreak{}time}}, \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-calls]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}calls}} and
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-total]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}total}} (nor \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-b-pos]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}b\_\allowbreak{}pos}}, which the
+correctness reaches through \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-haven-branch]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}haven\_\allowbreak{}branch}}), and the proof of
+\hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} does not use \hyperref[lean-Paper.Statements.prop-jrst-linkage.step-jrst-bound]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage.\allowbreak{}step\_\allowbreak{}jrst\_\allowbreak{}bound}}; the audit reports them as
+unused hypotheses, explained in Section~\ref{sec:structure}. By computation,
+\texttt{tools/params\_algorithms.py} checks the same arithmetic symbolically and exhaustively for
+$k,\ell\le1500$, and the bound $n^{k\ell}$ on the number of families by enumeration on 400 random
+digraphs with at most 7 vertices (output \texttt{report/tests/params\_algorithms.txt},
+Section~\ref{sec:tests}). \texttt{Paper.Checks.Algorithms} shows that the specifications can be met: a
+width test on the vertex type \texttt{Bool} (\texttt{isWidthTestOutcome\_bool}), an answer function
+that decides the condition non-constructively (\texttt{ansDecide}, \texttt{isLinkageAnswer\_decide}),
+and the decision on the cycle of length~2.
+
+\subsection{What was reviewed}\label{sec:time-review}
+The cost of every step was examined by attack~7 of the hostile review (Section~\ref{sec:review}), the
+attack on running times, in the first round, and again, on what it had changed, in the second round,
+each time by an independent reviewer who had not written the formalization.
+
+\paragraph{First round.} The review read lines 10174--10387 of the paper, the introduction
+(lines 300--358) and lines 3890--3908, which contain \texttt{rem:clms}, and checked the sources line by line:
+[Johnson2001], statement (3.3) (pp.~146--147), statements (4.1)--(4.8) (pp.~147--151) and the
+paragraph after (4.8); [CLMS22], Theorem~2.17, Lemma~2.18, Theorem~2.19 and the proof of Theorem~2.17
+(pp.~13--24); and the addendum [JRSTadd]. Its conclusions on the costs:
+\begin{itemize}
+\item (4.6) gives $\mathcal{O}(N^{4(k+w)+2})$ and (4.7) gives $\mathcal{O}((|A|+1)^{4(k+w)+1})$;
+  (4.4) processes at most $n$ nodes at cost $\mathcal{O}(n^{\alpha})$ each, so its bound is
+  $\mathcal{O}(n^{\alpha+1})$ with $\alpha=4(k+w')+2$. This gives $n^{4k+4w'+3}$, hence $n^{4k+4w+7}$
+  for width $w$ and $n^{4k+12w+23}$ for $w'=3w+5$, as the paper states.
+\item The factor $n^{\mathcal{O}(1)}$ of [CLMS22, Theorem~2.19] has an absolute exponent (its
+  subroutine for vertex cuts runs in time $\mathcal{O}(4^s s\,n^4)$, and there are at most $n$
+  iterations), so $c_0$ and $c_1$ are absolute constants.
+\item In the proof of \texttt{thm:long-cycle-algorithm}: there are at most $n^{k\ell}$ families; the
+  cost per family is $n^{c_1}+n^{4k+36b+35}+n^{c_0}$; $c_2=c_1+71$ suffices, since $k\le k\ell/2$ and
+  $b\ge1$ (the Lean proof of \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decision-time]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decision\_\allowbreak{}time}} takes $c_2=c_1+74$);
+  there are at most $|E(D)|+1\le n^2$ calls of the decision algorithm (no loops, no parallel arcs);
+  $c=c_2+1$ suffices, since $k\ell+b\ge2$; and $p(r)\le Cr^d\le C(k+\ell)^d$.
+\item The decomposition produced by the width test has non-empty bags, hence at most $n$ nodes, as the
+  count of (4.4) requires; the paper's argument that it has the required property of
+  \texttt{par:jrst-correctness} was derived again from the sources.
+\end{itemize}
+On the Lean side, the review compared every statement of the table with the paper, checked the order
+of the quantifiers ($c_2$ depends only on $c_1$, and $Q$ only on $c$) and the absence of junk values (no
+truncated subtraction and no real power at $n=0$ intervenes, since $n\ge1$ throughout), and checked the
+running times and pages quoted in the cited statements. It found no error in a statement and no
+unjustified cost, and raised two structural points and two minor ones.
+\begin{enumerate}
+\item The dependency graph of the algorithm for long cycles did not contain the linkage algorithm: the
+  decision used the condition \texttt{HasPrescribedLinkage D' t s} itself where the paper runs the
+  algorithm of \texttt{prop:jrst-linkage} on the decomposition produced by the width test
+  (lines 10256--10257), so that \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} and
+  \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decomp-width]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decomp\_\allowbreak{}width}} were hypotheses of no proof. \emph{Resolution:} the
+  model was changed (the changes to the frozen files are listed in Section~\ref{sec:frozen-changes}).
+  \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} names the decomposition that the test produces, the new definition
+  \hyperref[lean-Paper.Defs.IsLinkageAnswer]{\texttt{IsLinkageAnswer}} specifies the linkage algorithm, \hyperref[lean-Paper.Defs.LongCycleDecision]{\texttt{LongCycleDecision}} calls the answer
+  function on that decomposition, \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decision-correct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decision\_\allowbreak{}correct}} takes
+  \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-decomp-width]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}decomp\_\allowbreak{}width}} and \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-Dprime-verts]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}Dprime\_\allowbreak{}verts}},
+  \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm}} takes \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}}, and the composed theorem
+  \texttt{Paper.Main.thm\_long\_cycle\_algorithm} now rests on the cited \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}}. The
+  steps that serve only the running time are hypotheses of the proofs in which the paper states them,
+  unused.
+\item The formal linkage algorithm is not the algorithm whose time the paper bounds: the bound holds
+  because (4.8) runs on a decomposition with the required property (lines 10221 and 10376--10386),
+  whereas \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} does not carry the property, and the proof of \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}}
+  passes to (4.8) an arbitrary decomposition of width at most $3w+4$. The review classified this as a
+  matter of documentation: no statement is affected, since the time bound is not formalized and
+  \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}} is stated, as in its source, for every decomposition, and building the property
+  into the model would make it stronger than \texttt{prop:clms-width-test} and [CLMS22,
+  Theorem~2.19] (the paper notes at line 10383 that the property does not follow from the statement of
+  [CLMS22, Theorem~2.17]). The review checked against the proof of [CLMS22, Theorem~2.17]
+  (pp.~22--23) that its construction is the one that the paper describes (lines 10305--10309) and that
+  \hyperref[lean-Paper.Defs.WidthTestBuilds]{\texttt{WidthTestBuilds}} formalizes, and that the proof of [CLMS22, Theorem~2.19] (p.~24) returns this
+  decomposition unchanged, so that the paper's cost is supported. \emph{Resolution:} documented in the
+  docstrings of \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} and \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}}, and in
+  Section~\ref{sec:time-points}.
+\item (Minor.) Read literally, the recursion of [Johnson2001] on itineraries has no base case for the
+  empty linkage (itineraries are defined for $1\le l\le|S|$, and the proof of (4.6) takes
+  $1\le l_1\le|A|$), so ``the analysis of [Johnson2001] applies as written'' (line 10384) needs the
+  convention $f(0,())=1$, with $l_1=0$ allowed; no exponent changes. \emph{Resolution:} recorded in the
+  docstring of \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}}.
+\item (Minor.) The claim of the introduction at line 356, that the width of the decomposition is
+  bounded by a polynomial in $k+\ell$, had no statement. \emph{Resolution:} new statement
+  \hyperref[lean-Paper.Statements.sec-intro.long-cycle-width]{\texttt{sec\_\allowbreak{}intro.\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}width}}.
+\end{enumerate}
+
+\paragraph{Second round.} The review checked the changed model against the paper:
+\hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} against lines 10193--10195; \hyperref[lean-Paper.Defs.IsLinkageAnswer]{\texttt{IsLinkageAnswer}} as the output
+specification of \texttt{prop:jrst-linkage}; \hyperref[lean-Paper.Defs.LongCycleDecision]{\texttt{LongCycleDecision}} as the algorithm of
+lines 10247--10262, with the linkage algorithm run on the decomposition of the width test and the
+terminals $t_i$, $s_i$; the entry of the correctness through the outputs; and the proof of
+\hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} against lines 10220--10224. It checked the bound of (4.4)--(4.7) again in the
+source (published version, pp.~148--151), every exponent and count of the table again by hand, the cost
+per family and the bound $|V(D')|\le n$, and the new statements
+\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-dtw-Dprime]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}dtw\_\allowbreak{}Dprime}}, \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-minor-of-subgraph]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}minor\_\allowbreak{}of\_\allowbreak{}subgraph}},
+\hyperref[lean-Paper.Statements.par-jrst-correctness.step-cover]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}step\_\allowbreak{}cover}} and \hyperref[lean-Paper.Statements.sec-algorithms.clms-havens]{\texttt{sec\_\allowbreak{}algorithms.\allowbreak{}clms\_\allowbreak{}havens}}. It raised one error and
+one minor point.
+\begin{enumerate}
+\item Line 10221 invokes the end of the section (``As we explain at the end of this section, this
+  analysis needs a property that the decompositions produced by the width test of
+  \texttt{prop:clms-width-test} have, and so our algorithm first replaces the given decomposition by
+  such a decomposition''), but the proof of \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} did not take
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.width-test-property]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}width\_\allowbreak{}test\_\allowbreak{}property}}, nor did that of
+  \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-remark-direct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}remark\_\allowbreak{}direct}} for the remark at line 10258 (``see the end of this
+  section''). \emph{Resolution:} \hyperref[lean-Paper.Statements.par-jrst-correctness.width-test-property]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}width\_\allowbreak{}test\_\allowbreak{}property}} is a hypothesis of both
+  proofs (unused, Section~\ref{sec:structure}), and the docstrings say that the property concerns the
+  correctness and the running time of the algorithm of [Johnson2001, (4.4)] as written, not the
+  running time alone, as an earlier docstring said.
+\item (Minor.) A helper lemma of \texttt{Paper.Lib} concluded the assertion of line 10254 (a
+  cylindrical grid of order $k$ has $k$ disjoint cycles of length $2k$) for any data of a cylindrical
+  grid with distinct vertices. \emph{Resolution:} documented: the lemma only unpacks
+  \texttt{def:cyl-grid}, and the distinctness of the vertices is the claim
+  \hyperref[lean-Paper.Statements.sec-prelim-grid.vertices-distinct]{\texttt{sec\_\allowbreak{}prelim\_\allowbreak{}grid.\allowbreak{}vertices\_\allowbreak{}distinct}}, a hypothesis of the proofs of the two steps that use the
+  lemma (\hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-grid-cycles]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}grid\_\allowbreak{}cycles}} and \hyperref[lean-Paper.Statements.cor-younger.step-grid-cycles]{\texttt{cor\_\allowbreak{}younger.\allowbreak{}step\_\allowbreak{}grid\_\allowbreak{}cycles}}).
+\end{enumerate}
+
+\subsection{Documented points}\label{sec:time-points}
+\begin{enumerate}
+\item \emph{The required property of the width test's decompositions.} The algorithm of [Johnson2001,
+  (4.4)] needs a numbering of the arcs leaving each vertex of the arborescence and the disjointness of
+  the sets $S_i$ from $\Theta^y$ (lines 10313--10317); both hold when every $S_i$ is the vertex set of
+  a strong component of $D-\Theta^y$ (\hyperref[lean-Paper.Defs.HasComponentProperty]{\texttt{HasComponentProperty}};
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.numbering-exists]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}numbering\_\allowbreak{}exists}}, \hyperref[lean-Paper.Statements.par-jrst-correctness.sc-normal-iff-component]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}sc\_\allowbreak{}normal\_\allowbreak{}iff\_\allowbreak{}component}}).
+  The paper proves that the decompositions built by the width test have this property
+  (lines 10376--10382), and this is proved in Lean for the construction that it describes:
+  \hyperref[lean-Paper.Defs.WidthTestBuilds]{\texttt{WidthTestBuilds}} contains the trivial decomposition and every refinement of a leaf
+  (\hyperref[lean-Paper.Defs.IsRefinement]{\texttt{IsRefinement}}, \hyperref[lean-Paper.Defs.IsWidthTestStep]{\texttt{IsWidthTestStep}}) of a triple already built, with a parameter $m$ for the
+  threshold ``too large'', which the paper does not specify;
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.width-test-property]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}width\_\allowbreak{}test\_\allowbreak{}property}} states that every triple built at which the test
+  stops has the property, and its proof follows lines 10377--10382
+  (\hyperref[lean-Paper.Statements.par-jrst-correctness.refinement-is-decomp]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}refinement\_\allowbreak{}is\_\allowbreak{}decomp}}, \hyperref[lean-Paper.Statements.par-jrst-correctness.step-cover]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}step\_\allowbreak{}cover}},
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.step-theta-y]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}step\_\allowbreak{}theta\_\allowbreak{}y}}, \hyperref[lean-Paper.Statements.par-jrst-correctness.step-B-component]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}step\_\allowbreak{}B\_\allowbreak{}component}},
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.step-later-iterations]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}step\_\allowbreak{}later\_\allowbreak{}iterations}}). The negative statements are proved as well: an arboreal
+  decomposition need not have the property (\hyperref[lean-Paper.Statements.par-jrst-correctness.general-fail]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}general\_\allowbreak{}fail}}), a
+  predecomposition of [JRSTadd] need not admit the numbering
+  (\hyperref[lean-Paper.Statements.par-jrst-correctness.predecomp-insufficient]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}predecomp\_\allowbreak{}insufficient}}), and the
+  decomposition of \texttt{fig:jrst-example} is nice, of width~2, and has no numbering as required
+  (\hyperref[lean-Paper.Statements.fig-jrst-example.decomp]{\texttt{fig\_\allowbreak{}jrst\_\allowbreak{}example.\allowbreak{}decomp}}, \hyperref[lean-Paper.Statements.fig-jrst-example.nice]{\texttt{fig\_\allowbreak{}jrst\_\allowbreak{}example.\allowbreak{}nice}}, \hyperref[lean-Paper.Statements.fig-jrst-example.no-numbering]{\texttt{fig\_\allowbreak{}jrst\_\allowbreak{}example.\allowbreak{}no\_\allowbreak{}numbering}},
+  \hyperref[lean-Paper.Statements.par-jrst-correctness.not-from-nice]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}not\_\allowbreak{}from\_\allowbreak{}nice}}).
+
+  The property is not part of the output-only model of the width test. \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}} says
+  nothing about how the decomposition is built, and no statement relates it to \hyperref[lean-Paper.Defs.WidthTestBuilds]{\texttt{WidthTestBuilds}};
+  so \hyperref[lean-Paper.Statements.par-jrst-correctness.width-test-property]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}width\_\allowbreak{}test\_\allowbreak{}property}} says nothing about the decomposition of a width
+  test that satisfies \hyperref[lean-Paper.Defs.IsWidthTestOutcome]{\texttt{IsWidthTestOutcome}}. In this model the property plays no role: the linkage
+  algorithm is any correct answer function (\hyperref[lean-Paper.Defs.IsLinkageAnswer]{\texttt{IsLinkageAnswer}}, and \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}} for every
+  decomposition), whose answer is correct on every decomposition, with or without the property. The
+  claim is a hypothesis, unused, of the proofs of \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}} and
+  \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm.step-remark-direct]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm.\allowbreak{}step\_\allowbreak{}remark\_\allowbreak{}direct}}, because lines 10221 and 10258 invoke it. Its
+  proof uses \hyperref[lean-Paper.Statements.par-jrst-correctness.refinement-is-decomp]{\texttt{par\_\allowbreak{}jrst\_\allowbreak{}correctness.\allowbreak{}refinement\_\allowbreak{}is\_\allowbreak{}decomp}}, for which the paper gives no argument (it
+  attributes the construction to the proof of [CLMS22, Theorem~2.17]); the hypotheses of its Lean proof
+  are an argument of the formalization, modelled on that proof.
+\item \emph{\texttt{prop:jrst-linkage} without its time bound.} The output specification of the
+  linkage algorithm is met by a non-constructive decision of the condition (\texttt{ansDecide} in
+  \texttt{Paper.Checks.Algorithms}). Without its time bound, the statement \hyperref[lean-Paper.Statements.prop-jrst-linkage]{\texttt{prop\_\allowbreak{}jrst\_\allowbreak{}linkage}}
+  therefore has no content beyond its steps, and the cited \hyperref[lean-Paper.Cited.Johnson2001-4-8]{\texttt{Johnson2001\_\allowbreak{}4\_\allowbreak{}8}}, as a hypothesis, no
+  content beyond the definition of the problem: all the content of the proposition lies in its running
+  time, which is not formalized. What the formalization establishes about it is the paper's derivation,
+  in the steps \texttt{prop\_jrst\_linkage.step\_*} (the table above and
+  Section~\ref{sec:time-lean}). For the same reason, part~1 of \hyperref[lean-Paper.Statements.thm-long-cycle-algorithm]{\texttt{thm\_\allowbreak{}long\_\allowbreak{}cycle\_\allowbreak{}algorithm}} is
+  immediate for the linkage algorithm; the content of the theorem without its time bound is that the
+  decision and the recovery are correct for every width test and every linkage algorithm with the
+  specified outputs, and that the exponent is bounded by a polynomial in $k+\ell$.
+\item \emph{Constants.} In the paper, $c_0$, $c_1$, $c_2$ and $c$ are absolute constants, and the
+  constant factors depend on $k$ and $\ell$. In the statements of the arithmetic, the constants are
+  real numbers quantified as in the paper's sentences ($c_2$ exists for each $c_1\ge0$ and depends on
+  nothing else, $Q$ exists for each $c\ge0$). That $c_0$ and $c_1$ do not depend on $k$ and $\ell$ is a
+  property of the running times of the cited algorithms, which was checked by the review only.
+\end{enumerate}

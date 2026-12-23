@@ -1,0 +1,80 @@
+tools/time_chain_of_cuts.py: Computational tests for Section 4.2 (sec:time-cuts) of paper/main.tex, second part.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+fig:separator-cut (lines 4281-4343, caption 4334-4341)
+  R is a linkage with the three rows, G has four arcs                                  PASS
+  R is G-minimal                                                                       PASS
+  e=(u,v) is an arc of R_1 and not of G                                                PASS
+  S is an st(R)-en(R)-separator in Gamma-e                                             PASS
+  S has one vertex on each row other than R_e                                          PASS
+  Z (reachable from st(R)\S in Gamma-e-S) is the shaded set                            PASS
+  every row R meets Z in the vertices that precede x_R (x_{R1}=v)                      PASS
+  apart from e, every arc of Gamma leaving Z ends in S                                 PASS
+  (h,g) is an arc of G that enters Z                                                   PASS
+  Omega is a cut                                                                       PASS
+  Bef(Omega) = Z and X(Omega) = S                                                      PASS
+  Omega contains u+ but not v-                                                         PASS
+  all of Gamma is drawn: 16 vertices, 13 row arcs and 4 arcs of G                      PASS
+fig:residual-cycle (lines 4396-4474, caption 4462-4472)
+  e=(u,v) is not an arc of G                                                           PASS
+  Gamma-e contains no u-v-path                                                         PASS
+  u+,z-,y+,y-,x+,v- is a path of N with arc types (N4),(N2),(N1),(N2),(N4)             PASS
+  (v-,u+) is an arc of type (N2), closing a cycle                                      PASS
+  the cycle follows G forward on (u,z),(x,v) and the rows backward on e,(x,y),(y,z)    PASS
+  exchanging removes e,(x,y),(y,z), frees y, adds (u,z),(x,v)                          PASS
+  the exchange along the cycle gives exactly {(s1,u,z,t2),(s2,x,v,t1)}                 PASS
+  this is a linkage in Gamma-e with the same starts and ends, ends exchanged           PASS
+  R is not G-minimal                                                                   PASS
+  the residual path runs backward along the other row R_2                              PASS
+  all of Gamma is drawn: 9 vertices, 7 row arcs and 2 arcs of G                        PASS
+INFO examples for line 4394 (an expository sentence, not a claim used later) and for the previous
+wording of line 4480
+  line 4394: R = {(0,1,2,3)}, G = {(0,3),(2,1)}, e = (0,1); shortest u+-v- path in N: 0+, 3-, 2+, 1-
+    exchange gives the linkage [(0, 3)] and 1 leftover cycle (1,2,1); the linkage avoids e: True
+  line 4480 (previous wording): R = {(a,b),(c,d)}, G empty, R is G-minimal: True;
+    valid order a-,a+,b-,b+,c-,c+,d-,d+: True;
+    for e = (a,b) the chain cut Omega_2 = {a-,a+} separates a+ from b-, X(Omega_2) = [],
+    which is a separator of Gamma-e: False (the path c,d remains)
+Edge cases
+  empty linkage and empty G (V(N) empty, M = 0)                            minimal=True  PASS
+  empty linkage, G one arc                                                 minimal=True  PASS
+  one trivial row                                                          minimal=True  PASS
+  r = 1 (separator S empty)                                                minimal=True  PASS
+  r = 1, arc of G backward                                                 minimal=True  PASS
+  two rows, G empty (example for the previous wording of line 4480)        minimal=True  PASS
+  trivial row on a detour                                                  minimal=True  PASS
+  arc of R that is also an arc of G                                        minimal=True  PASS
+  G-cycle through an extra vertex                                          minimal=True  PASS
+Exhaustive: all instances with at most 4 vertices (rows up to relabelling, all arc sets of G)
+  n=0: 1 G-minimal instances; failures so far 0
+  n=1: 2 G-minimal instances; failures so far 0
+  n=2: 16 G-minimal instances; failures so far 0
+  n=3: 416 G-minimal instances; failures so far 0
+  n=4: 40128 G-minimal instances; failures so far 0
+Random instances with 5 to 11 vertices (seeded), made G-minimal by rerouting
+
+Counts:
+  G-minimal instances                                                      65573
+  INFO chain cut Omega_a whose X(Omega_a) is not a separator of Gamma-e    42003
+  INFO exchanges that also leave a cycle of arcs (discarded)               4064
+  KK15 bound |R| attained                                                  6574
+  chains checked                                                           166243
+  chains with M = 0                                                        2
+  exchanges that change the pairing of starts and ends                     4067
+  internally disjoint u-v-paths of G tested                                7417
+  non-minimal instances                                                    17946
+  rerouting steps                                                          9790
+  residual u+-v- paths (non-minimal arcs)                                  33361
+  step 1: (arc, separator) pairs checked                                   46426
+
+lem:chain-of-cuts (4345-4391), all steps                                         PASS
+sec_time_cuts.no_residual_path (4393)                                            PASS
+residual path <=> rerouting avoiding e, constructive exchange (4394)             PASS
+KK15 Lemma 2.15 restatement (4476-4478)                                          PASS
+fig:separator-cut (4334-4341)                                                    PASS
+fig:residual-cycle (4462-4472)                                                   PASS
+rerouting terminates in a G-minimal linkage                                      PASS
+INFO (previous wording of line 4480, 'arranges the separators'; the revised sentence is the conclusion
+  of lem:chain-of-cuts): the cut Omega_a of the chain separating u+ from v- need not have
+  X(Omega_a) an st(R)-en(R)-separator of Gamma-e; occurrences counted above.
+RESULT: PASS

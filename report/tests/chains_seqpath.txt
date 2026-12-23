@@ -1,0 +1,44 @@
+tools/chains_seqpath.py: Computational tests for Section 5.4 (sec:chains-clusters) of paper/main.tex.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+L=3, w0=1
+  webs 300, sequences of L+1 states found 1172, failures so far 0
+L=3, w0=2
+  webs 300, sequences of L+1 states found 873, failures so far 0
+L=3, w0=3
+  webs 200, sequences of L+1 states found 362, failures so far 0
+L=4, w0=1
+  webs 250, sequences of L+1 states found 967, failures so far 0
+L=4, w0=2
+  webs 250, sequences of L+1 states found 632, failures so far 0
+L=4, w0=3
+  webs 150, sequences of L+1 states found 212, failures so far 0
+L=5, w0=1
+  webs 150, sequences of L+1 states found 559, failures so far 0
+L=5, w0=2
+  webs 150, sequences of L+1 states found 295, failures so far 0
+L=2, w0=1  (outside the stated range L >= 3)
+  webs 100, sequences of L+1 states found 396, failures so far 0
+L=2, w0=2  (outside the stated range L >= 3)
+  webs 100, sequences of L+1 states found 359, failures so far 0
+L=2, w0=3  (outside the stated range L >= 3)
+  webs 60, sequences of L+1 states found 140, failures so far 0
+
+Counts:
+  paths of well-linked sets checked (L=2, w0=1)                944
+  paths of well-linked sets checked (L=2, w0=2)                1210
+  paths of well-linked sets checked (L=2, w0=3)                509
+  paths of well-linked sets checked (L=3, w0=1)                3339
+  paths of well-linked sets checked (L=3, w0=2)                2753
+  paths of well-linked sets checked (L=3, w0=3)                1197
+  paths of well-linked sets checked (L=4, w0=1)                3453
+  paths of well-linked sets checked (L=4, w0=2)                2431
+  paths of well-linked sets checked (L=4, w0=3)                772
+  paths of well-linked sets checked (L=5, w0=1)                2638
+  paths of well-linked sets checked (L=5, w0=2)                1172
+
+construction claims (4758-4765)                                                            PASS
+lem:seqpath: path of well-linked sets of width w0 and length L-2 (def:wl-path)             PASS
+lem:seqpath: in the union of lines and crossers; (i); (ii)                                 PASS
+inputs: random webs are windowed webs, lem:prune gives chains                              PASS
+RESULT: PASS

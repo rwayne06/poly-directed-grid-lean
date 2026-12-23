@@ -1,0 +1,24 @@
+lem:s3-growth (seed 31337)
+PASS  line 9293: E|gamma B symdiff B| = 2c(1 - c/p!) exactly (p <= 3 all B; p = 4 sampled)  [7720 sets B]
+PASS  line 9293: E >= c whenever c <= p!/2
+PASS  boundary c = p!/2: E = c exactly (equality case)
+PASS  hypothesis b <= p!/2 is needed for this step: E < c whenever c > p!/2
+PASS  symmetric difference: triangle inequality, invariance under bijections, |P symdiff Q| <= 2(b-a) for P, Q in a set of size b with |P|,|Q| >= a
+PASS  |beta B_Y symdiff B_Z| <= 2(b'-a) for beta realized in F and for its inverse  [2115 instances, 0 failures]
+PASS  |f B_Y symdiff B_Z| <= 2 l (b'-a) for every word f of length l  [2115 instances, 0 failures]
+PASS  lem:s3-growth (stronger form with b'): b' <= p!/2 implies b' >= a(1+1/(2L)) [random]  [819 instances, 0 failures]
+PASS  lem:s3-growth (stronger form with b'): b' <= p!/2 implies b' >= a(1+1/(2L)) [adversarial]  [1296 instances, 0 failures]
+PASS  non-vacuous instances (b' <= p!/2) [random]  [9 instances, 0 failures]
+PASS  non-vacuous instances (b' <= p!/2) [adversarial]  [163 instances, 0 failures]
+INFO  N=4 p=3 adversarial: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 2.6667
+INFO  N=4 p=3 random: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 2.8421
+INFO  N=4 p=4 adversarial: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 1.7778
+INFO  N=4 p=4 random: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 2.7273
+INFO  N=5 p=3 adversarial: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 2.6667
+INFO  N=5 p=4 adversarial: smallest observed (b'/a)/(1+1/(2L)) over non-vacuous instances = 1.8182
+PASS  lem:s3-growth exhaustive for N = p = 3: all generating R in S_3, all B: b' <= 3 implies b' >= a(1+1/(2L))  [108 non-vacuous pairs, smallest ratio 2.4000]
+PASS  lem:s3-growth, N = p = 4, local search for B minimizing b'/a (120 generating sets R)  [smallest (b'/a)/(1+1/(2L)) = 1.3636]
+PASS  thm:s3-extraction final step: two families of > p!/2 bijections U_2 -> Y intersect (p <= 3, all families of size floor(p!/2)+1)
+PASS  thm:s3-extraction: phi = omega o beta o tau o alpha o sigma for some alpha in A, beta in B (300 random instances, p <= 4)
+
+RESULT: all checks PASS

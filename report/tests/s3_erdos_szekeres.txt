@@ -1,0 +1,25 @@
+lem:erdos-szekeres, main.tex lines 8224-8227; exhaustive over permutations of length n <= 11
+PASS  n=0: every permutation has n <= LIS*LDS  [min LIS*LDS = None over 1 (LIS,LDS) classes]
+PASS  n=1: every permutation has n <= LIS*LDS  [min LIS*LDS = 1 over 1 (LIS,LDS) classes]
+PASS  n=2: every permutation has n <= LIS*LDS  [min LIS*LDS = 2 over 2 (LIS,LDS) classes]
+PASS  n=3: every permutation has n <= LIS*LDS  [min LIS*LDS = 3 over 3 (LIS,LDS) classes]
+PASS  n=4: every permutation has n <= LIS*LDS  [min LIS*LDS = 4 over 5 (LIS,LDS) classes]
+PASS  n=5: every permutation has n <= LIS*LDS  [min LIS*LDS = 5 over 7 (LIS,LDS) classes]
+PASS  n=6: every permutation has n <= LIS*LDS  [min LIS*LDS = 6 over 11 (LIS,LDS) classes]
+PASS  n=7: every permutation has n <= LIS*LDS  [min LIS*LDS = 7 over 14 (LIS,LDS) classes]
+PASS  n=8: every permutation has n <= LIS*LDS  [min LIS*LDS = 8 over 20 (LIS,LDS) classes]
+PASS  n=9: every permutation has n <= LIS*LDS  [min LIS*LDS = 9 over 25 (LIS,LDS) classes]
+PASS  n=10: every permutation has n <= LIS*LDS  [min LIS*LDS = 10 over 32 (LIS,LDS) classes]
+PASS  n=11: every permutation has n <= LIS*LDS  [min LIS*LDS = 11 over 39 (LIS,LDS) classes]
+PASS  direct statement for all r, r' >= 1 and (r-1)(r'-1) < n <= 11  [6664 (r, r', n, class) combinations]
+PASS  edge r=1: (r-1)(r'-1)=0, every non-empty sequence has an increasing subsequence of length 1
+PASS  edge n=0: the empty sequence has no monotone subsequence of length 1, and 0 > (r-1)(r'-1) fails
+PASS  sharpness, exhaustive: (r-1)(r'-1) terms do not suffice, all r, r' with (r-1)(r'-1) <= 11
+PASS  sharpness, block construction: (r-1)(r'-1) terms do not suffice (same range)
+PASS  sharpness, block construction for 2 <= r, r' <= 24
+PASS  distinctness needed: (0,0) has no strict monotone subsequence of length 2, though 2 > (2-1)(2-1)
+PASS  brute-force DP agrees with the theorem on all sequences over {0,1,2} with distinct terms (n<=3)
+PASS  20000 random sequences of distinct floats, n <= 40: n <= LIS*LDS
+PASS  lem:close-grid use: q=4k^2 random sequences give a monotone subsequence of length 2k (k=2..5, 3000 each); (2k-1)^2 terms do not suffice
+
+RESULT: all checks PASS

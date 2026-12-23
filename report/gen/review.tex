@@ -1,0 +1,944 @@
+% Section "Review" (written by hand). Counts of the final state are those of report/logs/audit-revision2.log
+% (which includes the kernel replay).
+The formalization was reviewed at two stages, each time by independent reviewers who had not written the
+part they reviewed and who were asked to look for what is wrong, not to confirm. Before the freeze, every
+statement was compared with the paper (the statement review), and its hypotheses were shown to be
+satisfiable by an explicit instance (the non-vacuity checks). After the proofs, the seven attacks of the
+hostile review were carried out on the whole formalization, and then twice more on what the corrections had
+changed. Every finding was, in addition, checked by an independent reviewer who tried to refute it. The
+authors revised the paper twice. After the first revision, the statement review and the hostile review were
+carried out again on everything that the revision changed and on what depends on it
+(Section~\ref{sec:review-revision}); after the second, the changes were examined in one pass restricted to
+substantive problems, and the remaining findings were reconsidered (Section~\ref{sec:review-revision2}).
+This section reports what was checked at each stage and by each attack, what was found, and how each point
+was resolved; it ends with the conventions that the resolutions established
+(Section~\ref{sec:review-conventions}) and with the limitations that remain
+(Section~\ref{sec:review-limits}). The first subsections concern the first version of the paper; where a
+revision changed the outcome of a point, this is said where the point is reported.
+
+Throughout, an \emph{error} is a point where the Lean says something other than the paper or breaks a rule
+of the validation, a \emph{doubt} a possible defect that needs checking, and a \emph{nit} a defect of
+documentation or style (a wrong line number, a docstring that does not match the Lean).
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Statement review before the freeze}\label{sec:review-statements}
+
+\paragraph{What was checked.} The statements were reviewed in fifteen parts: the core definitions of
+Section~3, and fourteen ranges of lines that together cover Sections~1 and~3--15. No proof existed at that
+time; the first proofs were written after the freeze (the tag \texttt{frozen-r0}). For every declaration of
+\texttt{Paper.Defs}, \texttt{Paper.Cited} and \texttt{Paper.Statements} in its range, an independent
+reviewer compared the hypotheses, the quantifiers and their ranges, the strictness of the inequalities and
+the conclusion with the paper's wording; followed the definitions down to Mathlib; looked for junk values
+(truncated subtraction, division by zero, infima and suprema of empty or unbounded sets) and for statements
+that hold vacuously or trivially; argued the truth of each statement, by hand and, where useful, with
+small Lean checks and scripts; checked that every claim of the inventory of the range had a statement; and
+compared the quotations of the cited results with the copies of the sources, numbers and pages included.
+The writer of the statements then resolved each point, and a second independent reviewer checked every
+resolution, read every changed statement again against the paper, and spot-checked at least ten (up to
+about thirty) unchanged statements of the range that the first reading had not discussed.
+
+\paragraph{What was found.} The first readings raised about 160 points: 2 errors, 6 missing claims, 21
+readings to be stated or justified, 39 docstring defects (wrong line or section numbers, quotations that
+were not verbatim, descriptions that did not match the Lean) and 93 minor points (a few points are counted
+under two headings). The significant ones, and their resolution:
+\begin{itemize}
+\item The two errors were steps of the proof of \texttt{thm:density} stated more weakly than the sentences
+  they formalize: \lname{thm_density.second_uncovered} gave only the parameter inequality behind ``each slot
+  has at most $\nu r h_1/8$ uncovered incidences'' (lines 5077--5079), and \lname{thm_density.path} only the
+  construction, not the path of well-linked sets ``in the chosen orientation'' (lines 5120--5121). Both
+  were restated as the paper says, and the hypotheses planned for their proofs were adjusted
+  (\texttt{lem:seqpath} moved into the step that invokes it).
+\item The six missing claims were added: the identity $\omega(Q)-\omega(v)=\sum_{u\in V(Q)\setminus\{v\}}
+  \omega(u)$ inside the definition of $d_\omega(v,T)$ (line 5932, \lname{def_geo.dist_to_sum}); the
+  sentence of line 328 on Questions~6.2 and~6.4 of [HKMM26b], with the notions of that article and its
+  remark as a cited result; the Erd\H{o}s--P\'osa property with $f(k)=k\,p(sk)$ (line 10064,
+  \lname{sec_main_patterns.ep_polynomial}); the half of lines 10076--10078 that concerns the decompositions
+  of [Johnson2001] and [AKKW16] (in \lname{sec_main_patterns.decomp_compat}); the existence of the
+  assignment used to build $H_3$ (lines 6227--6228, \lname{lem_subcubic.assignment_exists}); and the fact
+  that $f(F)$ is a subgraph of $D$ (line 6407, \lname{thm_core.part_core_2.image_subgraph}).
+\item Among the readings: ``polynomial of degree $d$'' had integer coefficients in one part of Section~13
+  and rational ones in another, which would have kept \lname{thm_stage3.degrees} from following from
+  \lname{lem_anchored_grid.degrees}; integer coefficients are used throughout. The gloss of lines
+  383--384 was found to have a false plausible reading (a counterexample of width~3 and length~0 was put in
+  the docstring; it later became a finding, Section~\ref{sec:review-a6}, which was withdrawn after the second
+  revision, Section~\ref{sec:review-revision2}). The degenerate case $g=1$ of the
+  statement of [RST94] and the section numbers of the fifth edition of [Diestel17] were corrected in the
+  docstrings.
+\item The second readings found one more error. As first formalized, the claim of line 328 rested on the
+  remark of [HKMM26b, Section~6] for both questions, and Question~6.4 has the answer ``no'': for $c=1$, no
+  2-horizontal web with $|\mathcal H|\ge2$ and $|\mathcal V|\ge3$ (or $|\mathcal H|\ge3$ and
+  $|\mathcal V|\ge2$) has $\mathcal H$ weakly 1-minimal with respect to $\mathcal V$, while the bidirected
+  complete digraphs have unbounded directed treewidth. The independent reviewer gave the argument and
+  supported it by an exhaustive search over 97\,152 structured patterns and a random search over 300\,000
+  (none found for these sizes, whereas examples with $|\mathcal H|=|\mathcal V|=2$ exist). Resolution: the
+  cited remark is restricted to its true half (Question~6.2; weaker than the source), the claim is split
+  into \lname{sec_intro.webs_questions.q62} and \lname{sec_intro.webs_questions.q64}, and the second is
+  refuted in Lean (\lname{Paper.Checks.sec_intro_webs_q64_false}) and is the subject of a finding. With
+  \texttt{thm:grid-main}, the full remark would have made the cited assumptions contradictory. All other
+  points of the second readings concerned docstrings and were corrected. (The first revision of the paper
+  restricts the answer to Question~6.4 to the case $c\ge h$, and the second adds an argument for the
+  restricted claim at line 330; the restricted claim is true and proved in Lean along that argument, and
+  the finding is resolved; see Sections~\ref{sec:review-revision} and~\ref{sec:review-revision2}.)
+\end{itemize}
+
+\paragraph{Non-vacuity checks.} Before the freeze, \texttt{Paper.Checks} received, for every statement with
+hypotheses, an explicit instance that satisfies all of them (a theorem named after the statement with the
+suffix \texttt{\_hyps}), in most cases with an \texttt{example} that applies the statement to the
+instance, so that Lean checks that the instance meets exactly the hypotheses of the statement. Large
+thresholds were met parametrically and never evaluated (for instance, the bidirected complete digraph on
+$p(2)+1$ vertices for a hypothesis $\mathrm{dtw}(D)\ge p(k)$). The definitions were evaluated on small
+inputs and on the figures outside Section~2. Two vacuities came to light:
+\begin{itemize}
+\item \lname{lem_levels.step_chain_ineq}, a step of the proof by contradiction of \texttt{lem:levels},
+  carried among its hypotheses the strict inequality $s^2>2w_0L^2y'M^2$ that the proof contradicts, so that
+  it held vacuously (shown in Lean). It was restated before the freeze with the only consequence that the
+  display uses, $y'\ge1$ (line 4687).
+\item The statement of Question~6.2 of [HKMM26b] holds vacuously, with $h=8c$ and $v=2c$: no 2-horizontal
+  web with $\mathcal H$ weakly $c$-minimal has $|\mathcal V|\ge2c$ and $|\mathcal H|\ge8c$. So the paper's
+  claim for Question~6.2 is true, but does not depend on \texttt{thm:grid-main}. This was part of the
+  finding on line 328; since the claim is true and its Lean proof follows the paper's justification, it
+  is recorded in the docstrings and is not a defect of the paper.
+\end{itemize}
+No other statement was found to hold vacuously because of the formalization. The statements whose
+hypotheses are not all witnessed are listed, with the reason, in Section~\ref{sec:review-limits}. The
+statements were then frozen (the commit now carries the git tag \texttt{frozen-r0}; the tag \texttt{frozen}
+marks the statements of the revised paper).
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Verification of the findings}\label{sec:review-findings}
+
+A point that would keep the paper from being validated was recorded as a finding only after an
+independent reviewer, who had not raised it, had tried to refute it against the paper, the copies of the
+sources and, where useful, explicit examples and computations.
+\begin{itemize}
+\item Section~2 of the paper (see Section~\ref{sec:overview-claims}): of the nine items that did not match their counterpart at
+  first, five were confirmed (OV-1, OV-2, OV-3, OV-7, OV-9), three were found to be readings settled by the
+  paper's text (OV-4, OV-5, OV-6), and one was refuted (OV-8). The confirmations rest on explicit
+  examples where the claim is mathematical: runs of at most $2p-2$ clusters with identity and reverse local
+  orders for OV-7, a digraph with two cycles for OV-3, and, for the reading OV-4, a small example on which
+  the literal reading fails.
+\item Line 328 (Question~6.4 of [HKMM26b]): confirmed by an independent reviewer who read the definitions
+  of [HKMM26b] again in its \LaTeX{} source, re-derived the argument for $c=1$ (it holds under either reading
+  of the intersections and of the decompositions of the paths), gave an independent bound
+  $|\mathcal H|\le2c^2$ for webs with $|\mathcal V|\ge2c$, and checked the Lean definitions against the
+  source. The refutation is a theorem of \texttt{Paper.Checks}. For the revised claim, restricted to
+  $c\ge h$, two independent analyses gave proofs (on which the Lean proof is based) and checked them by
+  computation, and the two statement reviews of the first revision checked the facts on which the revised
+  finding rested: [HKMM26b] states the remark only without the restriction, the restricted form is stated
+  in neither text, and neither text argued for it (Section~\ref{sec:review-revision}). The second revision
+  added the argument of line 330 (Section~\ref{sec:review-revision2}).
+\item Lines 383--384 and line 4480: raised by the hostile review and confirmed there by a second
+  independent reviewer, with computations (Sections~\ref{sec:review-a1} and~\ref{sec:review-a6}).
+\end{itemize}
+On the first version of the paper there were eight findings, none of which affected a numbered result of
+Sections~3--15 or the main theorem. The first revision resolved three of them (line 4480, and OV-3 and OV-7
+of the overview) and changed the one on line 328. The second revision resolved OV-1 (by removing the
+footnote of line 607) and the finding on line 328 (by the argument of line 330, together with the
+restriction of the first revision); what remained of it, the transfer of the web of line 330 from the
+butterfly minor to the digraph, and the other three remaining findings (lines 383--384, OV-2 and OV-9) were
+withdrawn on reconsideration (Section~\ref{sec:review-revision2}). No finding remains.
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{The hostile review}\label{sec:review-hostile}
+
+Each of the seven attacks of the task was given to independent reviewers who had not written the
+formalization, with the instruction to look for what is wrong. In the first round the attacks covered the
+whole formalization, split by files among 32 independent reviewers (11 for the statements, 4 for the
+definitions, 2 for the cited results, 8 for the hypotheses of the proofs, 4 for the edge cases, 2 for the
+readings and 1 for the running times). Every error and every doubt was then checked by a second
+independent reviewer, who confirmed it, possibly with another rating, or refuted it with a reason; the
+nits were resolved without a second check. After the corrections, a second round (12 independent
+reviewers, all seven attacks, plus a scan of the whole helper library for lemmas that state claims of the
+paper) examined every declaration, proof, witness and report table that had changed, and a third round (3
+independent reviewers: statements, definitions, cited results and readings; proofs and helpers; witnesses
+and edge cases) examined what the second round's corrections had changed. Table~\ref{tab:review-counts}
+gives the counts.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Round 1} & \multicolumn{3}{c}{Round 2}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Attack & raised & confirmed & refuted & raised & confirmed & refuted\\
+\midrule
+1. Statements against the paper & 1/6/37 & 1/3/3 & 0 & 0/2/12 & 0/1/1 & 0\\
+2. Definitions down to Mathlib & 0/0/3 & -- & -- & 0/0/2 & -- & --\\
+3. Cited results against sources & 0/0/5 & -- & -- & 0/2/2 & 0/2/0 & 0\\
+4. Hypotheses of the proofs & 14/6/13 & 14/2/1 & 3 & 4/3/19 & 3/2/0 & 2\\
+5. Edge cases and junk values & 0/3/4 & 1/2/0 & 0 & 0/1/6 & 0/1/0 & 0\\
+6. Readings & 0/6/4 & 1/2/2 & 1 & 2/1/4 & 2/0/0 & 1\\
+7. Running times & 0/2/2 & 1/0/1 & 0 & 1/0/1 & 1/0/0 & 0\\
+\midrule
+Total & 15/23/68 & 18/9/7 & 4 & 7/9/46 & 6/6/1 & 3\\
+\bottomrule
+\end{tabular}
+\caption{Points raised by the hostile review, as errors/doubts/nits. ``Raised'' gives the rating of the
+first reader; ``confirmed'' gives the errors and doubts that the second reader confirmed, with the second
+reader's rating; ``refuted'' those that the second reader refuted. Round~3 raised 4/4/11 points (statements,
+definitions, cited results and readings 2/2/4; proofs and helpers 2/0/2; witnesses and edge cases 0/2/5),
+and the second reader confirmed all eight errors and doubts, rating 3 as errors, 1 as a doubt and 4 as
+nits.}
+\label{tab:review-counts}
+\end{table}
+
+Every point was resolved: corrected, or recorded with the reason why it is not a defect. The corrections
+of the third round changed no statement (in the frozen files only docstrings changed); they changed the
+hypotheses of eight proofs, added witnesses and examples to \texttt{Paper.Checks}, and corrected rows of
+the tables of the report. They were not reviewed a fourth time; the audit and the kernel replay were run after them.
+The changes made for the two revisions of the paper were reviewed separately
+(Sections~\ref{sec:review-revision} and~\ref{sec:review-revision2}).
+The subsections below follow the attacks.
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 1: the statements against the paper}\label{sec:review-a1}
+
+\paragraph{What was checked.} Every declaration of \texttt{Paper.Statements} against the paper's wording,
+without the proofs: hypotheses, quantifiers and their ranges, conclusion, and coverage, that is, whether
+every claim in the sense of the task (including every step that a proof states and later uses, every
+computed value and every inequality between parameters) has a statement.
+
+\paragraph{Round 1 (1 error, 6 doubts, 37 nits; 7 confirmed).}
+\begin{itemize}
+\item Error, line 9865: \lname{lem_close_grid.step_subdivision} said only that $G_k$ has a subdivision
+  inside the union of the cycles $C_s$ and the paths $P_j$, whereas the paper says that the union
+  \emph{is} a subdivision of $G_k$. Fixed: a new definition \texttt{IsSubdivisionOf} adds to the
+  conditions of \texttt{HasSubdivision} the equations saying that the vertices and arcs of the digraph are
+  exactly the branch vertices and those of the subdivision paths; the step was restated with it and proved
+  again. Attack~2 checked the new definition in the second round (a digraph satisfies it exactly when it is
+  isomorphic to a subdivision), and after the second and third rounds it is evaluated on small digraphs, on
+  one positive example and on two negative ones (an extra arc, an isolated extra vertex).
+\item Doubt, line 4480 (the remark after \texttt{lem:chain-of-cuts}): the loose reading of ``arranges the
+  separators of all arcs of $\mathcal R$ outside $G$ in one nested chain of cuts'' had been chosen after
+  checking only that one particular chain fails. Three readings were then worked out: the loose one (for
+  every such arc, some cut of the chain separates its tail from its head) is what the lemma states and what
+  the paper uses, and it is proved; the reading that the chain given by the lemma, or built in its proof,
+  holds these separators is false, refuted in Lean on an example
+  (\lname{Paper.Checks.lem_chain_of_cuts_literal_chain_fails}); the existential reading (some nested chain
+  holds them) is not proved by the paper but held on all of 75\,160 random minimal instances that were
+  searched to the end (\texttt{tools/time\_chain\_literal\_4479.py}). The second reader confirmed the doubt
+  and the falsity of the second reading; as one plausible reading is false, this was a finding (minor; no
+  later claim is affected). The revised paper states at line 4480 the conclusion of the lemma (one nested
+  chain of cuts separates the tail of every such arc from its head), which resolves the finding.
+\item Doubts and nits on coverage: several steps that the paper's proofs state and later use were folded
+  into composite statements: in the proof of (D3) of \texttt{thm:density} (lines 5134--5138: at most
+  $w_0L$ pieces, $w_0L\rho=1/8$, $3r_B/4\ge w_0$), in the bound on $\alpha$ (lines 5080--5087), in the
+  induction of \texttt{lem:spaced-routing} (lines 6896--6900), and, among the nits, about twenty more places
+  (the proofs of \texttt{thm:density}, \texttt{thm:gdl}, \texttt{thm:core}, \texttt{lem:dense-anchored},
+  \texttt{lem:prep-closed}, \texttt{obs:s3-blocks}, \texttt{par:s3-reverse-orders},
+  \texttt{lem:s3-join-pairings}, \texttt{lem:close-grid}, \texttt{thm:hole}, and the captions of
+  \texttt{fig:stage2-splice} and \texttt{fig:s3-growth}). Each such step received a statement of its own,
+  with a docstring, a non-vacuity witness and a proof, and the composite proof now takes it as a
+  hypothesis (convention~(d) of Section~\ref{sec:review-conventions}).
+\item Nits on statements of proof steps weaker than the paper: ``reaches only one vertex'' (line 3735) read
+  as ``at most one'' instead of ``exactly one'' (\lname{lem_consecutive.source_false_case.reach}); the trims
+  of the linkage of \lname{lem_prep_open_system.step_3}, which the paper says form an $S$--$T$-linkage meeting
+  $S\cup T$ only at its ends; \lname{thm_gdl.rows}, stated for one choice of the top rows instead of every
+  choice. All were corrected (convention~(e)).
+\item Doubt: without its running time, the output specification of \texttt{prop:jrst-linkage} is satisfied
+  by a non-constructive decision; the second reader proved the statement in Lean without hypotheses. The
+  statement is kept, as the task prescribes for algorithms, and its docstring and
+  Section~\ref{sec:time} say that its whole content lies in the running time, which is not formalized.
+\item Nit (rated a doubt by the first reader): the sentences of lines 4479, 4484 and 4485--4486 attribute
+  results to the literature; they are statements about the literature, which the scope excludes, and the
+  module docstring of the statements of Section~4 now says so.
+\end{itemize}
+
+\paragraph{Round 2 (2 doubts, 12 nits).} The new and changed statements were found faithful and not
+stronger than the paper. Confirmed: the possibility remarks of lines 7110 and 7119 had neither a statement
+nor a witness (they now have explicit instances; Section~\ref{sec:review-limits}); the docstrings of
+\lname{prop_jrst_linkage} and \texttt{IsWidthTestOutcome} said that the property required by the
+paragraph on the correctness of [Johnson2001, (4.4)] concerns only the running time, whereas the paper
+raises it as a question of correctness of the algorithm as written (rewritten). The nits were wrong line
+numbers in new docstrings (one of them a correct reference that a correction had made wrong, line 3233,
+restored) and the intermediate conclusion of line 9834, which now has a statement
+(\lname{lem_close_grid.step_vertical_horizontal}, see attack~4).
+
+\paragraph{Round 3.} A presupposition of \lname{thm_density.D1_inputs} (that the piece $x[k_1]$ has a first
+vertex) was taken from line 4522, whereas the paper's construction states it at line 4762; the proof now
+takes \lname{sec_chains_clusters.pieces_nonempty}. Two docstrings were made precise (the departure corner
+of a jump in \lname{lem_close_grid.step_vertical_horizontal}; a false ``only place'' in the docstring of
+\texttt{paths\_finite}).
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 2: the definitions down to Mathlib}\label{sec:review-a2}
+
+\paragraph{What was checked.} Every definition of \texttt{Paper.Defs}, unfolded down to Mathlib and
+compared with the paper's text at the cited lines: the conventions (no loops, no parallel arcs, antiparallel
+arcs allowed, non-empty walks, cycles with at least two vertices, vertex-disjointness, strict
+``precedes''); the meaning of every Mathlib notion used (\texttt{List.IsChain}, confirmed by a Lean check,
+\texttt{SimpleGraph.fromRel}, \texttt{sInf} on $\mathbb N$ and on $\mathbb Z$, \texttt{MvPolynomial.eval},
+the \texttt{Finset} intervals, \texttt{Real.log}); that the structures bundling hypotheses contain exactly
+the paper's standing assumptions; that junk values are reachable only outside the range where the
+definitions are used. Evaluations confirmed, for instance, that $H(2,3)$ has 16 vertices and 26 arcs, as
+the paper's counts predict, and that the conditions of \texttt{HasSubdivision} force distinct subdivided
+arcs to use distinct arcs.
+
+\paragraph{Findings and resolution.} No error and no doubt in any round. The first round raised three
+nits, all corrected: the docstring of \texttt{IsCylGrid} justified its form by an implication that is false
+(the lists of vertices and arcs do not imply that the $C_i$ are cycles); a docstring cited the wrong line;
+another said that \texttt{SimpleGraph.fromRel} ``adds nothing'' to a symmetric relation, whereas it adds
+$s\ne t$. The second round checked the new definitions (\texttt{IsSubdivisionOf}, the havens of [CLMS22],
+the models of the width test and of the linkage algorithm, the long-cycle decision) and raised two nits on
+line numbers; the third checked \texttt{arcDist} (the junk value of the empty infimum is never reached, and
+every plausible reading of ``distance'' gives the same comparisons in an arborescence).
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 3: the cited results against their sources}\label{sec:review-a3}
+
+\paragraph{What was checked.} Every declaration of \texttt{Paper.Cited}, against the copy of its source:
+the statement read in the \LaTeX{} source or the text layer, and scanned pages as images (for [RST94],
+[Mader72], [ErdosSzekeres35] and [Johnson2001]); every definition of the source traced and compared with
+the Lean definition used for it; the direction of every departure from the source; the quotations, the
+numbers of the statements and the pages. The truth of the kept statements was also argued by hand (the
+Local Lemma proof of [RW12], the rerouting of [ReedRST96], the induction behind the bound $k(w+1)$ of
+[AKKW16], a bramble of congestion~2 and size $k$ in $G_k$, the haven of [HKMM26b, Observation~6.3]).
+
+\paragraph{Round 1 (5 nits).} No error, and no statement stronger than its source. The nits:
+the docstring of \lname{RST94_sec_1} called its reading ``the weakest'', although a weaker one exists
+(corrected; see round 3); \lname{AKKW16_lem_4_2} is a hypothesis of no proof (recorded as kept for
+comparison with the paper's attribution); no source states \lname{AKKW16_lem_4_2_bound} exactly as written
+(documented: the bound comes from the proof of [AKKW16, Lemma~4.2] and is restated in [HKMM26b,
+Lemma~1.5]); the comparison of \lname{HKMM26b_sec_6_remark} with its source depends on reading the grid
+theorem with standard butterfly minors (documented in the docstring); [ErdosSzekeres35, (8)] and
+[Johnson2001, (3.1)] are short enough to be proved. Both stay assumptions (for the second, the proof needs
+a theory of the unions below the arcs of an arborescence that the library does not have); both are tested
+by computation through the paper's restatements (Section~\ref{sec:cited}).
+Two errors of attack~4 also concerned cited results: the cited statement of [CLMS22, Theorem~2.19] used the
+paper's notions, so that the translation of line 10197 never entered the proof, and [BangJensenG02,
+Proposition~1.4.1] was an assumption although its content was proved in the helper library
+(Section~\ref{sec:review-a4}).
+
+\paragraph{Round 2 (2 doubts, 2 nits; both doubts confirmed).} The restated theorem of [CLMS22] is not
+stronger than its source with Definitions~2.2 and~2.3 read as written; but the source's own example after
+Definition~2.3 (Figure~4, p.~9) uses guards that meet the union below the arc, and under that looser
+reading the Lean is stronger than the statement of Theorem~2.19, while still supported by its proof (the
+decomposition returned is the nice decomposition of Theorem~2.17, Definition~2.4(iii)). This is recorded in
+the docstring and in the readings table. The second doubt: once \texttt{obs:walk-path} was proved directly,
+the step of the paper's derivation that uses [BangJensenG02, Proposition~1.4.1] (line 3282) had no
+statement; it is now the claim \lname{obs_walk_path.source}, proved by induction on the walk, and the cited
+statement is shown equivalent to it in \texttt{Paper.Checks}, so it is not an assumption. The nits
+concerned the description of the base case of the recursion of [Johnson2001, (4.4)] and a docstring of
+\lname{prop_akkw}.
+
+\paragraph{Round 3.} The reading of [RST94] (``tree-width at least proportional to $g^2\log g$'' read as
+a bound for all sufficiently large $g$) had been justified only by the paper's use of it; it is now
+justified from the source's own text, which contrasts this bound with the upper bound (1.6), stated for
+$g\ge1$, and suspects that ``$O(g^2\log g)$ is closer to the right answer'', so that the phrase describes
+an order of growth. The readings table was aligned with the docstring, and the row for the indexed family
+of bags of [CLMS22] now says that this reading is the conventional one (the notation of [Johnson2001]) and
+the one the source's proof provides.
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 4: the hypotheses of the proofs against the paper's proofs}\label{sec:review-a4}
+
+\paragraph{What was checked.} For every proof, its hypotheses against the results that the paper's proof
+uses, reading the paper's proof; and every helper lemma of \texttt{Paper.Lib} that the proof uses, traced
+through private helpers, to find claims of the paper used without being hypotheses. In the second round,
+the whole helper library (1539 theorems) and the theorems of \texttt{Paper.Defs} were also scanned for
+lemmas that state a claim of the paper; in the third round, the signatures of all 1565 helper theorems
+were searched again for the claims involved in that round's corrections.
+
+\paragraph{Round 1 (14 errors, 6 doubts, 13 nits; 17 confirmed, 3 refuted).} This attack found most of the
+errors of the review. All of them concern the dependency graph, not the mathematics: no Lean statement and
+no proved fact was wrong, but some uses of claims were hidden.
+\begin{itemize}
+\item Helper lemmas stated claims of the paper (eleven of the confirmed errors, and nits of this attack and
+  of attack~6). Most were elementary
+  claims of Section~3: walk to path (\texttt{obs:walk-path}, in a stronger form), reachability by walks and
+  reflexive reachability, the trivial path, that subpaths and concatenations are walks or paths with the
+  stated ends, that paths and cycles are subgraphs, $|\mathrm{st}(\mathcal R)|=|\mathrm{en}(\mathcal
+  R)|=|\mathcal R|$, \texttt{obs:full-linkage}, distinct ends of the paths of a linkage. Others were claims
+  of later sections: $D(\mathcal R_0\cup D_0)\subseteq\bar D$ (line 6718), the caption of
+  \texttt{fig:normal} (a cycle that avoids $\Theta_e$ and meets a normal set lies in it), both parts of the
+  well-definedness of \texttt{def:dtw}, the inclusion $V'\subseteq V$ of \texttt{thm:density}, and the
+  monotonicity of the staircases (line 9812). Proofs used these helpers instead of taking the claims, and
+  sibling proofs treated the same claim differently. Resolution: convention~(a). Every such helper was
+  deleted or now takes the claim as an argument; every proof that uses the content takes the claim as a
+  hypothesis, with a docstring sentence recording the tacit use; the proof of the claim itself is
+  self-contained; and \texttt{obs:walk-path}, whose content the helper library already proved, is proved in
+  Lean without the cited proposition (see attack~3 for the second round).
+\item Steps of another result's proof used as hypotheses: \lname{sec_main_patterns.decomp_compat} took a
+  step of the proof of \texttt{prop:cycle-packing} where the paper relies on the well-definedness of
+  \texttt{def:dtw}, and that step proved the well-definedness again; the proofs of Sections~8.1--8.4 took
+  the first step of the proof of \texttt{lem:prep-size} where the paper cites the lemma. Both were replaced by
+  the results that the paper cites.
+\item The long-cycle algorithm (also attack~7): its formal decision used the exact condition instead of the
+  answer of the linkage algorithm on the decomposition produced by the width test (lines 10256--10257), so
+  that neither \texttt{prop:jrst-linkage} nor \lname{thm_long_cycle_algorithm.step_decomp_width} was a
+  hypothesis of the correctness proof. The model now has a width test that returns its decomposition, an
+  output specification of the linkage algorithm (\texttt{IsLinkageAnswer}) and a decision that runs it on
+  that decomposition; both claims are hypotheses.
+\item The cited statement of [CLMS22, Theorem~2.19] was stated with the paper's notions. It is now stated
+  with the source's havens (Definition~2.9), decompositions and width; the identity of the havens (line
+  10197) is a new claim, \lname{sec_algorithms.clms_havens}; and \lname{prop_clms_width_test} follows from
+  the cited result, this claim and the two parts of \texttt{rem:clms}. An evaluation in \texttt{Paper.Checks}
+  shows that the non-emptiness of the values of the source's havens cannot be dropped from the identity.
+\item The new bags of the width test cover $\Omega_y\setminus X$ (line 10308), a fact that three proofs used
+  through a helper without any statement: it is now the claim \lname{par_jrst_correctness.step_cover}.
+\item Recorded as not defects: the claim that the trivial decomposition and its refinements are arboreal
+  decompositions has no argument in the paper (which follows the proof of [CLMS22, Theorem~2.17]); the Lean
+  supplies one from later sentences of the same paragraph, and the proof-structure section says so. Two
+  steps of \texttt{thm:hole} re-derive line 7664 from its premises, because the formal kept family records a
+  crosser as a path of $D_0[W]$, to which the step stated for sweeps does not apply (documented).
+\item Refuted, with reasons: a generic helper that pushes a property along consecutive entries of a list is
+  not the claim of line 3261; a weak-duality count used to check minimality of explicit linkages in
+  captions without proof is not \texttt{prop:menger}; the count in \lname{thm_closing.step_choose_paths} is
+  the expansion of a terse step that cites only (D1) and (D3); the lifting of disjoint models in
+  \lname{cor_strong_pattern.step_preimages} is a tacit and obvious use of \texttt{par:butterfly-compose},
+  which the same sentence cites.
+\end{itemize}
+The nits included explicit invocations that proofs had dropped (``Thus'' at line 3258, ``Hence'' at line
+3885, line 7345); they were restored as hypotheses even though the Lean proofs do not need them
+(convention~(b)).
+
+\paragraph{Round 2 (4 errors, 3 doubts, 19 nits; 5 confirmed, 2 refuted).} The scan of the helper library
+raised four points, all confirmed: helpers for the ends of concatenations (parts of
+\lname{sec_prelim_digraphs.concat_wd}) and helpers for the suffixes $R[z,\mathrm{en}(R)]$ (parts of
+\lname{sec_prelim_digraphs.subpath_wd}) that did not take the claims; a helper that contained the claim of
+line 10377 in a stronger form (re-rated a doubt); and a proof that counted a union with Mathlib although the
+paper invokes ``the union bound'' (line 7595), a claim of Section~3.2. All were fixed, and the proofs
+concerned take the claims. Two proofs did not follow the paper's argument and were redone along it:
+\lname{lem_close_grid.step_staircases_disjoint} took the four sentences of lines 9830--9833 as hypotheses
+but did not use them (it is now proved from them through the new step
+\lname{lem_close_grid.step_vertical_horizontal}, the first half of line 9834); and
+\lname{prop_cycle_packing.step_choose_y} chose $y$ with the fewest reachable vertices instead of ``at maximum
+distance from $r$'' (lines 9994--9997); its statement was weaker than the paper's step, and it now includes
+the maximum distance, with a new step \lname{prop_cycle_packing.step_farther} (``$z$ is farther from $r$
+than $y$''). Refuted: that \lname{sec_intro.long_cycle_width} (line 356) should take \texttt{thm:long-cycle-algorithm}
+instead of the step of its proof that bounds the width (the citation at line 352 attaches to the algorithm
+and its running time; line 356 has no argument, and the proof follows the computation of lines
+10279--10281); and \lname{thm_closing.step_choose_paths} again (as in round 1). Among the
+nits, \lname{lem_close_grid.step_P_avoid_returns} (line 9851) is proved but is a hypothesis of no proof: the
+subdivision of line 9865 needs only the intersections of the paths $P_j$ with the cycles, and the
+docstring says so.
+
+\paragraph{Round 3 (2 errors, 2 nits; both errors confirmed).} Two more helpers stated parts of
+\lname{sec_prelim_digraphs.subpath_wd} for prefixes and suffixes of lists, and the generic lemmas ``a
+contiguous part of a path is a path'' were still in the core library. They were removed or made to take
+the claim; six more proofs take \lname{sec_prelim_digraphs.subpath_wd}, and one takes the claims on segments
+of cycles and on cycles as subgraphs. The nits: the ends of the segments of cyclic lists now take the claim on cycle
+segments, and the docstring of a helper that unfolds the definition of a path of well-linked sets was
+corrected.
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 5: edge cases, junk values and degenerate inputs}\label{sec:review-a5}
+
+\paragraph{What was checked.} Every truncated subtraction and division on $\mathbb N$ (each guarded by a
+hypothesis that makes it exact, or an intended floor), every real division (positive denominators under
+the hypotheses), every infimum or supremum (non-empty, bounded sets; $\mathrm{dtw}=-1$ on the empty digraph,
+as the paper says), the default branches of the list functions (subpaths, trims, segments, \texttt{getD}),
+reversed bounds of intervals, casts, the values $\infty$ of distances; the degenerate parameters
+(cycles of length~1 and~2, paths with $a=b$, $w_0=1$, $y'=0$, $K=1$, $k=0$, $\tau=1$, empty sets); and the
+witnesses of \texttt{Paper.Checks}, none of which meets its hypotheses only through junk values. No
+statement was found to say something other than the paper because of a junk value, in any round.
+
+\paragraph{Round 1 (3 doubts, 4 nits; 3 confirmed).} The dense case of the proof of
+\texttt{clm:stage2-step1} (lines 7931--7938), the main case of the proof of \texttt{thm:closing}, had no
+witness; a second explicit Stage~2 instance (\texttt{Paper.Checks.Stage2bDense}) now has good rows, minimal
+with respect to $D_0$ and to $\mathcal F$, each meeting at least $\delta|\mathcal V|$ retained forward paths,
+and witnesses the three steps. \texttt{lem:s3-growth} had a witness for all hypotheses but the bound
+$b\le p!/2$; a full witness now exists for $p=3$, a setting in which only three of the six bijections are
+realized between the first two clusters, with the maximum fiber bounded through a verified enumeration of
+paths
+(\lname{Paper.Checks.lem_s3_growth_hyps}). The weakening of \lname{lem_close_grid.step_suppress} (rated an
+error by the second reader) was corrected (attack~6). Nits: the vacuous truth of the statement of
+Question~6.2 is now stated in the docstrings; the count of clusters (line 3562) is stated for the clusters
+themselves instead of index sets; the witness of \lname{thm_core.part_core_4.image_path} was moved into the
+range of \texttt{thm:core}; the content of \lname{prop_jrst_linkage} (attack~1).
+
+\paragraph{Round 2 (1 doubt, 6 nits; the doubt confirmed).} The statements of the open setting of
+Section~8.3 had no witness at all. A partial witness now covers all their hypotheses except the clause
+``no good path'' (Section~\ref{sec:review-limits}), in an enlarged instance in which the back-linkages of
+four segments are rerouted through hub vertices so that their ears meet pairwise, the ear graph contains a
+complete graph on four vertices, which is 3-connected; each statement is applied to it by an
+\texttt{example}. Nits, all corrected: an empty range in one witness; \texttt{IsSubdivisionOf} not
+evaluated; a conjunct of \lname{thm_density.D1_inputs} written as $\forall c\in x[k_1].\mathrm{head?}$,
+which holds vacuously for an empty piece (strengthened to the existence of the first vertex); computed
+values of a caption written as literals instead of evaluations of the definitions; a degenerate witness
+(an empty family of lists).
+
+\paragraph{Round 3 (2 doubts, 5 nits; 2 confirmed).} The three possibility remarks of Section~12 are proved
+only in \texttt{Paper.Checks} (recorded as a limitation, Section~\ref{sec:review-limits}); the first half
+of line 7119 is a universal claim that restates \texttt{lem:order-at-cut}(iii), and the docstring now says
+so. Nits, all corrected: examples that apply the statements of \texttt{lem:close-rows} to the instance of
+line 7110 (and show the bound on congestion attained); a second witness with an inner relay for a step of
+Section~8.3 (with $g=1$ the only set $Y$ with $|Y|<g$ is empty, as the header now says); a negative example
+for the vertex equation of \texttt{IsSubdivisionOf}; headers and docstrings of the witness files; and the
+relation of the cited [BangJensenG02, Proposition~1.4.1] with \lname{obs_walk_path.source}.
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 6: the readings}\label{sec:review-a6}
+
+\paragraph{What was checked.} Every row of the readings table (about 620 rows), in two halves: whether the
+paper's text settles the reading, whether every plausible reading was checked where the text does not
+settle it, and whether each reading was fixed before the proofs. For the last point, the difference of the
+frozen files from the tag of the freeze (now \texttt{frozen-r0}) was empty when the review began, the tag
+precedes the first commit of proofs, all
+Lean identifiers cited in the table exist at the tag, and distinctive phrases of about 350 rows, including
+every reading behind a main result, were found in the docstrings at the tag. No reading was found to have
+been chosen after the proofs.
+
+\paragraph{Round 1 (6 doubts, 4 nits; 5 confirmed, 1 refuted).}
+\begin{itemize}
+\item Lines 383--384: ``The path is good if $B(S_\ell)$ is well-linked to $A(S_0)$ in the whole digraph.
+  That is, the end of the path can be routed back to its beginning''. Read with ``routed back'' as one
+  linkage of order $w$, as the paper uses the phrase elsewhere, the equivalence that ``That is'' announces
+  is false; the docstring had set this reading aside by an argument about intent. Confirmed: a path of width
+  3 and length 0 with such a linkage that is not good is formalized
+  (\lname{Paper.Checks.IntroAux.good_routable_converse_fails}). Since only some plausible readings are true,
+  this was recorded as a (minor) finding; the Lean statement states the content common to both readings,
+  that a good path has such a linkage. After the second revision the finding was withdrawn: the sentence
+  begins with ``That is'' and restates the definition given in the sentence before it, which settles
+  ``routed back'' in the sense of that definition (Section~\ref{sec:review-revision2}).
+\item Line 4480: see attack~1.
+\item \lname{lem_close_grid.step_suppress} (lines 9793--9798) was listed as a reading, but it was a weakening:
+  the paper says that the digraph obtained by the suppressions is the ordinary grid with return arcs, and the
+  Lean said only that this grid is a butterfly minor of the union. It now states that a sequence of
+  butterfly contractions of the union gives a digraph isomorphic to that grid, and is proved again.
+\item The monotonicity of the staircases (line 9812) was in the helper library, recorded as a tacit fact
+  although the paper states it: it is now the claim \lname{lem_close_grid.step_staircase_monotone}, a
+  hypothesis of the steps that use it.
+\item The hypotheses of the proof that the width test builds arboreal decompositions were recorded as tacit
+  uses, but the paper gives no argument there: recorded as an argument of the formalization (attack~4).
+\item Refuted: the use of \texttt{par:butterfly-compose} in \lname{cor_strong_pattern.step_preimages} (attack~4).
+\item Nits, corrected: rows that did not say why the text settles the reading; the reading $|T|=2k-1$ of
+  [CLMS22, Theorem~2.17], which the source's introduction states outright.
+\end{itemize}
+
+\paragraph{Round 2 (2 errors, 1 doubt, 4 nits; 2 confirmed, 1 refuted).} The two errors were in the
+readings table: the row for [CLMS22, Theorem~2.17] had been rewritten to say that the PDF prints the bars
+of $|T|$, which is false (the reading is a misprint, settled by the source's proof, its introduction and
+the next paragraph); and three rows still described statements that the first round had changed. Both were
+corrected, as were the nits (stale rows on the models of Section~15, an outdated count for line 4480, and
+readings introduced by the corrections that were missing from the table). Refuted: a doubt that the paper's
+other uses of ``route back'' settle lines 383--384 in the well-linked sense; at lines 1320--1321 the phrase
+covers, for Stage~2, a single linkage of return paths.
+
+\paragraph{Round 3 (1 error re-rated as a nit, 2 nits).} The row for [RST94] still called its reading the
+weakest (attack~3), the row for the bags of [CLMS22] claimed that the text settles a reading that rests on
+convention, and one row cited the wrong lines; all three were corrected.
+
+% ---------------------------------------------------------------------------------------------------
+\subsubsection{Attack 7: the cost of the steps of the algorithms}\label{sec:review-a7}
+
+\paragraph{What was checked.} The cost of every step of every algorithm of Section~15 and of every
+running-time claim elsewhere (lines 300--358 and 3890--3908), against [Johnson2001] ((3.3) and (4.1)--(4.8)
+with the paragraph after (4.8)), [CLMS22] (Theorems~2.17 and~2.19, Lemma~2.18, Theorem~3.5 and the proof of
+Theorem~2.17) and [JRSTadd]. The bound $O(n^{4k+12w+23}+n^{c_0})$ was re-derived: (4.4) costs at most $n$
+nodes times $O(n^{\alpha})$ with $\alpha=4(k+w')+2$, hence $n^{4k+4w'+3}$, which is $n^{4k+12w+23}$ for
+$w'=3w+5$; the exponent of [CLMS22, Theorem~2.19] is absolute (its vertex-cut subroutine costs
+$O(4^ss\,n^4)$, with at most $n$ iterations); the decomposition of the width test has at most $n$ nodes, so
+the correction $+1$ of [JRSTadd] is not needed; and the paper's argument that this decomposition has the
+required component property was re-derived. In the proof of \texttt{thm:long-cycle-algorithm}: $n^{k\ell}$
+candidate families, the cost per family, $c_2=c_1+71$ (since $k\le k\ell/2$ and $b\ge1$), at most
+$|E|+1\le n^2$ calls, $c=c_2+1$ (since $k\ell+b\ge2$) and $p(r)\le C(k+\ell)^d$. Every Lean statement of a
+count or an exponent was compared with the paper, including its quantifier order. No unjustified cost
+step was found in either round; the time bounds themselves are not formalized
+(Section~\ref{sec:time}).
+
+\paragraph{Round 1 (2 doubts, 2 nits; 2 confirmed).} The doubt on the long-cycle decision (rated an error
+by the second reader) is the one described under attack~4; the model was changed. The second doubt
+(re-rated a nit): the algorithm of \texttt{prop:jrst-linkage} is applied in the Lean to an arbitrary
+decomposition, and the component property that justifies its cost is proved separately, for the
+construction of the width test described in the paper, without being part of the model of the width test;
+this is stated in Section~\ref{sec:time} and in the docstrings. Nits: the recursion of [Johnson2001, (4.4)]
+as written has no base case for the empty linkage (documented); the claim of line 356 that the width test
+gives a decomposition of width polynomial in $k+\ell$ had no statement (now
+\lname{sec_intro.long_cycle_width}).
+
+\paragraph{Round 2 (1 error, 1 nit; the error confirmed).} The derivation of \texttt{prop:jrst-linkage}
+invokes the property of the decompositions produced by the width test (line 10221), which was not a
+hypothesis of its proof: \lname{par_jrst_correctness.width_test_property} is now a hypothesis of
+\lname{prop_jrst_linkage} and of \lname{thm_long_cycle_algorithm.step_remark_direct}, unused (the output
+specification holds for every decomposition), and the docstrings state the gap between the two models. The
+nit: a helper that gives the disjoint cycles of a cylindrical grid from its data generalizes the two claims
+that use it, which take the definition of $G_k$ and the distinctness of its vertices as hypotheses
+(documented).
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Review of the first revision}\label{sec:review-revision}
+
+The first revision of the paper (Section~\ref{sec:scope}) led to three kinds of changes: every reference to a
+line of \texttt{main.tex} was renumbered; the statements of the changed claims were updated and the new
+claims stated (\lname{sec_intro.webs_questions.q64}, now the restricted answer to Question~6.4;
+\lname{sec_intro.webs_questions.q64_remark}; \lname{def_s3_grid.union_acyclic}; the definition
+\texttt{HKMM26bQuestion64YesRestricted}) and the docstrings of the claims concerned by the other changed
+sentences were updated; and the new claims were proved, with three new modules of helper lemmas. No proof
+takes \lname{sec_intro.webs_questions.q64} or \lname{def_s3_grid.union_acyclic} as a hypothesis, and the
+other changes of the paper change no statement, so nothing else depends on the changes. Two independent
+statement reviews and a hostile review in three parts then examined everything that had changed; every
+error and doubt was checked by a second independent reviewer.
+
+\paragraph{The renumbering.} The correspondence between the lines of the two versions was computed from the
+two files (each unchanged line corresponds to an identical line; lines 329, 4495, 8120 and 10071 of the
+first version start the shifts by $+1$, $+2$, $+3$ and $+4$). Each number in the documentation of the
+formalization, of the tests and of the report was classified as a reference to a line of \texttt{main.tex} or not, and the references
+were renumbered by this correspondence; a second pass renumbered the line numbers quoted in the code of
+the test scripts, and each of its 963 changes was checked by its context (five were numeric constants, not line numbers, and were
+restored). All test scripts were run again, and their outputs differ from the earlier ones only in the
+renumbered references and in the intended changes. An independent reviewer drew 150 of the 10\,346
+renumbered references at random and found each one pointing at the text it quotes or describes, except two
+that were already inaccurate before the revision (a row of the overview table, one line off, and a range
+in the docstring of a test script; both corrected); drew 30 of the 492 numbers left unchanged (years, arXiv
+identifiers, pages, exponents, counts, coordinates: all correctly left alone); and checked all 19 references to lines of other
+files against the sources. For the frozen files the check is mechanical: the generator of
+Appendix~\ref{sec:frozen-diff} verifies that the commit of the revised paper changes, in these files,
+only numbers, each one according to the correspondence of lines (2334 lines, 3502 numbers).
+
+\paragraph{Statement reviews.} Two independent reviewers compared every new or changed declaration of
+\texttt{Paper.Defs}, \texttt{Paper.Cited} and \texttt{Paper.Statements} with the revised paper (lines 300,
+317, 328--329, 4126, 4345--4348, 4480, 4496--4501, 8109--8123, 8417 and 10068--10078) and with the sources: Question~6.4,
+the remark and Definitions~2.4, 2.5, 2.10, 2.15 and~4.7 of [HKMM26b], Section~4 of [ReedRST96] (webs and
+grids) and Definition~3.1 of [AKKW16]. One of them printed the elaborated form of the restricted question in
+Lean and checked in Lean that the unrestricted question implies it. They found no error and no doubt, and
+eight nits, all resolved:
+\begin{itemize}
+\item The restricted definition kept the hypothesis $c\ge1$ of the unrestricted one, which drops the case
+  $c=h=0$ that the paper's claim covers. Both readings are true, but the justification given for $c\ge1$
+  (that weak $c$-minimality presupposes $c\ge1$) contradicted the definition of weak $0$-minimality, and
+  the argument for the excluded case was given only on paper, and incompletely (the polynomial must first be
+  enlarged). The hypothesis was dropped, so that the statement has the paper's range, and the case
+  $c=h=0$ is proved in Lean (no horizontal path, and one vertex of each vertical path of the lifted web as
+  trivial vertical paths).
+\item A docstring said that neither the paper nor [HKMM26b] states the restricted form; the paper states the
+  restricted answer, and what neither text states is the restricted remark. Corrected.
+\item Line references: line 304 for the statement of the Directed Grid Theorem, which is at line 300, and
+  line 318 for line 317, both older than the revision, and a row of the readings table that did not cite
+  line 329 for Definition~2.5 of [HKMM26b]; corrected. The statement and the proof of the restricted
+  remark cite the comparison of the directed treewidths as lines 10077--10078 and 10076--10078; both ranges
+  contain it (line 10078, with its premise at line 10077), and the docstrings were left as they are.
+\item The readings table had no row for the claim of line 8123; added.
+\item The tables of the report and of the changes to the frozen files still described the state before
+  the revision (see the last part below).
+\end{itemize}
+
+\paragraph{Hostile review: proofs and helpers.} (The proof of the restricted remark examined here was
+replaced after the second revision by a proof along the argument of line 330; see
+Section~\ref{sec:review-revision2}.) The hypotheses of the three new proofs against the paper's
+justifications, and the new helper lemmas against the proof rule and against the written argument on which
+they are based. \lname{sec_intro.webs_questions.q64} takes exactly \lname{sec_intro.poly_dgt} and the
+restricted remark, as the paper's sentence and the proof of \lname{sec_intro.webs_questions.q62} do; the
+proof of the remark uses part~(4) of \lname{sec_main_patterns.decomp_compat} and
+\lname{sec_prelim_digraphs.reach_self}; the definitions of split webs and of their certificates match the
+written argument; no helper imports a proof, and none takes or states a claim. No error; three nits:
+\begin{itemize}
+\item Two private helpers of the proof of \lname{def_s3_grid.union_acyclic} derived again, from
+  \texttt{obs:subpath}(i), parts of \lname{def_s3_grid.cell_subpath} (line 8127, four lines after the claim),
+  the paper's own statement of the properties of the cells $U_x\cap Z_y$. The proof now takes that claim as a
+  hypothesis (a tacit use, without circularity: its proof does not use the claim of line 8123).
+\item The comparison $\mathrm{dtw}_{\mathrm{HKMM26b}}\le\mathrm{dtw}$ of line 10078 is needed for every
+  digraph, but part~(4) of \lname{sec_main_patterns.decomp_compat} covers only the digraphs with a vertex,
+  and its docstring sets the empty digraph aside. The proof supplies that case (a decomposition with one
+  node and an empty bag, which uses \lname{sec_prelim_digraphs.reach_self}); the proof-structure table says
+  so.
+\item The report was stale (see below).
+\end{itemize}
+
+\paragraph{Hostile review: edge cases and witnesses.} The degenerate parameters of the restricted question
+($h=0$, $v=0$, $c=h$, $c=0$), the coefficient ring of the polynomial, the empty digraph (an independent reviewer proved
+in Lean that the directed treewidth of [HKMM26b] of the empty digraph is $-1$, so that it raises no problem),
+the substitution that defines the polynomial, and the witnesses of the new statements. No error in the
+Lean. One doubt and two nits: the report described the state before the revision (confirmed by a second
+independent reviewer, and rated an error); the two new claims had no computational test, and two scripts now test them
+(\texttt{tools/s3\_grid\_union\_acyclic.py} and \texttt{tools/intro\_q64\_webs.py},
+Section~\ref{sec:tests}); and the witness of \lname{sec_intro.webs_questions.q64_remark} is the identity,
+because its hypothesis is the closed proposition that the main theorem holds with a polynomial bound; its
+docstring now says so, and it is listed among the limitations below.
+
+\paragraph{Hostile review: renumbering and report.} Besides the checks of the renumbering described above,
+this part compared the report with the final state. It raised eight errors and one doubt about the report
+(all confirmed by a second independent reviewer, the doubt as a nit) and six nits. The errors: the scope, the
+proof-structure section, the reproduction section, the review section, the sources of the proof-structure
+and cited-results tables and the table of the changes to the frozen files still described the state before
+the revision (the claim on Question~6.4 false and without proof, the audit failing, the counts and logs of
+the earlier audit, no rows for the new claims), and the generated tables and the PDF predated the revision.
+The doubt: the generators read the earlier audit log by default. The nits: passages of this section that
+presented the refutation of the unrestricted claim and the finding on line 4480 as current, without an
+account of the review of the revision and without the restricted remark among the proofs that differ from
+the paper's; the missing row of the readings table; two references already inaccurate before the revision;
+references to lines of the introduction below line 329, which the renumbering did not touch and two of
+which were wrong (lines 318 and 304, see above); the line labels of four checks of
+\texttt{rem:closing-size} in a test script, off by one or two lines; and a test script that prints a running
+time without the report saying so. Resolution: the generators now read the newest audit log; the tables of
+the report were regenerated from the final audit log; the table of the changes to the frozen files covers
+the revision and the renumbering, and its generator checks it against the history since the original
+freeze (Section~\ref{sec:frozen-changes}); the hand-written sections were rewritten for the final state;
+and the nits were corrected.
+
+\paragraph{Counts and outcome.} In all, the review of the first revision raised 8 errors, 2 doubts and 19
+nits. The second readings confirmed all ten errors and doubts, nine as errors and one as a nit; all ten
+concern the report, and none the Lean statements or proofs. Every point was resolved. The corrections were
+not examined by a further round of review; the audit was run after them and passed
+(\texttt{report/logs/audit-revision1.log}), and the tag \texttt{frozen} was then moved to the revised
+statements.
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Review of the second revision}\label{sec:review-revision2}
+
+The second revision of the paper (Section~\ref{sec:scope}) changed three places: it adds the sentence of
+line 330, which argues for the restricted answer to Question~6.4 of [HKMM26b] in a cylindrical grid; it
+removes the footnote of line 607; and it rewords the summary of \texttt{lem:prune} at line 4497. The
+complete difference of the two versions of \texttt{main.tex} was computed first: it consists of these three
+changes and nothing else (no change in comments, labels, the bibliography or the class file).
+
+\paragraph{The changes.} Every reference to a line of \texttt{main.tex} from line 330 on was renumbered
+by $+1$, with the same procedure and the same checks as after the first revision: every changed line
+differs from the line it replaces only in numbers, each one according to the correspondence of lines;
+every candidate number on a line written since the first renumbering was read in its context; and a
+sample of 64 renumbered references, including all those nearest to the new line, was checked against the
+revised paper. In the frozen files the generator of Appendix~\ref{sec:frozen-diff} checks the renumbering
+mechanically (2341 lines of 42 files, 3510 numbers). All test scripts were run again; the script for
+\texttt{lem:prune} also covers the reworded summary (Section~\ref{sec:tests}). The sentence of line 330 led
+to four new claims, \lname{sec_intro.webs_questions.obs61} and \lname{sec_intro.webs_questions.obs26} (the
+two observations of [HKMM26b] that it cites; a cited result that is proved in Lean is a claim of the
+paper) and \lname{sec_intro.webs_questions.grid_web_minimal} and
+\lname{sec_intro.webs_questions.grid_web_weakly_minimal} (its two halves), with four definitions for the
+web constructed in the proof of [HKMM26b, Observation~6.1] (\texttt{obs61Hor}, \texttt{obs61Ver},
+\texttt{obs61H}, \texttt{obs61V}). The four claims were proved, and the restricted remark
+\lname{sec_intro.webs_questions.q64_remark} was proved again, along the argument of line 330, with two new
+helper modules (\texttt{Paper.Lib.WebGrid61}, \texttt{Paper.Lib.WebMinimal}). The other two changes
+concern no statement: the removed footnote was the claim of OV-1, which is resolved, and the reworded
+sentence of line 4497 restates the bound of \texttt{lem:prune}, as the docstring of the statements of
+Section~5 now says.
+
+\paragraph{What was checked.} One pass by two independent reviewers, each asked for substantive problems
+only. The first compared the new definitions and statements with line 330 and with [HKMM26b]: the
+definitions of the web with the proof of Observation~6.1, Definition~2.11 and Figure~11 of [HKMM26b] (the
+labels of the source's proof do not fit the orientation of its Definition~2.11; a script checked, for
+$k=1,\dots,11$, that the automorphism $v_{i,j}\mapsto v_{2k+1-i,j+1}$ of $G_{2k}$ carries the web of the
+other repair onto the Lean lists, and the paths for $k=2$ were evaluated in Lean); \lname{sec_intro.webs_questions.obs61}
+against Observation~6.1 and Definition~2.4 (which is \texttt{def:minimal}); the readings of
+\lname{sec_intro.webs_questions.grid_web_minimal} (every set of kept paths, $h=0$ included, all vertical
+paths kept, the $2$-horizontality of the reduced web tacit and true) and of
+\lname{sec_intro.webs_questions.grid_web_weakly_minimal} ($h=|\mathcal H|$); and
+\lname{sec_intro.webs_questions.obs26} against Observation~2.6 and Definition~2.5 (not stronger than the
+source). The second compared the hypotheses of the new proofs with the paper's argument and with the
+source's proofs, checked the proof of Observation~2.6 against the source's proof step by step, checked the
+helper lemmas of \texttt{Paper.Lib.WebMinimal} against the definition of butterfly minors and the proof
+rule, and printed the axioms of the new theorems.
+
+\paragraph{What was found, and the resolution.} No statement-level problem, and no false claim. Three points
+concern the proof structure; all three were resolved by documentation, in the docstrings and in the
+proof-structure table (Section~\ref{sec:structure}).
+\begin{itemize}
+\item The proof of \lname{sec_intro.webs_questions.q64_remark} takes the web of the grid in split form
+  (every path the concatenation of two disjoint pieces) from the helper result
+  \texttt{Paper.Lib.WebGrid61.obs61\_isSplitWeb}, a property of the construction that implies the
+  $2$-horizontality conjunct of \lname{sec_intro.webs_questions.grid_web_minimal} (and of
+  \lname{sec_intro.webs_questions.obs61}) for the kept paths; that conjunct is therefore not used. The
+  helper was kept: the lifting through butterfly contractions is formulated for split webs, which no claim
+  of the paper states and which the decompositions of a $2$-horizontal web, sharing a junction vertex, do not
+  directly provide.
+\item The proof does not use \lname{sec_intro.webs_questions.grid_web_weakly_minimal}, the second half of
+  line 330: it lifts the minimality of the first half to the digraph and applies Observation~2.6 there,
+  because weak minimality has no direct lifting argument. The second half is proved separately and is used
+  by no proof.
+\item The proof of \lname{sec_intro.webs_questions.obs26} takes, for the source's sentence ``$S$ must hit
+  every path in $\mathcal L\setminus\{L\}$ and must be disjoint from $L$'', the step
+  \lname{lem_chain_of_cuts.step_1c_one_per_row} of the proof of \texttt{lem:chain-of-cuts}, which makes the
+  same argument for the same kind of separator. It was kept: the step is a general statement whose proof
+  assumes nothing, so there is no circularity.
+\end{itemize}
+Both independent reviewers also raised the classification of the transfer of the web and of the minimality of its
+horizontal paths from the grid, a butterfly minor of the digraph, to the digraph itself. In their view it is
+a step that needs an argument which neither the paper nor [HKMM26b] gives, which would make it a finding:
+the minimality lifts with a lift of each arc that does not depend on the path, but with a lift chosen path
+by path it can fail (as random examples showed), and the paper's order of steps, Observation~2.6 applied in
+the grid, cannot be followed as written, since no argument is known for lifting weak minimality. This view
+was not adopted. The paper uses the butterfly minor in the usual way, the step uses only what the paper has
+at that point, and the Lean proof supplies it (\texttt{Paper.Lib.WebMinimal}); under the criteria of the
+validation a terse step is not a defect, and this one is proved. After the review, the docstrings of
+\lname{sec_intro.webs_questions.q64} and \lname{sec_intro.webs_questions.q64_remark} were revised: they
+describe the transfer as left tacit by the paper and supplied by the Lean proof, and explain the change in
+the order of the two steps of line 330.
+
+\paragraph{The remaining findings.} After this review, the four points that were still findings were
+reconsidered by applying the criteria of the validation as written (a terse step is not a defect, and
+neither is a reading that the text settles), and all four were withdrawn.
+\begin{itemize}
+\item The transfer of the web of line 330 from the butterfly minor to the digraph, which was what remained of
+  the finding on line 328: a terse step, proved in Lean, as explained above.
+\item Lines 383--384 (Section~\ref{sec:review-a6}): the gloss ``That is, the end of the path can be routed
+  back to its beginning'' begins with ``That is'' and restates the definition given in the sentence before
+  it ($B(S_\ell)$ well-linked to $A(S_0)$), which settles ``routed back'' in the sense of that definition; the
+  reading as one linkage of order $w$, false as an equivalence, is not the reading of the text. The Lean
+  statement, which states the consequence common to all readings, is unchanged; its docstring and the
+  readings table were updated.
+\item OV-2 (lines 561, 1135 and 1331--1332): the density step of the overview, stated for an arbitrary
+  fraction $\delta$, follows from \texttt{thm:density} and \texttt{lem:dense-anchored}, which ask that
+  $1/\delta$ be an integer, applied at $\delta'=1/\lceil1/\delta\rceil\le\delta$: their density hypotheses at
+  $\delta$ imply those at $\delta'$, and their bounds at $\delta'$ stay polynomial in $1/\delta$. So the rest of
+  the paper establishes the claims of the overview.
+\item OV-9 (line 602): the remark that numbering the paths of an ordered web gives a clock belongs to the
+  comparison with [HKMM26a]; it was checked against [HKMM26a, Definition~9.1] and is correct and elementary.
+  It is a statement about the literature that agrees with its source.
+\end{itemize}
+The overview table, the readings table and the docstrings concerned were updated accordingly.
+
+\paragraph{Outcome and limits of this review.} The final audit passes in one run
+(\texttt{report/logs/audit-revision2.log}), and the tag \texttt{frozen} marks the statements of the second
+revision. The review of this revision was a single pass restricted to substantive problems: the
+attacks on the definitions down to Mathlib, on edge cases, on the readings and on the running times were not
+carried out again on the changes, and the documentation and the report were not reviewed separately.
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Conventions established by the review}\label{sec:review-conventions}
+
+The resolutions were applied uniformly, as the following conventions, to the whole library and not only to
+the places where a point was raised.
+\begin{enumerate}
+\item[(a)] No helper lemma of \texttt{Paper.Lib} states a claim of the paper, nor a conjunct of one. A
+  helper that needs the content of a claim takes the claim as an argument and is derived from it, and every
+  proof that uses such a helper takes the claim as a hypothesis. Definitional unfoldings are not claims;
+  the few that coincide with a claim (the arcs of a union, line 3308; the disjointness of the outer
+  interfaces of a path of well-linked sets; the absence of loops in $H_3$, line 6233, and the finiteness of
+  the set of paths, line 5936, proved inside definitions that need them) are documented where they occur. One
+  helper used by the proof of the restricted remark, \texttt{Paper.Lib.WebGrid61.obs61\_isSplitWeb}, states a
+  property of the construction of [HKMM26b, Observation~6.1] that the paper does not state and that implies
+  a conjunct of two claims for the kept paths; it is used because the lifting needs this stronger form, and
+  it is documented (Section~\ref{sec:review-revision2}).
+\item[(b)] A claim that the paper's proof invokes explicitly (``by'', ``thus'', ``hence'', ``since'')
+  stays a hypothesis even when the Lean proof does not need it. The audit reports it as unused, and the
+  proof-structure section explains why it is not needed. The final audit reports 23 such hypotheses, in 16
+  proofs. The few exceptions, where an invoked claim is not a hypothesis, are listed and explained in
+  Section~\ref{sec:structure}.
+\item[(c)] A result that the paper's proof uses tacitly is a hypothesis like any other, and the docstring
+  of the proof records the tacit use; a tacit use that a Lean proof turns out not to need is not a
+  hypothesis.
+\item[(d)] Every step that the paper's proof states and later uses has a statement of its own, with a
+  docstring, a non-vacuity witness and a proof, and the proof of the composite claim takes it as a
+  hypothesis. Computed values and inequalities between parameters always have a statement. Trivial case
+  dispatches (``The case $s=0$ is immediate'', line 5365; ``The case $r=0$ is immediate'', line 9127) are
+  folded into the step they complete, and its docstring says so.
+\item[(e)] A statement of a proof step that is weaker than the paper's step is an error of the statement:
+  it was corrected in the frozen files to say what the paper says, and proved again. No statement was
+  weakened, and no hypothesis was added, to make a proof go through.
+\item[(f)] A cited result whose content is proved in Lean is not an assumption: [BangJensenG02,
+  Proposition~1.4.1], in the form that the paper uses, is the claim \lname{obs_walk_path.source}.
+\item[(g)] Every change to the frozen files is listed with its reason (Section~\ref{sec:frozen-changes}), and
+  their history since the original freeze is reproduced in Appendix~\ref{sec:frozen-diff} (the two
+  renumberings of the line references, after the two revisions, are described there and checked
+  mechanically).
+\end{enumerate}
+In all, the corrections added 60 claims (from 1162 to 1222), almost all steps and parameter facts under
+convention~(d), the first revision of the paper two more (1224), and the second four more (1228). The final
+audit (\texttt{report/logs/audit-revision2.log}) checks the axioms, the proof rule and the theorems of
+\texttt{Paper.Main}, and passes; its kernel replay accepts all 22\,994 declarations of the 196 modules.
+(Before the first revision, the audit failed only on the unrestricted form of
+\lname{sec_intro.webs_questions.q64}, which was false and had neither a proof nor a theorem of
+\texttt{Paper.Main}.)
+
+% ---------------------------------------------------------------------------------------------------
+\subsection{Remaining limitations}\label{sec:review-limits}
+
+\paragraph{Steps whose hypotheses cannot hold together if the paper is right.} A step stated under the
+assumption of a proof by contradiction, or of a case that the proof eventually excludes, has hypotheses
+that cannot all hold if the paper is right, so it is true vacuously by design; its formalization is
+nevertheless faithful, and its proof follows the paper. Where the step uses only a consequence of the
+assumption, it was stated with that consequence instead, which avoids the vacuity
+(\lname{lem_levels.step_chain_ineq}, with $y'\ge1$; \lname{thm_core.part_core_2.fact_a.copies}, without the
+sets of nodes $I_1,I_2$). The remaining such steps, and what is witnessed:
+\begin{itemize}
+\item \lname{lem_locate_cut.step_choose} (Section~12): a cut at which (S1) fails at $m+1$ and (S2) fails at
+  $m$. Each pair of these three conditions is witnessed (three instances).
+\item \lname{lem_locate_cut.step_contradiction} (conclusion \texttt{False}: $r+1$ disjoint paths from
+  $\mathrm{Bef}(\Omega)$ to its complement across a cut $\Omega$): two instances, one with a cut and a
+  linkage of the wrong size, one with $r+1$ such paths across a set that is not a cut.
+\item \lname{lem_ordered_middle.om_rows.step_bands} and \lname{lem_ordered_middle.om_rows.step_slab}: the
+  case assumption ``we may assume that there is no cycle'' of the proof of \texttt{lem:ordered-middle}(i),
+  which never holds if \texttt{thm:closing} is right (its proof ends with a cycle for every setting). The
+  setting is witnessed; in the instance, $\bar D$ has long cycles.
+\item \lname{lem_s3_lift.acyclic_step_4}, \lname{lem_s3_lift.acyclic_step_6},
+  \lname{lem_s3_lift.acyclic_step_7} and \lname{lem_s3_lift.acyclic_step_8}: the hypothesis that $C$ is a
+  cycle of the union $F$ of the references and the lift, the assumption of the proof by contradiction of
+  \texttt{lem:s3-lift}(iii). The lift setting (with the index $g$, and a move in $S_g$ for the last step) is
+  witnessed.
+\item \lname{thm_s3_extraction.step_growth}: the hypotheses of the proof by contradiction of lines
+  9417--9429; all of them are witnessed except the bound $m_M\le p!/2$, which contradicts the others.
+\end{itemize}
+
+\paragraph{Witnesses conditional on a deep hypothesis.} Five statements have a hypothesis that is itself a
+deep result, so that a witness would need that result: \lname{prop_grid_lower_bound} (a function as in the
+Directed Grid Theorem; witnessed from \lname{thm_grid_main}), \lname{prop_rst_lower.extend_range} (the
+content of [RST94]; witnessed from \lname{prop_rst_lower}), \lname{lem_anchored_grid.step_restrict} (its
+first hypothesis is \lname{lem_anchored_grid.grid} at width $W(K)$; the hypotheses of the second part are
+witnessed), the cited \lname{HKMM26b_sec_6_remark} and the claim
+\lname{sec_intro.webs_questions.q64_remark} (their hypothesis is the polynomial Directed Grid Theorem, a
+closed proposition, which holds by \lname{Paper.Main.sec_intro.poly_dgt}; the witness of the second is the
+identity, and the hypotheses inside its conclusion are witnessed with those of
+\lname{sec_intro.webs_questions.q64}; Section~\ref{sec:cited}).
+
+\paragraph{The standing assumption of Section~8.} The 64 statements of Sections~8.1--8.4 that assume the
+standing assumptions of lines 5548--5552 (the closed and the open settings of Sections~8.3 and~8.4 include
+them) carry the clause that $D$ contains no good path of well-linked sets of width $w$ and length $\ell$.
+This is the case of the proof of \texttt{thm:pair-preparation} in which $D$ has a linked set of at least
+$N_p(n,g,w,\ell)$ vertices on a path but no good path. No explicit digraph is known with both properties: a
+witness would need a proof that a digraph with such a large linked set has no good path. All the other
+hypotheses are witnessed together, in explicit parametric instances whose sizes are never evaluated: the
+construction of Section~8.1, the ear graph, independent sets, the cycles, the portal sets, the minimal
+portal linkages, a selection without events and the retained paths, in the complete digraph on
+$N_p(2,1,1,1)+1$ vertices (with $n=2$ and $g=w=\ell=1$); and the open setting, with a 3-connected subgraph
+of the ear graph, in the enlarged instance of Section~\ref{sec:review-a5}. The clause itself is not witnessed (it fails in these
+instances), and no instance is known in which it holds together with the others. These statements are
+therefore validated conditionally on the case that the paper's proof considers, like the steps above;
+none of them was found vacuous for another reason.
+
+\paragraph{Three possibility remarks of Section~12.} Lines 7109 (``a row can meet its own auxiliary
+paths, \dots{} so $W_R$ can repeat a vertex''), 7110 (``a row can also meet the auxiliary paths of other
+rows'') and the second half of 7119 (``a cut need not separate the clusters on the two sides of an
+index'') assert that something can happen. They are claims of the paper, and they are proved, but by
+explicit instances in \texttt{Paper.Checks}, outside \texttt{Paper.Statements}:
+\lname{Paper.Checks.fig_stage2_close_rows_repeat}, \lname{Paper.Checks.fig_stage2_close_rows_other}
+(with examples that apply the steps of \texttt{lem:close-rows} to the instance and show the bound on
+congestion attained) and \lname{Paper.Checks.sec_stage2_cuts_not_separating}. The instances live in the
+explicit Stage~2 setting of \texttt{Paper.Checks} ($w=1$, $\ell=2$, with the explicit thresholds of
+\texttt{def:closing-params}), and the proof rule allows a proof of \texttt{Paper.Proofs} to use only
+Mathlib, \texttt{Paper.Defs}, \texttt{Paper.Lib} and its hypotheses, so no proof can use that setting.
+These three remarks are therefore not among the 1228 claims composed in \texttt{Paper.Main}; their proofs
+are checked by Lean's kernel with the rest of the library. No statement assumes or claims the properties
+that the remarks say can fail. The first half of line 7119 (``Every row is simple at a cut'') is a
+universal claim that restates \lname{lem_order_at_cut.iii} for the rows and $G=D_0$.
+
+\paragraph{The review of the second revision.} The changes made for the second revision of the paper were
+examined in one pass restricted to substantive problems (Section~\ref{sec:review-revision2}): the statements
+against the paper and the source, the hypotheses of the proofs and the helper lemmas. The other attacks of
+the hostile review were not carried out again on these changes, and the documentation and the report were
+not reviewed separately.
+
+\paragraph{Proofs that differ from the paper's in a documented way.} Every claim is proved along the
+paper's argument, with the differences in its hypotheses explained in Section~\ref{sec:structure}. The
+differences in the argument itself, all documented there or in the docstrings, are these:
+\begin{itemize}
+\item the restricted remark of [HKMM26b] for Question~6.4 (\lname{sec_intro.webs_questions.q64_remark},
+  line 328) is proved along the argument of line 330, in the grid; the Lean supplies the transfer, which the
+  paper leaves tacit, of the web and of the minimality of its horizontal paths from the grid to the digraph
+  (with a fixed lift of each arc), applies Observation~2.6 of [HKMM26b] in the digraph rather than in the
+  grid, takes the web in split form from a helper result about the construction, chooses the order of the
+  grid, and extends the comparison of the two directed treewidths of lines 10076--10078 to the empty
+  digraph;
+\item the proof of [HKMM26b, Observation~2.6] (\lname{sec_intro.webs_questions.obs26}) follows the source's
+  proof, with the step \lname{lem_chain_of_cuts.step_1c_one_per_row} of the paper's proof of
+  \texttt{lem:chain-of-cuts} for one of its sentences;
+\item the claim of line 8123 (\lname{def_s3_grid.union_acyclic}) comes with ``which follows from
+  conditions (W1)--(W3)'' only; the Lean supplies the argument, a potential that increases along every arc
+  of the union;
+\item the claim that the width test builds arboreal decompositions (\lname{par_jrst_correctness.refinement_is_decomp})
+  has no argument in the paper; the Lean supplies one from later sentences of the same paragraph;
+\item \lname{thm_hole.step_windows_disjoint} and \lname{thm_hole.step_seqpath} use the premises of line
+  7664 instead of line 7664 itself, which, as stated for the sweeps, does not apply to the kept crossers of
+  the formalization;
+\item the claims about figures are proved by evaluation on the drawn instance, without the results that
+  the captions invoke; in Stage~2 the chain of cuts and the nested slices are fixed in the formal setting
+  with the properties that the paper derives for them; and the algorithms of Section~15 enter through their
+  output specifications, so that \lname{prop_jrst_linkage} carries no content beyond its running time and
+  the component property of the width test plays no role in the formal statements;
+\item \lname{prop_grid_lower_bound.step_contract} (line 4036, ``every butterfly contraction becomes an
+  edge contraction'') was first stated only through its consequence, that the underlying graph of a
+  butterfly contraction is a minor of the underlying graph; it now also states that this underlying graph
+  is the edge contraction (the graph $G/e$ of Diestel's Section~1.7), and the proof of
+  \texttt{prop:grid-lower-bound} uses the first conjunct;
+\item \lname{lem_close_grid.step_P_avoid_returns} (line 9851) and
+  \lname{sec_intro.webs_questions.grid_web_weakly_minimal} (line 330) are proved but used by no proof, and the
+  23 unused hypotheses of convention~(b) are explicit invocations that the Lean proofs do not need.
+\end{itemize}

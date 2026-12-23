@@ -1,0 +1,32 @@
+==============================================================================
+Embedding criterion constants and Stage 1 counting steps (main.tex 6224-6298, 6390-6456, 6025-6069)
+==============================================================================
+
+-- rigorous rational enclosure of e
+     2.718281828459045 < e < 2.718281828459045
+PASS  enclosure of e is consistent (e_lo < e_hi, width < 1e-18)
+
+-- cor_weight.edge_count (lines 6271-6272)
+PASS  3/128 < 1/(2e): 3/128 = 0.023438, 1/(2e) > 0.183940
+     slack factor 1/(2e) / (3/128) > 7.848
+PASS  3 d^2/128 - (3k_H - 1) d^2/(128 k_H) = d^2/(128 k_H) > 0 for all k_H >= 1, d > 0  [d**2/(128*k_H)]
+PASS  t |V_a| = (d/(2e)) d = d^2/(2e) and |V_a| = d = 2 e t (so |V_a| >= 2et holds with equality)
+PASS  t |V_a| - 3 d^2/128 = d^2 (1/(2e) - 3/128) > 0 for every d > 0 (by the enclosure of e)
+NOTE  k_H = |V(H)| + |E(H)| >= 1 when H has a vertex, so d^2/(128 k_H) is defined (no check needed)
+
+-- lem:subcubic and the counts used by cor:weight and thm:core part 1
+PASS  lem:subcubic counts, degree <= 3, disjoint added arcs, < 3k_H non-incident arcs per arc, part 1 of thm:core  [5135 instances (all digraphs on <= 4 vertices, 900 random on 5-7), max (#non-incident arcs)/(3k_H) = 6/7]
+NOTE  for H = m isolated vertices, an arc of H_3 has 3m-3 non-incident arcs and 3k_H = 3m: the bound
+      'fewer than 3k_H' is asymptotically tight (ratio (m-1)/m), so the constant 3 in 3d^2/128 is needed.
+PASS  H = 7 isolated vertices: 18 non-incident arcs, 3k_H = 21
+PASS  equality |E(H_3)| = 3 k_H occurs (H = two isolated vertices: 6 = 3*2); still < 3k_H non-incident arcs
+
+-- thm:core part 3 (line 6424) and lem:geosystem (6043-6045, 6068-6069)
+PASS  ceil(g/|J|) >= g/n = d' for g = n d', 1 <= |J| <= n  [32800 triples, n, d' <= 40]
+PASS  load q/g = beta for the weights 1/g; 1 <= beta |Z| with |Z| integer implies |Z| >= ceil(g/q)  [3600 pairs (g, q) <= 60, 709640 values of |Z|]
+
+-- thm:core part 5 (line 6455)
+PASS  theta d'^2 = d'^2/(4096 k_H) <= d'^2/(128 k_H) for all k_H > 0 (ratio 1/32)
+NOTE  hence 'fewer than theta d'^2' pairs meet implies 'at most d'^2/(128 k_H)' (hypothesis of cor:weight)
+
+RESULT: PASS (all checks)

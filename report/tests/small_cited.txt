@@ -1,0 +1,19 @@
+== obs:walk-path (3277-3280): 3000 random walks
+  a path from st(W) to en(W) using vertices and arcs of W always exists (trivial if closed): PASS
+== prop:grv (3417-3426): all digraphs with <= 5 vertices
+  9847 digraphs: a proper colouring with L = (vertices of a longest path) colours exists: PASS
+== obs:greedy (3447-3456): all graphs with <= 7 vertices
+  1253 graphs, d = degeneracy and d+1: colouring and independent set bounds: PASS
+== prop:mader (5616-5619) for q = 1, 2, and Diestel Thm 1.4.3 for k = 1, 2
+  graphs with average degree >= 4q: q = 1: 3949 graphs (<= 8 vertices), q = 2: 47 graphs (<= 10
+  vertices): q-connected subgraph, and (q+1)-connected subgraph with eps(H) > eps(G) - q: PASS
+== prop:indep-transversal (6245-6249; RW12 Lemma 4.2): 10000 random instances
+  classes r = 1..5 of sizes 1..8, t = min|V_i|/(2e), up to 19 edges: an independent transversal always exists: PASS
+  cor:weight instantiation (line 6283): 3d^2/128 < t|V_a| = d^2/(2e) for d = 1..199: PASS
+== prop:menger (3363-3366), line 3360, obs:full-linkage (3301-3305)
+  455605 pairs (X, Y): max linkage order = min separator size (so the 'iff' holds for every s): PASS (6s)
+== prop:pym (3428-3435; Schrijver Cor. 9.12a)
+  825593 quadruples (all for <= 4 vertices; 30 random ones on each digraph with 5 vertices): PASS (28s)
+
+checks: 1883483, failures: 0, time 37s
+RESULT: PASS

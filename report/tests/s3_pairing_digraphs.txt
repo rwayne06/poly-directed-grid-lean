@@ -1,0 +1,45 @@
+Pairing tables on explicit paths of well-linked sets with one-shift routing (seed 7351)
+PASS  C17 def_s3_ordered.identity_required: the full identity matching is one-shift (N<=7)
+PASS  C18 def_s3_ordered.identity_outside_shift: with a forward shift (c,d), an identity pair (e,e) keeps the matching increasing iff e<c or e>d (N<=8)
+PASS  C19 fig_s3_oneshift: {(a1,b1),(a2,b5),(a6,b6)} increasing, one forward shift, two identity pairs; adding (a3,b3) or (a4,b4) breaks monotonicity
+PASS  C21 par_s3_reverse_orders: reversing both orders preserves 'increasing' (N,N'<=6, all matchings)
+
+== width N = 2: cluster pool of 16 clusters, 300 paths ==
+PASS  C21 N=2: increasing linkage through rank p is invariant under reversing both orders (pool, all p)
+INFO  N=2: reversing both witnessing orders destroys one-shift routing in 0 of 16 pool clusters (the paragraph claims reversal only for increasing linkage)
+
+== width N = 3: cluster pool of 30 clusters, 300 paths ==
+PASS  C21 N=3: increasing linkage through rank p is invariant under reversing both orders (pool, all p)
+INFO  N=3: reversing both witnessing orders destroys one-shift routing in 6 of 30 pool clusters (the paragraph claims reversal only for increasing linkage)
+
+== width N = 4: cluster pool of 8 clusters, 37 paths ==
+PASS  C21 N=4: increasing linkage through rank p is invariant under reversing both orders (pool, all p)
+INFO  N=4: reversing both witnessing orders destroys one-shift routing in 6 of 8 pool clusters (the paragraph claims reversal only for increasing linkage)
+
+PASS  C004-C008 references: disjoint paths of D, a_i, b_i bijections, a_i(l)=a^i_pos, b_i(l)=b^i_pos, joining along P_i, R[a_g,b_h] in D_{g,h}  [637 instances, 0 failures]
+PASS  lem:s3-lift (i): every auxiliary digraph Gamma_i (hops between references) is strongly connected  [637 instances, 0 failures]
+PASS  (OS) every bijection allowed by (OS) is in Phi_{i,i}  [637 instances, 0 failures]
+PASS  fibers by disjoint-path search in D_{g,h} equal composed single-cluster fibers  [637 instances, 0 failures]
+PASS  lem:s3-join-pairings (i) identity in Phi_{g,h}(X,X)  [637 instances, 0 failures]
+PASS  lem:s3-join-pairings (ii) composition  [637 instances, 0 failures]
+PASS  lem:s3-join-pairings (iii) extension of intervals  [637 instances, 0 failures]
+PASS  lem:s3-join-pairings (iv) restriction  [637 instances, 0 failures]
+PASS  lem:s3-join-pairings (v) 1 <= |Phi| <= r!  [637 instances, 0 failures]
+PASS  lem:s3-normalization: increasing bijection for <_j is a word of length <= 2p  [39059 instances, 0 failures]
+PASS  lem:s3-growth on real fibers: b > p!/2 or b >= a(1+1/(2L)) (p=1)  [8567 instances, 0 failures]
+PASS  lem:s3-growth on real fibers: b > p!/2 or b >= a(1+1/(2L)) (p=2)  [6490 instances, 0 failures]
+PASS  lem:s3-short-words: long pair => every permutation of every p-set is a word of length <= 2p^3 (p=2)  [5730 instances, 0 failures]
+PASS  lem:s3-growth on real fibers: b > p!/2 or b >= a(1+1/(2L)) (p=3)  [2191 instances, 0 failures]
+PASS  lem:s3-growth non-vacuous cases (b <= p!/2) with p=3  [120 instances, 0 failures]
+PASS  lem:s3-growth on real fibers: b > p!/2 or b >= a(1+1/(2L)) (p=4)  [22 instances, 0 failures]
+PASS  lem:s3-growth non-vacuous cases (b <= p!/2) with p=4  [11 instances, 0 failures]
+PASS  line 8925: the inverse of a realized bijection need not be realized (example found and re-verified by disjoint-path search in D_{g,h})
+  example: width N=3, clusters 1..1, phi = {1: 1, 2: 3} realized in [1,1], inverse {1: 1, 3: 2} not realized
+  cluster S_1: vertices ['a(1)', 'a(2)', 'a(3)', 'b(1)', 'b(2)', 'b(3)', 'x6', 'x7']
+  arcs: a(1)->a(2), a(1)->b(1), a(2)->a(1), a(2)->b(2), a(2)->b(3), a(2)->x7, a(3)->b(3), b(1)->a(1), b(1)->b(3), b(3)->a(1), b(3)->b(1), b(3)->x6, x6->x7, x7->x6
+  order of A(S): ['a(2)', 'a(1)', 'a(3)'] ; order of B(S): ['b(2)', 'b(1)', 'b(3)']
+PASS  line 8925: arc-minimal single-cluster example (width 3, 8 arcs): A well-linked to B, one-shift routing for a1<a2<a3, b1<b2<b3, phi realized, inverse not
+  arcs: a1->b1, a3->b3, a3->b1, a2->b3, a2->b2, b3->b2, b1->b2, b2->a3
+  labels = positions (identity linkage a_l -> b_l); phi: [1, 2] -> [2, 3], 1->2, 2->3; inverse 2->1, 3->2 not realized
+
+RESULT: all checks PASS

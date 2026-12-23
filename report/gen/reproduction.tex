@@ -1,0 +1,163 @@
+% Section "Reproduction" (written by hand).
+All commands are run from the root of the repository unless they start with \texttt{cd}.
+
+\subsection{Versions}
+The Lean project is \texttt{lean/}, a Lake project whose library \texttt{Paper} has 196 modules, all
+imported by \texttt{lean/Paper.lean}. It uses Lean~4.36.0 (\texttt{lean/lean-toolchain}:
+\texttt{leanprover/lean4:v4.36.0}) and Mathlib v4.36.0 (\texttt{lean/lakefile.toml}; revision
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} in \texttt{lean/lake-manifest.json}), and no other
+dependency. Mathlib is prebuilt in the project (in \texttt{lean/.lake/packages}), so that
+\texttt{lake build} compiles only the modules of \texttt{Paper}. The directory \texttt{lean/.lake} is
+not versioned: a fresh copy of the repository needs the Mathlib of the pinned revision first, without
+changes to the manifest or to the toolchain. The test scripts need Python~3 with \texttt{sympy},
+\texttt{networkx} and \texttt{python-flint}, PyPy for some of them, and nauty (\texttt{geng},
+\texttt{directg}); the report needs LuaLaTeX and \texttt{latexmk}, and its generators run pdfLaTeX
+once on \texttt{paper/main.tex}, in a temporary directory, to read the numbers of its labels.
+
+\subsection{Commands}
+\paragraph{Build.} The library is built by
+\begin{leancode}
+cd lean
+lake build
+\end{leancode}
+
+\paragraph{Audit.} The audit of \texttt{PROMPT.md} (section~5) is the script
+\texttt{lean/scripts/audit.sh}, which is not modified. It builds every module under
+\texttt{lean/Paper}, runs \texttt{lean/scripts/Audit.lean} on all of them (axioms of every
+declaration, docstrings and universe parameters of the claims, the proof rule, the independence of the
+proofs, the theorems of \texttt{Paper.Main}; it prints the dependency graph and the unused hypotheses),
+and replays every declaration in Lean's kernel with \texttt{lean/scripts/Replay.lean}; it exits with
+status~0 exactly when all three steps pass. The final audit log was produced by
+\begin{leancode}
+cd lean
+scripts/audit.sh > ../report/logs/audit-revision2.log 2>&1; echo "EXIT $?" >> ../report/logs/audit-revision2.log
+\end{leancode}
+The audit passes in this single run, the kernel replay included, with exit status~0 (the last line of the
+log).
+
+\paragraph{Computational tests.} Each script of \texttt{tools/} prints what it checks and the result
+(Section~\ref{sec:tests}); the saved outputs are rebuilt by
+\begin{leancode}
+for s in tools/*.py; do python3 "$s" > "report/tests/$(basename "$s" .py).txt"; done
+\end{leancode}
+with \texttt{pypy3} in place of \texttt{python3} for the scripts whose saved output was produced with
+PyPy (they are listed in Section~\ref{sec:tests}; the random streams of the \texttt{s3\_*} scripts
+depend on the interpreter).
+
+\paragraph{Report.} The generated parts of the report (\texttt{report/gen/*.tex}) are written by the
+generators of \texttt{tools/report/}, from the Lean files, the audit log, the git history of the frozen
+files and the Markdown sources in \texttt{report/gen/}; the other files of \texttt{report/gen/} are
+written by hand. The generators are run in this order, and the report is then compiled:
+\begin{leancode}
+python3 tools/report/gen_statements.py
+python3 tools/report/gen_readings.py
+python3 tools/report/gen_structure.py
+python3 tools/report/gen_cited.py
+python3 tools/report/gen_overview.py
+python3 tools/report/gen_tests.py
+python3 tools/report/gen_frozen_changes.py
+python3 tools/report/gen_frozen_diff.py
+cd report
+latexmk -lualatex report.tex
+\end{leancode}
+\texttt{gen\_structure.py} and \texttt{gen\_cited.py} read the newest audit log of \texttt{report/logs/}
+(the logs of the rounds, \texttt{audit-round<N>.log}, come before those made after a revision of the paper,
+\texttt{audit-revision<N>.log}), here \texttt{audit-revision2.log}, and print its name; the option
+\texttt{-{}-log} selects another log. \texttt{gen\_structure.py}, \texttt{gen\_cited.py},
+\texttt{gen\_frozen\_changes.py} and \texttt{gen\_frozen\_diff.py} accept \texttt{-{}-check}, which runs
+their checks without writing anything. Each generator states its sources and its checks in its docstring;
+all of them are deterministic. The generators of the tables check their text against lists of words kept
+outside the repository, if the environment variable \texttt{REPORT\_WORDLIST} names them; without it this
+check is skipped, and the output is the same.
+
+\subsection{Logs and what the audit reports}
+The logs are in \texttt{report/logs/}. The final one, for the state of the repository described in this
+report, is \texttt{audit-revision2.log}: the complete output of \texttt{scripts/audit.sh}, kernel replay
+included, with its exit status on the last line. The other logs are those of earlier states of the
+formalization; they are kept for the record and are superseded: \texttt{audit-revision1.log} is the audit
+of the state after the first revision of the paper (it passed, with 1224 claims and 22\,794 declarations
+in 192 modules), and the logs of rounds 1 to 5 (\texttt{audit-round<N>.log}, with the separate kernel
+replays \texttt{replay-round<N>.log} of rounds 2 to 5) are those of the review of the first version of the
+paper (Section~\ref{sec:review}). In round~5 the audit failed only on the claim on Question~6.4 in its
+unrestricted form, which was false, and the kernel replay was run separately.
+
+The final audit reports the following.
+\begin{itemize}
+\item All 196 modules build. The build prints warnings only: the suggestion to use the module system for
+  files that import Mathlib (the project does not use it), linter warnings (deprecated names of
+  Mathlib, an unused section variable, an unused \texttt{simp} argument, a suggestion of a tactic), and
+  notes that four large powers of natural numbers were not evaluated during elaboration.
+\item The library has 1228 claims of the paper (\texttt{Paper.Statements}), 28 cited results
+  (\texttt{Paper.Cited}) and 22\,994 declarations. The dependency graph lists the hypotheses of every
+  proof; every claim has one.
+\item 23 hypotheses, in 16 proofs, are reported as unused. Each of them is a result that the paper's
+  proof invokes explicitly and that the Lean proof does not need; they are explained in
+  Section~\ref{sec:structure}.
+\item There is no error: every declaration of the library uses no axiom besides \texttt{propext},
+  \texttt{Classical.choice} and \texttt{Quot.sound}; every claim has a docstring and no universe
+  parameter; every claim has a proof whose hypotheses are claims and a theorem of \texttt{Paper.Main}
+  whose hypotheses are cited results; and no declaration outside \texttt{Paper.Main} uses the proof of
+  another claim. The audit prints ``\texttt{audit passed}''.
+\item The kernel replay reports that the kernel accepts all 22\,994 declarations of the 196 modules, and
+  the script ends with ``\texttt{audit: passed}'' and exit status~0.
+\end{itemize}
+
+\subsection{Changes to the frozen files}\label{sec:frozen-changes}
+After the statement review, the definitions, the cited results and the statements
+(\texttt{lean/Paper/Defs}, \texttt{lean/Paper/Cited}, \texttt{lean/Paper/Statements}) were frozen; that
+commit carries the tag \texttt{frozen-r0}. Afterwards a frozen file was changed only to correct a
+statement or a docstring, to add the statement of a claim that had none (a step that the paper's proof
+states and uses, a justification, a computed value), or to follow the change of the model of the
+algorithms of Section~15 that the review of the running times led to (Section~\ref{sec:time-review}).
+Of the existing declarations whose Lean text changed, seven statements were strengthened to the paper's
+wording or restated for the objects that the paper counts (\lname{thm_gdl.rows},
+\lname{prop_cycle_packing.step_choose_y}, \lname{sec_prelim_wl.cluster_count},
+\lname{lem_consecutive.source_false_case.reach}, \lname{lem_prep_open_system.step_3},
+\lname{lem_close_grid.step_suppress}, \lname{lem_close_grid.step_subdivision}), and the step
+\lname{prop_grid_lower_bound.step_contract} was strengthened in the same way; the cited result
+\lname{CLMS22_thm_2_19} was restated with the notions of its source; \lname{Stage2Setting.s} was rewritten
+in a definitionally equal form; and six declarations follow the change of the model of Section~15
+(\texttt{IsWidthTestOutcome}, \texttt{LongCycleDecision}, \lname{prop_jrst_linkage.step_width},
+\lname{thm_long_cycle_algorithm} and its steps \lname{thm_long_cycle_algorithm.step_decision_correct} and
+\lname{thm_long_cycle_algorithm.step_decomp_width}).
+
+Each of the two revisions of the paper then led to three kinds of changes. Every reference to a line of
+\texttt{main.tex} in the docstrings was renumbered to the revised version. After the first revision, the
+claim \lname{sec_intro.webs_questions.q64} was restated as the restricted answer to Question~6.4 (with the
+new definition \texttt{HKMM26bQuestion64YesRestricted}), and two claims were added,
+\lname{sec_intro.webs_questions.q64_remark} and \lname{def_s3_grid.union_acyclic}; after the second, four
+claims were added for line 330 (\lname{sec_intro.webs_questions.obs61},
+\lname{sec_intro.webs_questions.grid_web_minimal}, \lname{sec_intro.webs_questions.grid_web_weakly_minimal}
+and \lname{sec_intro.webs_questions.obs26}), with four definitions for the web of [HKMM26b,
+Observation~6.1] (\texttt{obs61Hor}, \texttt{obs61Ver}, \texttt{obs61H}, \texttt{obs61V}). The docstrings
+of the declarations concerned by the other changed sentences were updated (after the first revision, lines
+328, 4480, 4496--4497, 8123 and 10075; after the second, lines 328--330 and 4497), and, after the second
+revision, those that recorded the findings withdrawn on reconsideration (lines 328 and 383--384;
+Section~\ref{sec:review-revision2}). After the review of the changes of each revision, the statements of
+the revised paper were frozen, and the tag \texttt{frozen} was moved to that commit; it now marks the
+freeze after the second revision, and the frozen files of the final state do not differ from it.
+
+The table below lists every change since the original freeze, with its reason, grouped by file in the
+order of the diff; the reason of a change made for a revised paper starts with ``Revision~1'' or
+``Revision~2'', and the last rows cover the two renumberings of the line references. Names are relative to
+\texttt{Paper.Defs}, \texttt{Paper.Cited} and \texttt{Paper.Statements}, and line numbers are those of the
+current \texttt{paper/main.tex}. The table is generated by \texttt{tools/report/gen\_frozen\_changes.py}
+from \texttt{report/gen/frozen\_changes.md}, and the generator checks it against the history
+\texttt{git diff frozen-r0 frozen -{}- lean/Paper/Defs lean/Paper/Cited lean/Paper/Statements}: every file
+that the history changes has a heading, or changed only by the renumberings; every declaration whose
+docstring or Lean text the history changes has a row, or changed only by the renumberings; and every name in
+the first column is a declaration of its file. A change counts as a renumbering when every changed line
+differs from the line it replaces only in numbers, each number $n$ becoming the number of the line of the
+current paper that corresponds to line $n$ of the first version. The generator also checks each part of the
+history separately (the changes before the first revision against the rows without ``Revision'', those
+made for each revision against the rows of that revision): every changed declaration has a row of its
+part, every row of a part names declarations that the part changes, and the kind of each change agrees with
+the part (a new declaration is absent from the earlier version, a change of a docstring leaves the Lean
+text unchanged, and a change of the Lean text changes it). Finally, it checks that the working tree does not
+differ from the tag \texttt{frozen}: the command \texttt{git diff frozen -{}- lean/Paper/Defs
+lean/Paper/Cited lean/Paper/Statements} prints nothing, so the difference from the tag is empty and the
+table lists the history since the original freeze. Appendix~\ref{sec:frozen-diff} gives both: the (empty)
+difference from the tag, and the history in full, except the two renumberings, which it describes; the
+heading of each file in the table gives the pages of its diff.
+
+\input{gen/frozen_changes}

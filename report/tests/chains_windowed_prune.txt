@@ -1,0 +1,77 @@
+tools/chains_windowed_prune.py: Computational tests for Section 5.1-5.2 (sec:chains, sec:chains-def) of paper/main.tex.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+fig:windowed (lines 4530-4576, caption 4568-4574), encoded from the TikZ coordinates
+  three lines, three windows, each window with two crossers                              PASS
+  the data form a windowed web (def:windowed)                                            PASS
+  lines directed left to right                                                           PASS
+  each line meets each window in a non-empty subpath                                     PASS
+  a3[1] is the subpath drawn thick (its vertices lie in [1.2,3.2] on y=0.2)              PASS
+  the crossers stay inside their windows                                                 PASS
+  the right crosser of I_2 misses a3                                                     PASS
+  it meets a1 twice                                                                      PASS
+  it shares an arc with a2 (line 4521: lines may share arcs with crossers)               PASS
+  it sees a1 before a2 (first vertices, white dots)                                      PASS
+  its last vertex on a2 precedes its last vertex on a1 (red dots)                        PASS
+  q of I_3 is directed upward and sees a3 before a1                                      PASS
+  the other crossers meeting a1 and a3 (four of them) see a1 before a3                   PASS
+fig:transition (lines 4595-4622, caption 4616-4620)
+  Up(c,2) = {a3,a4,a5}, Low(c,2) = {a1,a2}                                               PASS
+  Low(c',2) = {a3,a4}, Up(c',2) = {a6,a7,a8}                                             PASS
+  Up(c,2) and Low(c',2) share exactly the two lines a3 and a4                            PASS
+  with k < k' and w0 = 2 the transition is legal                                         PASS
+fig:levels (lines 4705-4745, caption 4735-4743)
+  Y* = {a3,a4,a5}: the common lines with level 2 in both chains, |Y*| = w0+1             PASS
+  first line of Y* in c is a3, state (c,2); last line of Y* in c' is a4, state (c',4)    PASS
+  Up(c,2) contains Y*                                                                    PASS
+  Up(c,2) and Low(c',4) share exactly the w0 lines a3 and a5                             PASS
+  Low(c',4) contains w0 lines of Y*                                                      PASS
+  the transition (c,2) -> (c',4) is legal (k_c < k_c')                                   PASS
+  lambda(c,2) = lev_c(a3) = 2 and lambda(c',4) = lev_c'(a4) = 2                          PASS
+INFO (lines 4496-4497, the summary of lem:prune: a chain after the deletion of 'some lines' for every
+  crosser; 'the total number of lines deleted over all crossers of a window is bounded independently
+  of the number of these crossers'): lem:prune bounds the total over the crossers, not the number
+  deleted for one crosser, which can be |Y(q)| - 1.  Two crossers meeting lines 0..n-1 in opposite
+  orders, w0 = 2:
+    n = 3 lines: deleted per crosser [2, 2] (|Y(q)| = 3); total 4 <= (w0-1)|Ycal|^2 = 9
+    n = 5 lines: deleted per crosser [4, 4] (|Y(q)| = 5); total 8 <= (w0-1)|Ycal|^2 = 25
+    n = 8 lines: deleted per crosser [7, 7] (|Y(q)| = 8); total 14 <= (w0-1)|Ycal|^2 = 64
+INFO (lines 4496-4497, 'bounded independently of the number of these crossers'): the largest total
+  sum_q |Y(q) \ Y^-(q)| over all windows with m crossers (every multiset of m first-contact orders of
+  subsets of the n lines, Ycal = all n lines), for m = 0, 1, 2, ...; lem:prune bounds it by
+  (w0-1)|Ycal|^2 for every m (and the proof even by (w0-1)|Ycal|(|Ycal|-1)):
+    n = 2 lines, w0 = 1: largest total for m = 0..8: [0, 0, 0, 0, 0, 0, 0, 0, 0] (bound 0)
+    n = 2 lines, w0 = 2: largest total for m = 0..8: [0, 1, 2, 2, 2, 2, 2, 2, 2] (bound 4)
+    n = 2 lines, w0 = 3: largest total for m = 0..8: [0, 1, 2, 3, 4, 4, 4, 4, 4] (bound 8)
+    n = 3 lines, w0 = 1: largest total for m = 0..7: [0, 0, 0, 0, 0, 0, 0, 0] (bound 0)
+    n = 3 lines, w0 = 2: largest total for m = 0..7: [0, 2, 4, 4, 5, 5, 6, 6] (bound 9)
+    n = 3 lines, w0 = 3: largest total for m = 0..7: [0, 2, 4, 6, 8, 8, 9, 9] (bound 18)
+  (739332 evaluations of lem:prune in this sweep, counted below)
+lem:prune on the web of fig:windowed, every window, every set of lines, w0 = 1..4
+lem:prune exhaustive on abstract windows: at most 3 lines with at most 4 crossers, and 4 lines
+  with at most 3 crossers; every first-contact order of every crosser; w0 = 1..5 (1..4 for
+  4 lines); every set Ycal for at most 3 lines, Ycal = all lines for 4 lines (a smaller Ycal
+  is the case of fewer lines, since lines outside Ycal play no role)
+  n=0: evaluations so far 739456, failures so far 0
+  n=1: evaluations so far 739766, failures so far 0
+  n=2: evaluations so far 755386, failures so far 0
+  n=3: evaluations so far 3551586, failures so far 0
+  n=4: evaluations so far 4667250, failures so far 0
+lem:prune on random abstract windows: 4 to 8 lines, up to 10 crossers, w0 = 1..6
+Random concrete windowed webs: def:windowed and the claims after it, chains, sequences,
+  lem:prune (concrete and abstract agree)
+
+Counts:
+  INFO lem:prune: sum equals (w0-1)|Ycal|(|Ycal|-1)                  44189
+  lem:prune concrete evaluations                                     18036
+  lem:prune evaluations                                              4705190
+  mutated invalid webs rejected (validator test)                     1445
+  random webs (valid)                                                2000
+  sequences checked                                                  115469
+
+def:windowed (4513-4517): validator accepts valid webs and rejects mutated ones            PASS
+sec_chains claims (4521-4527): meet_in_window, first vertices, line order                  PASS
+def:chain (4582-4591), windows increase (4624), chain subsets (4625)                       PASS
+lem:prune (4631-4649) with the steps of its proof                                          PASS
+figures fig:windowed, fig:transition, fig:levels                                           PASS
+RESULT: PASS

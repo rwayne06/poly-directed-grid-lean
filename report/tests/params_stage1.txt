@@ -1,0 +1,96 @@
+==============================================================================
+Stage 1 parameter arithmetic (main.tex 3752-3769, 6311-6327, 6350-6376, 6461-6499, 396-398)
+==============================================================================
+
+-- def:Hwl and line 3765: explicit construction of H(w,l)
+PASS  H(w,l): vertex and arc counts, disjoint classes, no loops/parallel arcs, k_H independent of chi  [108 constructions, 1 <= w, l <= 6]
+
+-- eq:Hwl-count (3766-3769) on the whole range w, l >= 1
+PASS  2(l+1)w <= 4w^2 l  [5 terms, min coeff 2]
+PASS  (l+2)w^2 <= 3w^2 l  [3 terms, min coeff 2]
+PASS  lw <= w^2 l  [4 terms, min coeff 1]
+PASS  k_H <= 8 w^2 l  [5 terms, min coeff 4]
+PASS  k_H = 2(l+1)w + (l+2)w^2 + lw equals 2(l+1)w + ((l+1)w^2 + lw + w^2)
+PASS  equality case w = l = 1: k_H = 8 = 8 w^2 l (the bound is tight)
+
+-- thm_stage1.kH (6477): k_H >= (3l+2)w >= wL with L = l + 4
+PASS  k_H - (3l+2)w >= 0  [6 terms, min coeff 1]
+PASS  (3l+2)w - w(l+4) >= 0  [2 terms, min coeff 2]
+
+-- tab:params (6355-6373): rows as functions of (k_H, w, l)
+PASS  (P1) n = 16384 k_H = 2^14 k_H
+PASS  (P2) theta = 1/(4096 k_H) <= 1, i.e. 4096 k_H - 1 >= 0 for k_H >= 1 (1/theta = 4096 k_H is an integer)  [2 terms, min coeff 4095]
+PASS  (P3) w0 - 1 = 4w - 1 >= 0 and L - 3 = l + 1 >= 0 for w, l >= 1 (hypotheses w0 >= 1, L >= 3 of thm:gdl)
+     (P4) a(theta) = max(4/theta, 2^11 w0 L) = max(2^14 k_H, 2^13 w L)
+PASS  4/theta = 2^14 k_H and 2^11 * w0 * L = 2^13 w L
+
+-- eq:stage1-bound (6465-6468) for every integer N >= 0
+PASS  N = 2M, M >= 1: 6N^2 - t_P has nonnegative coefficients in M - 1  [3 terms, min coeff 10]
+PASS  N = 2M + 1, M >= 0: 6N^2 - t_P has nonnegative coefficients in M  [3 terms, min coeff 4]
+PASS  N = 0: t_P = 3*1*1 - 4 = -1 <= 0 (and 0 <= 0 with truncated subtraction)
+PASS  brute force 0 <= N <= 10^6
+     (P7) versus prop:linked-path: with g(N) = (N+1)(floor(N/2)+1) - 1 (rem:clms), t_P = 3 g(N) - 1,
+     which is the threshold 3(N+1)(floor(N/2)+1) - 4 of prop:linked-path, one more than the width 3g(N)-2.
+PASS  t_P = 3 g(N) - 1 = 3g(N) - 2 + 1 for 0 <= N < 10^5 (identity)
+
+-- proof of thm:stage1 (6476-6498), with k = k_H, L = l + 4 kept as symbols
+PASS  a(theta) = max(2^14 k_H, 2^13 wL) = 2^14 k_H, since 2^14 k_H >= 2^13 wL on the whole range  [6 terms, min coeff 16384]
+PASS  a(4w, delta_0) = max(4/delta_0 = 8n = 2^17 k_H, 2^13 wL) = 2^17 k_H  [6 terms, min coeff 131072]
+PASS  gamma_0 = 2^23 L^4 a(4w,delta_0)^3 = 2^74 k_H^3 L^4  [2^74 L^4 k^3]
+PASS  d' = h_A(4w, L, 2^14 k_H) = 2^409 k_H^18 w^3 L^28  (151 + 6 + 252 = 409)  [2^409 L^28 k^18 w^3]
+PASS  g = n d' = 2^423 k_H^19 w^3 L^28  [2^423 L^28 k^19 w^3]
+PASS  d' = h_A >= n_A (sec_stage1_params.positivity, 6375)
+PASS  w^2 gamma_0^2 = 2^148 k_H^6 w^2 L^8 <= d'  [2^148 L^8 k^6 w^2]
+PASS  d' <= g and n <= g (so m = max(2g, w^2 gamma_0^2) = 2g)
+PASS  r = 8(n+g) N_I = 2^11 (n+g) n gamma_0 g  (N_I = 128 n gamma_0 m, m = 2g)
+PASS  2^11 (n+g) n gamma_0 g <= 2^12 n gamma_0 g^2, i.e. n <= g
+PASS  2^12 n gamma_0 g^2 = 2^946 k_H^42 w^6 L^60  (12+14+74+846 = 946, 1+3+38 = 42, 4+56 = 60)  [2^946 L^60 k^42 w^6]
+PASS  N <= 2^263 w^6 L^32 r^25 <= 2^263 w^6 L^32 (2^946 k^42 w^6 L^60)^25 = 2^23913 k_H^1050 w^156 L^1532  [2^23913 L^1532 k^1050 w^156]
+PASS  substituting k_H <= 8 w^2 l: N <= 2^27063 w^2256 l^1050 L^1532  (23913 + 3*1050 = 27063)  [2^27063 L^1532 l^1050 w^2256]
+PASS  t_P <= 6 N^2 <= 6 * 2^54126 w^4512 l^2100 L^3064 (the bound of thm:stage1, L = l + 4)  [6*2^54126 L^3064 l^2100 w^4512]
+
+-- input eq:prep-size (lem:prep-size, 5536), re-derived from rows (R4)-(R6) of tab:prep-params
+     gamma_0 = 2^23 L^4 a^3 with a >= 2^13 wL gives gamma_0 >= 2^62 w^3 L^7, so r = 8(n+g)N_I >= 2^10 wL
+     and a(4w, delta_1) = max(4/delta_1 = 8r, 2^13 wL) = 8r.
+PASS  2^62 w^3 L^7 >= 2^10 w L for w, L >= 1
+PASS  N_p = n_g Sigma <= 2^263 w^6 L^32 r^25 for w >= 1, L >= 5, r >= 1 (exact rows, a(4w,delta_1) = 8r)  [6006 terms, min coeff 7410693711188236507108543040556026102609279018600996098525285376506440296955904]
+     N_p = 7410693711188236507108543040556026102609279018600996098525285376506440296955904*L**32*r**25*w**6 + 93536104789177786765035829293842113257979682750464*L**20*r**16*w**4
+
+-- thm:main (6315, 6469): an explicit polynomial bound on t_P(k_H, w, l) for all k_H, w, l >= 1
+     (max(A, B) and A + B are bounded by monomials using that all variables are >= 1)
+     a(theta) <= 2^14 L^1 k^1 w^1;  r <= 2^945.000 L^99 k^42 w^45
+     t_P(k_H, w, l) <= 2^47778.585 L^5014 k^2100 w^2262  (with L = l + 4)
+     t_P(k_H, w, l) <= 2^59420.732 k^2100 l^5014 w^2262  (using l + 4 <= 5 l)
+     (each step uses only monotonicity and max(A,B), A+B <= (coefficient) * (componentwise maximal
+     monomial) for monomials A, B in variables >= 1; it is checked numerically below)
+     degrees of the bound: k_H:2100, w:2262, l:5014
+
+-- thm:intro-stage1 (396-398): O(w^4512 l^5164) uniformly on w, l >= 1
+PASS  l + 4 <= 5l for l >= 1  [1 terms, min coeff 4]
+PASS  6*2^54126 w^4512 l^2100 (l+4)^3064 <= 6*2^54126*5^3064 w^4512 l^(2100+3064), 2100+3064 = 5164
+
+-- exact evaluation of all rows from the definitions at sample points
+     (w,l)=(1,1): k_H=8, log2 r=1210.3, log2 N=30595.0, log2 t_P=61189.0, log2 bound=61243.0, slack 2^54.0
+     (w,l)=(1,2): k_H=12, log2 r=1250.7, log2 N=31612.0, log2 t_P=63224.0, log2 bound=64149.0, slack 2^925.0
+     (w,l)=(1,3): k_H=16, log2 r=1281.4, log2 N=32388.0, log2 t_P=64777.0, log2 bound=66059.0, slack 2^1282.0
+     (w,l)=(1,4): k_H=20, log2 r=1306.5, log2 N=33022.0, log2 t_P=66043.0, log2 bound=67521.0, slack 2^1478.0
+     (w,l)=(2,1): k_H=22, log2 r=1277.6, log2 N=32283.0, log2 t_P=64566.0, log2 bound=65755.0, slack 2^1189.0
+     (w,l)=(2,2): k_H=32, log2 r=1316.1, log2 N=33254.0, log2 t_P=66507.0, log2 bound=68661.0, slack 2^2154.0
+     (w,l)=(2,3): k_H=42, log2 r=1345.9, log2 N=34006.0, log2 t_P=68013.0, log2 bound=70571.0, slack 2^2558.0
+     (w,l)=(2,4): k_H=52, log2 r=1370.4, log2 N=34625.0, log2 t_P=69250.0, log2 bound=72033.0, slack 2^2783.0
+     (w,l)=(3,1): k_H=42, log2 r=1320.3, log2 N=33354.0, log2 t_P=66708.0, log2 bound=68395.0, slack 2^1687.0
+     (w,l)=(3,2): k_H=60, log2 r=1357.7, log2 N=34297.0, log2 t_P=68594.0, log2 bound=71301.0, slack 2^2707.0
+     (w,l)=(3,3): k_H=78, log2 r=1386.9, log2 N=35035.0, log2 t_P=70071.0, log2 bound=73211.0, slack 2^3140.0
+     (w,l)=(3,4): k_H=96, log2 r=1411.1, log2 N=35645.0, log2 t_P=71290.0, log2 bound=74672.0, slack 2^3382.0
+     (w,l)=(4,1): k_H=68, log2 r=1352.0, log2 N=34149.0, log2 t_P=68297.0, log2 bound=70267.0, slack 2^1970.0
+     (w,l)=(4,2): k_H=96, log2 r=1388.7, log2 N=35074.0, log2 t_P=70148.0, log2 bound=73173.0, slack 2^3025.0
+     (w,l)=(4,3): k_H=124, log2 r=1417.5, log2 N=35802.0, log2 t_P=71605.0, log2 bound=75083.0, slack 2^3478.0
+     (w,l)=(4,4): k_H=152, log2 r=1441.4, log2 N=36406.0, log2 t_P=72812.0, log2 bound=76545.0, slack 2^3733.0
+     (w,l)=(1,50): k_H=204, log2 r=1612.5, log2 N=40760.0, log2 t_P=81520.0, log2 bound=83614.0, slack 2^2094.0
+     (w,l)=(50,1): k_H=7750, log2 r=1660.8, log2 N=41891.0, log2 t_P=83782.0, log2 bound=86709.0, slack 2^2927.0
+     (w,l)=(7,13): k_H=1022, log2 r=1627.0, log2 N=41084.0, log2 t_P=82169.0, log2 bound=87091.0, slack 2^4922.0
+     (w,l)=(100,100): k_H=1050200, log2 r=2227.0, log2 N=56191.0, log2 t_P=112383.0, log2 bound=118588.0, slack 2^6205.0
+PASS  H(w,l) case: every closed form and bound of the proof of thm:stage1 holds exactly at 20 points
+PASS  general k_H: t_P(k_H, w, l) <= the explicit polynomial bound, N >= 4, d' >= n_A at 80 points  [branches of a(theta): {'a=2^14 k': 22, 'a=2^13 wL': 58}]
+
+RESULT: PASS (all checks)

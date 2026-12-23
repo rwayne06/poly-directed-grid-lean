@@ -1,0 +1,43 @@
+tools/time_minimal.py: Computational tests for Section 4.1 (sec:time-minimal) of paper/main.tex.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+fig:minimal (lines 4073-4098, caption 4094-4096)
+  G is a u-v-path internally disjoint from R                   PASS
+  e=(u,v) is an arc of R and not of G                          PASS
+  D(R u G)-e contains the s-t-path s,u,g1,g2,v,t               PASS
+  R is not G-minimal                                           PASS
+  the linkage consisting of the new path is G-minimal          PASS
+sec_time_minimal.rerouting (4119-4121) on the instance of fig:residual-cycle (4462-4472)
+  linkages with the same order and terminal sets: 2; G-minimal among them: 1
+    G-minimal rerouting: [('s1', 'u', 'z', 't2'), ('s2', 'x', 'v', 't1')]
+  every rerouting keeps order/starts/ends and joins s1,s2 to other ends: PASS
+Edge cases
+  empty linkage, empty G                        G-minimal=True  PASS
+  empty linkage, G one arc                      G-minimal=True  PASS
+  one trivial row                               G-minimal=True  PASS
+  one row with one arc, G empty                 G-minimal=True  PASS
+  two rows, G empty                             G-minimal=True  PASS
+  row arc in G, G0 empty                        G-minimal=True  PASS
+  row arc in G, G0 = G                          G-minimal=True  PASS
+  shortcut arc in G                             G-minimal=False PASS
+  trivial row blocks a detour                   G-minimal=True  PASS
+  two rows crossing                             G-minimal=False PASS
+Exhaustive: all instances with at most 3 vertices (all linkages, all G, all G0 <= G)
+  instances so far: 19021, failures so far: 0
+Exhaustive: all instances with 4 vertices up to relabelling (all arc sets of G, all G0 <= G)
+  instances so far: 6396313, failures so far: 0
+Random instances with 5 to 9 vertices (seeded)
+
+Counts:
+  G-minimal                                                    5292282
+  INFO first-quantity minimizers that are not G0-minimal       920984
+  instances                                                    6456313
+  not G-minimal                                                1164031
+  reroute minimizers checked                                   7209396
+  reroutings that change the pairing of starts and ends        206828
+
+def:minimal (4063-4067): flow version = enumeration version on all instances: PASS
+in other words (4069): equivalent to def:minimal on all instances: PASS
+fig:minimal (4073-4098) and rerouting may change the pairing (4121): PASS
+lem:reroute-exists (4104-4117): every lexicographic minimizer is G- and G0-minimal: PASS
+RESULT: PASS

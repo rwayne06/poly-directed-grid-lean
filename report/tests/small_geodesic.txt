@@ -1,0 +1,8 @@
+== def:geo, eq:geo-triangle, lem:shortest, lem:monotone: 20000 random weighted digraphs
+  shortest S-T-paths: 14583, unions U examined: 46844 (S-T-paths in them: 53979)
+  phi-tight paths: 86208, psi-tight paths: 84548, levels c examined: 106140
+  instances with S or T empty: 7227, with S and T overlapping: 8753 (time 12s)
+  def:geo, walk bounds, eq:geo-triangle, lem:shortest (i), (ii), remark, lem:monotone (i), (ii): PASS
+
+checks: 1384713, failures: 0, time 12s
+RESULT: PASS

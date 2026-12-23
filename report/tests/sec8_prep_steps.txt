@@ -1,0 +1,106 @@
+====================================================================================================
+Part A: numeric steps of Section 8, certified over the whole range
+====================================================================================================
+
+-- sec_prep_ears.segments_blocks (5554-5558): N = n_g Sigma, Sigma = (K_1 + 2) * 2F --
+[PASS] n_g groups of Sigma vertices use N = n_g Sigma vertices; Sigma = (K_1 + 2) blocks of 2F -- identity
+
+-- sec_prep_ears.dense_hypotheses / few_heavy (5574-5578) --
+[PASS] 1/delta_1 = 2r -- identity
+[PASS] c = 2F >= n_*(4w,delta_1) = F -- 2 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] gamma_1 * 2F = K_1 (row R6: K_1 = 2 gamma_1 F) -- identity
+[PASS] delta_1 * 2F = F/r (row R4: delta_1 = 1/(2r)) -- identity
+   light_block (5579): fewer than K_1 paths of Q*_i are heavy and Q*_i contains the K_1 inner
+   blocks, so some inner block is light (pigeonhole); bad_small (5580): the other segments are
+   paths of Q*_i, so fewer than K_1 of them are heavy.
+
+-- par_prep_select.theta_independent (5583-5586): n_g/(2K_1 - 1) > 4r for n_g = 8 r K_1 --
+[PASS] 8 r K_1/(2K_1 - 1) - 4r > 0 for K_1, r >= 1 -- 2 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] edges <= (K_1 - 1)|V| gives average degree <= 2K_1 - 2, so a vertex of degree <= 2K_1 - 2; colours d + 1 = 2K_1 - 1 >= 1 -- 1 monomial(s), all coefficients >= 0
+
+-- sec_prep_ears.discard (5599-5603): r counts each < F/r sum to < F, so > F of 2F remain --
+   (integer form checked in B2; here: r * (F/r) = F and 2F - F = F)
+[PASS] r * (F/r) = F -- identity
+
+-- lem_prep_conn.step_2 (5628-5631): r/(4 q_0) = 2 N_I --
+[PASS] r/(4 q_0) = 8 q_0 N_I/(4 q_0) = 2 N_I -- identity
+   (a non-empty subgraph with average degree < 4q_0 has a vertex of degree <= 4q_0 - 1 since
+   degrees are integers; obs:greedy with d = 4q_0 - 1 gives >= r/(d+1) = r/(4q_0))
+
+-- lem_prep_open_system.step_1 / step_4 (5649, 5667-5669) --
+[PASS] |V(Xi')| >= q_0 + 1 = n + g + 1 > n -- 2 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] q_0 - (n - 2 + |Y|) > 0 for |Y| <= g - 1 -- 2 monomial(s), all coefficients >= 0, constant term > 0
+
+-- lem_prep_open_system.step_5 (5671-5676): fewer than 2Fg pairs contain an ear meeting Y, 2Fg <= rho_0 F^2 --
+[PASS] rho_0 F^2 - 2Fg >= 0 for rho_0 = 1/(4N_I), F >= 8 g N_I -- 5 monomial(s), all coefficients >= 0
+[PASS] 2Fg - 2F|Y| > 0 for |Y| <= g - 1 -- 10 monomial(s), all coefficients >= 0, constant term > 0
+   (pairs containing an ear that meets Y: at most |Y| F + F |Y| <= 2F|Y|; checked exactly in B6)
+
+-- lem_prep_cycles.step_1/2 (5705-5712): expectation < C(2N_I,2) rho_0 = (2N_I - 1)/4 < N_I/2 --
+[PASS] C(2N_I, 2)/(4 N_I) = (2N_I - 1)/4 -- identity
+[PASS] N_I/2 - (2N_I - 1)/4 = 1/4 > 0 -- 1 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] after deleting one index per pair (< N_I/2 pairs): 2N_I - N_I/2 - N_I >= 0 remain beyond N_I -- 2 monomial(s), all coefficients >= 0, constant term > 0
+
+-- lem_prep_closed.step_5 (5754-5755): 2F >= m --
+[PASS] 2F - m >= 0 given F >= m -- 2 monomial(s), all coefficients >= 0
+
+-- lem_prep_closed.step_7 (5810-5817): hypotheses of lem:dense-anchored at delta_0, c = m --
+[PASS] 1/delta_0 = 2n -- identity
+   m >= n_*(4w,delta_0) is eq:prep-thresholds (sec8_prep_params.py), so |H_bc| < gamma_0 m.
+
+-- lem_prep_closed.step_8/9 (5821-5829): heavy events and collisions have probability <= 1/(128n) --
+[PASS] 1/(128n) - gamma_0 m/|I'| >= 0 given |I'| >= N_I = 128 n gamma_0 m -- 1 monomial(s), all coefficients >= 0
+[PASS] 1/(128n) - 1/|I'| >= 0 (collisions) -- 7 monomial(s), all coefficients >= 0
+[PASS] 1/(128n) <= 1 (so p is in [0,1], as prop:lll requires) -- 2 monomial(s), all coefficients >= 0, constant term > 0
+
+-- lem_prep_closed.step_10/11 (5830-5833): each variable in < 6n events, each event shares a variable with <= 18n others --
+[PASS] 6n - (n - 1 + 3(n - 2) + 3n/2) > 0 for n >= 0 -- 2 monomial(s), all coefficients >= 0, constant term > 0
+   2|J| <= 3n since each index occurs in at most three pairs (double counting; checked in B4).
+[PASS] 18n - 3(6n - 2) >= 0: an event has <= 3 variables, each in <= 6n - 1 events, i.e. <= 6n - 2 others -- 1 monomial(s), all coefficients >= 0
+
+-- lem_prep_closed.step_12 (5835): Local Lemma condition e p (d + 1) <= 1, d = 18n, p = 1/(128n) --
+[PASS] rational bounds e_lo < e < e_up with e_lo = 2.718281828286, e_up = 2.718281828460
+[PASS] 19/128 - (18n + 1)/(128 n) >= 0 for n >= 1 -- 1 monomial(s), all coefficients >= 0
+[PASS] 19 e/128 < 1 -- 19 e/128 <= 0.403495
+[PASS] e p (d+1) = e (18n+1)/(128n) <= 1 exactly for every 1 <= n <= 10000 -- []
+[PASS] control rejected: with p = 1/(16n) instead of 1/(128n) the condition e p (d+1) <= 1 fails for every n (so the constant 128 in N_I = 128 n gamma_0 m matters) -- fails for 49/49 values of n
+[INFO] slack: the least integer c with e(18n+1)/(c n) <= 1 for all n >= 1 is 52 (worst case n = 1, c >= 19e); the paper's p = 1/(128n) has slack factor about 2.48
+
+-- lem_prep_closed.step_13 (5844-5845): (n - 2) delta_0 m < m/2 and m/2 >= g --
+[PASS] m/2 - (n - 2) m/(2n) = m/n > 0 -- 2 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] m/2 - g >= 0 given m >= 2g -- 1 monomial(s), all coefficients >= 0
+
+====================================================================================================
+Part B: bounded combinatorics (fixed seeds)
+====================================================================================================
+
+-- B1 par_prep_select (5581-5586): the graph Theta and its independent set --
+[PASS] 600 random bad-relations (|Bad_i| <= K_1 - 1): every tested subgraph has <= (K_1-1)|S| edges, degeneracy <= 2K_1 - 2, greedy colouring with <= 2K_1 - 1 colours, a class of >= n_g/(2K_1-1) indices none bad for another, and > 4r when n_g = 8rK_1 -- []
+[PASS] extremal Theta (disjoint K_{2K_1-1}, realized with |Bad_i| = K_1 - 1, K_1 <= 8): the bound n_g/(2K_1-1) is attained exactly, and still > 4r for n_g = 8 r K_1 -- []
+
+-- B2 sec_prep_ears.discard (5599-5603): integer counts < F/r --
+[PASS] for all 1 <= F <= 300, 1 <= r <= 60: r counts, each an integer < F/r, sum to < F, so more than F of the 2F paths remain (at least F ears) -- []
+
+-- B3 lem_prep_cycles (5704-5712): random choice of ears and deletion --
+[PASS] 216 abstract instances (N_I <= 3, F <= 6, at most ceil(rho_0 F^2) - 1 meeting pairs per index pair, half of them extremal): exact expectation < (2N_I - 1)/4 < N_I/2, a choice with < N_I/2 conflicting pairs exists, and deleting one index per pair leaves >= N_I indices with pairwise disjoint ears -- []
+
+-- B4 lem_prep_closed.step_10/11 (5830-5833): explicit event lists --
+[PASS] 2782 sets J (all J for n <= 4; random maximal and 3-regular J for 5 <= n <= 40): 2|J| <= 3n, every variable lies in <= n-1+3(n-2)+3n/2 < 6n events, every event shares a variable with <= 18n other events -- []
+   worst observed (max events per variable, max dependent events) vs bounds (6n, 18n):
+     n =  2: (1, 0)  vs  (12, 36)
+     n =  3: (6, 6)  vs  (18, 54)
+     n =  4: (12, 17)  vs  (24, 72)
+     n =  5: (17, 29)  vs  (30, 90)
+     n = 10: (45, 108)  vs  (60, 180)
+     n = 20: (100, 263)  vs  (120, 360)
+     n = 40: (210, 573)  vs  (240, 720)
+
+-- B5 lem_prep_closed.step_13 (5844-5845): integer counts < delta_0 m --
+[PASS] for all 2 <= n <= 60, 1 <= m <= 400, 1 <= g <= m/2: n - 2 counts, each an integer < m/(2n), delete < m/2 paths, and at least g paths remain -- []
+
+-- B6 lem_prep_open_system.step_5 (5671-5676) --
+[PASS] for F <= 8, g <= 5 and at most g - 1 ears meeting Y on each side: fewer than 2Fg pairs contain such an ear (exact count |Y_1| F + F |Y_2| - |Y_1||Y_2|) -- []
+
+====================================================================================================
+37 checks, 0 FAIL
+ALL PASS

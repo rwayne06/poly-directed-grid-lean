@@ -1,0 +1,62 @@
+tools/chains_levels.py: Computational tests for Section 5.3 (sec:chains-levels) of paper/main.tex and for prop:grv.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+prop:grv: all digraphs with at most 6 vertices up to isomorphism (geng | directg -T)
+  n=1: 1 digraphs, failures so far 0
+  n=2: 3 digraphs, failures so far 0
+  n=3: 16 digraphs, failures so far 0
+  n=4: 218 digraphs, failures so far 0
+  n=5: 9608 digraphs, failures so far 0
+  n=6: 1540944 digraphs, failures so far 0
+prop:grv: random digraphs with 7 to 9 vertices
+lem:levels: random families of chains (explicit H cross-check), w0 = 1..3
+  failures so far 0
+lem:levels: random larger families (y' up to 60 lines, up to 30 chains)
+  failures so far 0
+lem:levels: families satisfying the hypotheses, L = 1..4, w0 = 1..3
+  failures so far 0
+lem:levels: local search for a counterexample (hypotheses kept, longest sequence minimised)
+  L=1 w0=1: smallest longest sequence found 2 states (lemma: at least 2)
+  L=1 w0=2: smallest longest sequence found 2 states (lemma: at least 2)
+  L=2 w0=1: smallest longest sequence found 4 states (lemma: at least 3)
+  L=2 w0=2: smallest longest sequence found 5 states (lemma: at least 3)
+  L=3 w0=1: smallest longest sequence found 7 states (lemma: at least 4)
+  L=3 w0=2: smallest longest sequence found 7 states (lemma: at least 4)
+lem:levels: sparse families (y' = 60..300 lines, sets of size about L sqrt(2 w0 y'))
+  failures so far 0
+lem:levels: local search in the sparse regime
+  L=1 w0=1 y'<=80: smallest longest sequence found 3 states (lemma: at least 2)
+  L=1 w0=2 y'<=100: smallest longest sequence found 3 states (lemma: at least 2)
+  L=2 w0=1 y'<=120: smallest longest sequence found 6 states (lemma: at least 3)
+  L=3 w0=1 y'<=150: smallest longest sequence found 9 states (lemma: at least 4)
+  L=3 w0=2 y'<=200: smallest longest sequence found 7 states (lemma: at least 4)
+  L=4 w0=1 y'<=200: smallest longest sequence found 11 states (lemma: at least 5)
+Realisation of abstract chains as chains of a windowed web (def:chain)
+
+Counts:
+  GRV digraphs                                                           3001
+  GRV digraphs (exhaustive, n <= 6)                                      1550790
+  GRV equality chi = ell                                                 212
+  explicit H cross-checks                                                1500
+  lem:levels hypotheses hold for some L >= 1                             2144
+  lem:levels hypotheses hold for some L >= 3 (section range)             574
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = 0            124
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = 1            287
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = 2            345
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = 3            216
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = 4            114
+  lem:levels slack (L <= 2): longest sequence minus (L+1) = >= 5         484
+  lem:levels slack (L >= 3): longest sequence minus (L+1) = 2            2
+  lem:levels slack (L >= 3): longest sequence minus (L+1) = 3            114
+  lem:levels slack (L >= 3): longest sequence minus (L+1) = 4            170
+  lem:levels slack (L >= 3): longest sequence minus (L+1) = >= 5         288
+  lem:levels step checks (instance, colouring)                           12005
+  random proper colourings of H used                                     3085
+  realisations checked                                                   200
+
+prop:grv (3419-3426)                                                                       PASS
+lem:levels statement (4657-4661), L >= 1 (and L >= 3 as in the section)                    PASS
+lem:levels proof steps (4663-4698): H, claim, counting, display                            PASS
+sec_chains_levels.kst_remark (4701-4703)                                                   PASS
+realisation of abstract chains                                                             PASS
+RESULT: PASS

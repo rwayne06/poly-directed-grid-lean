@@ -1,0 +1,38 @@
+====================================================================================================
+Section 7: lem:return (5352-5391) and lem:dense-anchored (5408-5427)
+====================================================================================================
+
+-- lem_return.step_4/5 (5376-5384): |A_1|, |A_2| >= W - 3z >= z + 1 --
+[PASS] W - 3z - (z + 1) > 0 for W = 4w, 0 <= z < s <= w (integers) -- 3 monomial(s), all coefficients >= 0, constant term 3
+[PASS] 3z <= W (the discards never exceed the W chosen paths) -- 4 monomial(s), all coefficients >= 0, constant term 4
+[PASS] exhaustive: 4w - 3z >= z + 1 for all 1 <= w <= 400, 0 <= z <= w - 1 -- []
+[INFO] the least width W with W - 3z > z for all 0 <= z <= w-1 is 4w - 3 (checked w < 50: True); the paper's W = 4w has slack 3
+
+-- lem_return.step_6 (5386-5389): z + 1 vertices in A_1 and in A_2 --
+[PASS] |A_i| - (z + 1) >= 0 given |A_i| >= W - 3z -- 4 monomial(s), all coefficients >= 0
+   the case s = 0 is immediate (line 5366); then no Z with z < s exists.
+
+-- lem_return (5358): restriction of S_2..S_{m-1} has length m-3 and width w <= W --
+[PASS] number of clusters m - 2 >= 1 for m >= 3 -- 1 monomial(s), all coefficients >= 0
+[PASS] a path with clusters S_2..S_{m-1} (m - 2 clusters) has length m - 3, 3 <= m < 500 (convention: length = #clusters - 1, line 3562)
+[PASS] W - w = 3w >= 0 -- 2 monomial(s), all coefficients >= 0, constant term 3
+
+-- lem_dense_anchored (5408-5427) --
+[PASS] w_0 = 4w >= 1 -- 2 monomial(s), all coefficients >= 0, constant term 3
+[PASS] L = l + 4 >= 3 (hypothesis L >= 3 of cor:timed-dense) -- 2 monomial(s), all coefficients >= 0, constant term 2
+[PASS] length L - 2 = l + 2
+[PASS] clusters S_1..S_{l+3} (length + 1 = l + 3)
+[PASS] m = l + 3 >= 3 (hypothesis m >= 3 of lem:return) -- 2 monomial(s), all coefficients >= 0, constant term 1
+[PASS] width of the corollary's path w_0 = 4w = W of lem:return
+[PASS] length of the good path m - 3 = l
+[PASS] exhaustive bookkeeping for 1 <= w, l <= 400
+[INFO] the bookkeeping would also hold for l = 0 (m = 3); the lemma assumes l >= 1
+[PASS] sum over 5 paths of H of #{R meeting V} - delta |T| |H| >= 0 (|H| = 5, |T| = c) -- 5 monomial(s), all coefficients >= 0
+   (the count is linear in |H|; the same certificate holds for every |H|)
+[PASS] n_*(4w,delta) = 2^46 w^2 L^8 a^6
+[PASS] gamma(4w,delta) = 2^23 L^4 a^3
+[PASS] a(4w,delta) = max(4/delta, 2^11 (4w) L) = max(4/delta, 2^13 w L)
+
+====================================================================================================
+19 checks, 0 FAIL
+ALL PASS

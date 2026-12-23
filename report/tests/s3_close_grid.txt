@@ -1,0 +1,22 @@
+lem:close-grid (seed 2718)
+PASS  generator: random grids satisfy (W1)-(W3) of def:s3-grid  [400 grids, 2 <= K <= 10]
+PASS  C093-C096 normalization: every contraction meets the butterfly condition, and the result is the ordinary K x K grid with the return arcs of the same pairing  [400 grids]
+PASS  C097 indices x_1<...<x_2k <= q < K-q < x'_1<...<x'_2k and the pairing of R_s  [761 instances, 0 failures]
+PASS  C099 rows and columns used exist (c_k <= K-q, y_{k-1}+k <= K)  [761 instances, 0 failures]
+PASS  C098/C100 every Q_s is a staircase path from v_{x_s,1} to v_{x'_s,K}  [761 instances, 0 failures]
+PASS  C101 the staircases Q_1..Q_2k are pairwise disjoint  [761 instances, 0 failures]
+PASS  C100 all jump columns are distinct  [761 instances, 0 failures]
+PASS  C102 P_j disjoint paths, V(P_2i+1) cap V(Q_s) = {v_{c_i+s,y_i}}, V(P_2i+2) cap V(Q_s) = {v_{c_{i+1},y_i+k+1-s}} (s<=k), Q_s misses P_j (s>k), P_j avoids return-arc ends  [761 instances, 0 failures]
+PASS  C103 return arcs close the staircases into cycles  [2271 instances, 0 failures]
+PASS  C103 C_1..C_k are pairwise disjoint cycles of the grid with return arcs  [761 instances, 0 failures]
+PASS  C103 odd P_j meet C_1..C_k in order, even ones in reverse; ends of P_j are meeting vertices; each C_s meets P_1..P_2k in this cyclic order  [761 instances, 0 failures]
+PASS  C104 union of the C_s and P_j: other vertices have degrees (1,1); suppressing them by butterfly contractions gives G_k with v_{i,j} = C_i cap P_j  [761 instances, 0 failures]
+PASS  C097 Erdos-Szekeres gives a monotone choice of 2k return arcs  [408 instances, 0 failures]
+INFO  part B: 761 constructions checked (k = 2..6, K in {K0, K0+1, K0+7})
+PASS  boundary: for K = 2q+k^2+k-1 the row c_k = q+k^2+k exceeds K-q (the bound on K is what the construction needs)
+PASS  lem:close-grid end to end, k = 2, K in {38, 40}: random acyclic grid with return paths -> normalization -> staircases -> G_2 as a butterfly minor
+PASS  fig:s3-cycles: the wiring diagram routes R_s to the slot of x_{5-s}, and the drawn return routes cross only in the gray region
+PASS  fig:s3-cycles: k=2, q=16, c_0=q, c_1=q+3, c_2=q+6, y_0=5, y_1=8; jumps of Q_1 at 4,7,10, of Q_2 at 3,6,9, of Q_3 at 2, of Q_4 at 1; P_1..P_4 as drawn
+PASS  fig:s3-staircase: k=3, each later phase jumps Q_3,Q_2,Q_1 at y_i+1,y_i+2,y_i+3; P_2i+1 meets Q_1,Q_2,Q_3, P_2i+2 meets Q_3,Q_2,Q_1; no Q_s has a horizontal piece on the row c_{i+1}
+
+RESULT: all checks PASS

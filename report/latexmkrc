@@ -1,0 +1,2 @@
+$pdf_mode = 4;   # lualatex: the report contains Unicode Lean code
+$bibtex_use = 0;

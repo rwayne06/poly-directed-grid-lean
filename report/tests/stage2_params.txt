@@ -1,0 +1,214 @@
+====================================================================================================
+Section 12 parameter arithmetic: def:closing-params and its consequences
+Range: all integers w >= 1, ell >= 2 (L = ell + 1); certificates by w = 1+x, ell = 2+y
+====================================================================================================
+
+--- def:closing-params (6558-6574): applicability of eq:dense-params and resolution of max ---
+[PASS] def_closing_params.dense_applicable (main.tex 6559,8001-8003): w_0 = 3w >= 1  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] def_closing_params.dense_applicable (main.tex 6559,8002): L = ell + 1 >= 3  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] sec_stage2_check.dense_params_valid (main.tex 8003): 1/delta = 4 n_1 (a polynomial with integer coefficients)  -- exact identity
+[PASS] sec_stage2_check.a_value (main.tex 8004): 4/delta = 16 n_1 = 3*2^16 w^3 L^2  -- exact identity
+[PASS] sec_stage2_check.a_value (main.tex 8004): 4/delta >= 2^11 w_0 L (so a = max(4/delta, 2^11 w_0 L) = 4/delta)  -- 12 monomials, all coefficients >= 0, constant term 1751040
+[PASS] sec_stage2_check.a_value (main.tex 8004): 3*2^11 w L = 2^11 w_0 L  -- exact identity
+
+--- eq:dense-params / eq:gamma closed forms used by Section 12 (4834-4843) ---
+[PASS] eq_dense_params.closed (main.tex 4835): nu = eps/K = 1/(2^9 L^2 a^2)  -- exact identity
+[PASS] eq_dense_params.closed (main.tex 4835): h_1 = 2^11 w_0 L^2/nu^2 = 2^29 w_0 L^6 a^4  -- exact identity
+[PASS] eq_dense_params.closed (main.tex 4836): n_* = 16 w_0 h_1/nu = 2^42 w_0^2 L^8 a^6  -- exact identity
+[PASS] eq_dense_params.closed (main.tex 4836): h_M = 8 w_0 n_*/nu = 2^54 w_0^3 L^10 a^8  -- exact identity
+[PASS] eq_gamma.closed (main.tex 4841): gamma = 32K/nu = 2^23 L^4 a^3  -- exact identity
+
+--- sec:stage2-check (8005-8011): closed forms of n_*, gamma, r_2, w_2' ---
+[PASS] sec_stage2_check.nstar_gamma_closed (main.tex 8007): n_* = 2^42 * 3^2 w^2 * L^8 * 3^6 2^96 w^18 L^12 (intermediate product)  -- exact identity
+[PASS] sec_stage2_check.nstar_gamma_closed (main.tex 8007): n_* = 2^138 3^8 w^20 L^20  -- exact identity
+[PASS] sec_stage2_check.nstar_gamma_closed (main.tex 8008): gamma = 2^23 L^4 * 3^3 2^48 w^9 L^6 (intermediate product)  -- exact identity
+[PASS] sec_stage2_check.nstar_gamma_closed (main.tex 8008): gamma = 2^71 3^3 w^9 L^10  -- exact identity
+[PASS] eq_stage2_closed (main.tex 8012): r_2 = 2 n_* = 2^139 3^8 w^20 L^20  -- exact identity
+[PASS] eq_stage2_closed (main.tex 8012): w_2' = 2 gamma r_2 = 2^211 3^11 w^29 L^30  -- exact identity
+[PASS] def_closing_params (main.tex 6571): h_0 = n_1/(4 w_0) = 2^10 w^2 L^2 (exact division)  -- exact identity
+[PASS] sec_stage2_check.P_g_closed (main.tex 8014): P = 4 K_2 = 2^8 w L  -- exact identity
+[PASS] sec_stage2_check.P_g_closed (main.tex 8014): g = h_0 L = 2^10 w^2 L^3  -- exact identity
+
+--- sec:stage2-params (6576) and sec:stage2-check (8015-8017): polynomials, integrality, positivity ---
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): r_2 is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 21 monomials in (w, ell); value - 1 after the shift: 441 monomials, all coefficients >= 0, constant term 15942797484304784609624688205943993011109122875869626367
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): w_2p is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 31 monomials in (w, ell); value - 1 after the shift: 930 monomials, all coefficients >= 0, constant term 120032963515588733210507392727044820236438531817515504402089244882432093036524601343
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): l_2p is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 110 monomials in (w, ell); value - 1 after the shift: 600 monomials, all coefficients >= 0, constant term 1357671415542112408188260052954928025313600906257155073633161739
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): s is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 23 monomials in (w, ell); value - 1 after the shift: 462 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505477
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): h_0 is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 3 monomials in (w, ell); value - 1 after the shift: 9 monomials, all coefficients >= 0, constant term 9215
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): K_2 is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 2 monomials in (w, ell); value - 1 after the shift: 4 monomials, all coefficients >= 0, constant term 191
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): m_1 is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 3 monomials in (w, ell); value - 1 after the shift: 18 monomials, all coefficients >= 0, constant term 9437183
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): P is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 2 monomials in (w, ell); value - 1 after the shift: 4 monomials, all coefficients >= 0, constant term 767
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): b is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 24 monomials in (w, ell); value - 1 after the shift: 441 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503516254207
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): g is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 4 monomials in (w, ell); value - 1 after the shift: 12 monomials, all coefficients >= 0, constant term 27647
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): n_1 is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 3 monomials in (w, ell); value - 1 after the shift: 12 monomials, all coefficients >= 0, constant term 110591
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): n_star is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 21 monomials in (w, ell); value - 1 after the shift: 441 monomials, all coefficients >= 0, constant term 7971398742152392304812344102971996505554561437934813183
+[PASS] sec_stage2_check.polynomial_positive (main.tex 6576,8015-8016): gamma is a polynomial in w, ell with non-negative integer coefficients and value >= 1  -- 11 monomials in (w, ell); value - 1 after the shift: 110 monomials, all coefficients >= 0, constant term 3764488749034090683017723903
+[PASS] sec_stage2_check.r2_le_w2 (main.tex 6576,8017): gamma >= 1  -- 110 monomials, all coefficients >= 0, constant term 3764488749034090683017723903
+[PASS] sec_stage2_check.r2_le_w2 (main.tex 6576,8017): r_2 <= w_2'  -- 930 monomials, all coefficients >= 0, constant term 120032963515588733210507392711102022752133747207890816196145251871322970160654974976
+
+--- shape of l_2' and the Theta claims of thm:closing (6522-6526), rem:closing-size (8021-8038) ---
+[PASS] thm_closing.sizes (main.tex 6524): r_2: degree 20 in w, 20 in ell, coefficient of w^20 ell^20 = {2: 139, 3: 8}  -- degrees (20,20), coefficient {2: 139, 3: 8}
+[PASS] thm_closing.sizes (main.tex 6524): w_2': degree 29 in w, 30 in ell, coefficient of w^29 ell^30 = {2: 211, 3: 11}  -- degrees (29,30), coefficient {2: 211, 3: 11}
+[PASS] thm_closing.sizes (main.tex 6524): l_2': degree 23 in w, 24 in ell, coefficient of w^23 ell^24 = {2: 159, 3: 8}  -- degrees (23,24), coefficient {2: 159, 3: 8}
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): r_2 >= {2: 139, 3: 8} * w^20 ell^20  -- 420 monomials, all coefficients >= 0, constant term 15938003028183520582601521017850267244663141589162393600
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): r_2 <= {2: 159, 3: 8} * w^20 ell^20 (from L <= 2 ell)  -- 441 monomials, all coefficients >= 0, constant term 5011408824326243615234932734360645283850164567447437312000
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): w_2' >= {2: 211, 3: 11} * w^29 ell^30  -- 900 monomials, all coefficients >= 0, constant term 120032337532274764617609727342240092024865885234935744751546096146084612269093683200
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): w_2' <= {2: 241, 3: 11} * w^29 ell^30 (from L <= 2 ell)  -- 930 monomials, all coefficients >= 0, constant term 672024432370686027919465114498026673451213648025935140298712779794214594100805408653312
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): l_2' >= {2: 159, 3: 8} * w^23 ell^24  -- 576 monomials, all coefficients >= 0, constant term 1357590977916163439413862540036166959885171125878109900722147852
+[PASS] thm_closing.sizes (main.tex 6524,8024,8037): l_2' <= {2: 186, 3: 8} * w^23 ell^24 (from L <= 2 ell)  -- 600 monomials, all coefficients >= 0, constant term 10794797729168890730170564546705821735166416413515660328356590644724
+[PASS] thm_closing.sizes (main.tex 6524): r_2 <= (3/2)^20 2^139 3^8 w^20 ell^20 (tight at ell = 2)  -- 420 monomials, all coefficients >= 0, constant term 0
+
+--- rem:closing-size (8021-8038) step by step ---
+[PASS] rem_closing_size (main.tex 8024): ell < L  -- 1 monomials, all coefficients >= 0, constant term 1
+[PASS] rem_closing_size (main.tex 8024): L <= 2 ell  -- 2 monomials, all coefficients >= 0, constant term 1
+[PASS] rem_closing_size (main.tex 8025): 4 m_1 <= r_2  -- 441 monomials, all coefficients >= 0, constant term 15942797484304784609624688205943993011109122875831877632
+[PASS] rem_closing_size (main.tex 8025): 4 r_2 <= b  -- 18 monomials, all coefficients >= 0, constant term 37748736
+[PASS] rem_closing_size (main.tex 8025): b <= 5 r_2  -- 441 monomials, all coefficients >= 0, constant term 15942797484304784609624688205943993011109122875831877632
+[PASS] rem_closing_size (main.tex 8025): 5 r_2 <= 8 r_2  -- 441 monomials, all coefficients >= 0, constant term 47828392452914353828874064617831979033327368627608879104
+[PASS] rem_closing_size (main.tex 8026): P + 2 <= 2^9 w L  -- 4 monomials, all coefficients >= 0, constant term 766
+[PASS] rem_closing_size (main.tex 8026): s <= 4 r_2 L  -- 462 monomials, all coefficients >= 0, constant term 127542379874438276876997505647551944088872983006957010938
+[PASS] rem_closing_size (main.tex 8026): 4 r_2 L <= b g  -- 552 monomials, all coefficients >= 0, constant term 1762954545814423082132298021813286747168446807614706960826368
+[PASS] rem_closing_size (main.tex 8029): l_2' >= P b g  -- 552 monomials, all coefficients >= 0, constant term 3575395535020128215692871075817823648643376332636113241903628
+[PASS] rem_closing_size (main.tex 8029): P b g >= 2^20 w^3 L^4 r_2  -- 63 monomials, all coefficients >= 0, constant term 801543976648704
+[PASS] eq_stage2_ell2bound (main.tex 8032-8036): l_2' = (P+2)(bg+s) <= 2^23 w^3 L^4 r_2  -- 600 monomials, all coefficients >= 0, constant term 9475096744514625831592277402077953588006059333132584257683713524
+[PASS] eq_stage2_ell2bound (main.tex 8035): 2^23 w^3 L^4 r_2 = 2^162 3^8 w^23 L^24  -- exact identity
+[PASS] rem_closing_size (main.tex 8029): l_2' >= 2^159 3^8 w^23 L^24 (= 2^20 w^3 L^4 r_2)  -- 552 monomials, all coefficients >= 0, constant term 3575395535020128215692871075817823648643376333437657218552332
+[PASS] eq_stage2_ell2bound (used at 9942) (main.tex 8032,9904,9942): l_2'(w,ell) <= 2^162 3^8 w^23 (ell+1)^24 = l'(k) of eq:main-wl  -- 600 monomials, all coefficients >= 0, constant term 9475096744514625831592277402077953588006059333132584257683713524
+[PASS] eq_stage2_closed (used at 9942) (main.tex 8012,9904,9942): w_2'(w,ell) = 2^211 3^11 w^29 (ell+1)^30 = w'(k) of eq:main-wl  -- exact identity
+
+--- eq:stage2-reserves (6593) and its verification (8040-8043) ---
+[PASS] eq_stage2_reserves.r_ge_3w (main.tex 6594,8042): 3w <= r  -- 441 monomials, all coefficients >= 0, constant term 15942797484304784609624688205943993011109122875869626365
+[PASS] eq_stage2_reserves.r_lt_h (main.tex 6594,8042): r < h  -- 930 monomials, all coefficients >= 0, constant term 120032963515588733210507392711102022752133747207890816196145251871322970160654974976
+[PASS] eq_stage2_reserves.h_le_w' (main.tex 6594,8041): h <= w' for every w' >= w_2' (hypothesis)  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] eq_stage2_reserves.nstar_ge (main.tex 6594): n_* >= n_1 + 3w(P+2) + 36 w^2  -- 441 monomials, all coefficients >= 0, constant term 7971398742152392304812344102971996505554561437934700246
+[PASS] eq_stage2_reserves.gamma_ge_2n1 (main.tex 6594): gamma >= 2 n_1  -- 110 monomials, all coefficients >= 0, constant term 3764488749034090683017502720
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): n_*/3 = 2^138 3^7 w^20 L^20  -- exact identity
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): n_1 < n_*/3  -- 441 monomials, all coefficients >= 0, constant term 2657132914050797434937448034323998835184853812644827136
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): 3w(P+2) <= 3*2^9 w^2 L  -- 6 monomials, all coefficients >= 0, constant term 2298
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): 3*2^9 w^2 L < n_*/3  -- 441 monomials, all coefficients >= 0, constant term 2657132914050797434937448034323998835184853812644933120
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): 36 w^2 < n_*/3  -- 441 monomials, all coefficients >= 0, constant term 2657132914050797434937448034323998835184853812644937692
+[PASS] sec_stage2_check.nstar_reserve (main.tex 8043): n_1 + 3w(P+2) + 36 w^2 < n_* (strict)  -- 441 monomials, all coefficients >= 0, constant term 7971398742152392304812344102971996505554561437934700246
+[PASS] sec_stage2_check.gamma_reserve (main.tex 8044): 3*2^13 w^3 L^2 = 2 n_1  -- exact identity
+[PASS] sec_stage2_check.gamma_reserve (main.tex 8044): gamma >= 3*2^13 w^3 L^2  -- 110 monomials, all coefficients >= 0, constant term 3764488749034090683017502720
+[PASS] sec_stage2_check.gamma_reserve (main.tex 8044): 2 n_1 >= 4  -- 12 monomials, all coefficients >= 0, constant term 221180
+
+--- eq:stage2-more (6596-6601) and its verification (8044-8048) ---
+[PASS] sec_stage2_check.gamma_reserve (main.tex 8044): h - 4r = (2 gamma - 4) r  -- exact identity
+[PASS] eq_stage2_more.h_sub (main.tex 6598,8044): h - 4r >= gamma r  -- 930 monomials, all coefficients >= 0, constant term 60016481757794366605253696299751220181000127470258999377268650396779555014783795200
+[PASS] eq_stage2_more.P_pos (main.tex 6598,8045): P >= 1  -- 4 monomials, all coefficients >= 0, constant term 767
+[PASS] eq_stage2_more.h0_ge (main.tex 6598,8045): h_0 >= 6w  -- 9 monomials, all coefficients >= 0, constant term 9210
+[PASS] sec_stage2_check.more_small (main.tex 8045): b g >= b  -- 552 monomials, all coefficients >= 0, constant term 1763082088194297520409175019318934299112535680597713880088576
+[PASS] sec_stage2_check.more_small (main.tex 8045): b >= 4r  -- 18 monomials, all coefficients >= 0, constant term 37748736
+[PASS] eq_stage2_more.bg_ge (main.tex 6598,8045): b g >= 2r  -- 552 monomials, all coefficients >= 0, constant term 1763113973789266129978394268695346187098557898843465657090048
+[PASS] sec_stage2_check.ell2_strict (main.tex 8046): l_2' = (P+2)bg + (P+1)s + s  -- exact identity
+[PASS] sec_stage2_check.ell2_strict (main.tex 8046): s > 0  -- 462 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505478
+[PASS] eq_stage2_more.ell_layout (main.tex 6599,8046): l_2' > (P+2)bg + (P+1)s  -- 462 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505478
+[PASS] eq_stage2_more.ell_layout (main.tex 6599): l' >= l_2' > (P+2)bg + (P+1)s for every l' >= l_2'  -- 463 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505478
+[PASS] sec_stage2_check.ell_gt_2r (main.tex 8047): (P+2) b g >= 2r  -- 600 monomials, all coefficients >= 0, constant term 1357622279840265780842093189665877305927140667940451643444690944
+[PASS] eq_stage2_more.ell_gt_2r (main.tex 6599,8047): l' > 2r for every l' >= l_2'  -- 601 monomials, all coefficients >= 0, constant term 1357671383656517439578690833705551613425614884038909321893909004
+[PASS] sec_stage2_check.ell_gt_2r (main.tex 8047): l' > (P+2) b g for every l' >= l_2'  -- 507 monomials, all coefficients >= 0, constant term 49103816251658736597644039674307498474216098457678449218060
+
+--- eq:stage2-hole-reserves (6603-6607) and its verification (8050-8059) ---
+[PASS] eq_stage2_hole_reserves (main.tex 6604,8050): n_1 = 4 w_0 h_0  -- exact identity
+[PASS] sec_stage2_check.hole_reserves (main.tex 8052): (w_0-1) n_1^2/(m_1 h_0) = 9(3w-1)/(64 w)  -- exact identity
+[PASS] sec_stage2_check.hole_reserves (main.tex 8052): (w_0-1) n_1^2/(m_1 h_0) < 27/64  [as 27 m_1 h_0 - 64 (w_0-1) n_1^2 > 0]  -- 35 monomials, all coefficients >= 0, constant term 782757789696
+[PASS] sec_stage2_check.hole_reserves (main.tex 8052): 27/64 < 1/2
+[PASS] sec_stage2_check.hole_reserves (main.tex 8053): 16 w_0 L / K_2 = 3/4  -- exact identity
+[PASS] sec_stage2_check.hole_reserves (main.tex 8054): 32 w_0^2 L^2 / h_0 = 9/32  -- exact identity
+[PASS] eq_stage2_hole_reserves (main.tex 6605): m_1 > 2 (w_0-1) n_1^2 / h_0  [as m_1 h_0 > 2 (w_0-1) n_1^2]  -- 40 monomials, all coefficients >= 0, constant term 38050725888
+[PASS] eq_stage2_hole_reserves (main.tex 6605): m_1 h_0 - 2(w_0-1) n_1^2 = 2^25 w^6 L^4 (5w + 9)  -- exact identity
+[PASS] eq_stage2_hole_reserves (main.tex 6606): K_2 > 16 w_0 L  -- 4 monomials, all coefficients >= 0, constant term 48
+[PASS] eq_stage2_hole_reserves (main.tex 6606): h_0 > 32 w_0^2 L^2  -- 9 monomials, all coefficients >= 0, constant term 6624
+[PASS] eq_stage2_hole_reserves (main.tex 6605): w_0 - 1 >= 2 (no truncation in N)  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] eq_stage2_hole_reserves (margin) (main.tex 6605): m_1 h_0 / (2 (w_0-1) n_1^2) = 32w/(27w - 9), decreasing to 32/27 > 1  -- exact identity
+[PASS] eq_stage2_hole_reserves (margin) (main.tex 6606): K_2 / (16 w_0 L) = 4/3 for all w, ell  -- exact identity
+[PASS] eq_stage2_hole_reserves (margin) (main.tex 6606): h_0 / (32 w_0^2 L^2) = 32/9 for all w, ell  -- exact identity
+
+--- the layout ranges (def:layout 7388-7400, text 7402-7405, eq:stage2-layout 7407-7412) ---
+[PASS] sec_stage2_slab.layout_bounds (main.tex 7405): (P+2)bg + (P+1)s < l_2' <= l'  -- 462 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505478
+[PASS] sec_stage2_slab.layout_bounds (main.tex 7405): bg + 1 > 2r  -- 552 monomials, all coefficients >= 0, constant term 1763113973789266129978394268695346187098557898843465657090049
+[PASS] eq_stage2_layout (main.tex 7409): last index of the layout (P+2)bg+(P+1)s <= l'-1 for l' >= l_2'  -- 463 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505477
+[PASS] eq_stage2_layout (main.tex 7410): first spacer index bg + 1 >= 2r  -- 552 monomials, all coefficients >= 0, constant term 1763113973789266129978394268695346187098557898843465657090049
+[PASS] eq_stage2_layout (main.tex 7410): last spacer index max J_P = (P+1)(bg+s) = end of layout - bg  -- exact identity
+[PASS] eq_stage2_layout (main.tex 7410): max J_P <= l' - 1  -- 553 monomials, all coefficients >= 0, constant term 1763209630574171958686052016824581851056624553580720874848261
+[PASS] eq_stage2_layout (main.tex 7407): s >= 3 (so a slice index m_t in J_t with m_t <= max J_t - 2 exists)  -- 462 monomials, all coefficients >= 0, constant term 63771189937219138438498752823775972044436491503478505475
+[PASS] def_layout (main.tex 7390): L = ell + 1 >= 2 (each block has a band and one unused index)  -- 2 monomials, all coefficients >= 0, constant term 1
+
+--- lem:good-windows (7496-7506) and the windows W_0, W° (7508-7510) ---
+[PASS] lem_good_windows.step_count (main.tex 7505): b - 4r = 4 m_1  -- exact identity
+[PASS] sec_stage2_slab.fix_end_windows (main.tex 7508): 4 m_1 >= 1  -- 18 monomials, all coefficients >= 0, constant term 37748735
+[PASS] sec_stage2_slab.bands_exist (main.tex 7510): h_0 >= 6w (first 6w bands exist)  -- 9 monomials, all coefficients >= 0, constant term 9210
+
+--- lem:ordered-middle (7567-7630) ---
+[PASS] lem_ordered_middle.om_rows (main.tex 7595): (P+1) slices + 12w bands + 1 slab = P + 12w + 2 events  -- exact identity
+[PASS] lem_ordered_middle.om_rows (main.tex 7597-7599): (P + 12w + 2)(w_0 - 1) < 3w(P+2) + 36w^2 (actual P)  -- 4 monomials, all coefficients >= 0, constant term 782
+[PASS] lem_ordered_middle.om_rows (main.tex 7597-7599): (P + 12w + 2)(w_0 - 1) < 3w(P+2) + 36w^2 for every P >= 0  -- 3 monomials, all coefficients >= 0, constant term 14
+[PASS] lem_ordered_middle.om_rows (main.tex 7597-7599): difference = P + 12w + 2 (so the inequality is strict by exactly that)  -- exact identity
+[PASS] lem_ordered_middle.om_linkages (main.tex 7584,7629): h - 4r >= gamma r  -- 930 monomials, all coefficients >= 0, constant term 60016481757794366605253696299751220181000127470258999377268650396779555014783795200
+
+--- clm:stage2-step1 (7916-7945) ---
+[PASS] clm_stage2_step1 (main.tex 7921): r = 2 n_*  -- exact identity
+[PASS] clm_stage2_step1 (main.tex 7923): r - (3w(P+2) + 36w^2) >= n_* + n_1  -- 441 monomials, all coefficients >= 0, constant term 7971398742152392304812344102971996505554561437934700246
+[PASS] clm_stage2_step1 (main.tex 7924): gamma r >= 2 n_1  -- 930 monomials, all coefficients >= 0, constant term 60016481757794366605253696363522410118219265908757752201044622441216046518262079488
+[PASS] clm_stage2_step1 (main.tex 7927): n_1 delta = 1/4  -- exact identity
+[PASS] clm_stage2_step1 (main.tex 7928): for |V| >= 2 n_1: |V| - |V|/4 >= n_1 (n_1 paths of V avoid the subpaths)  -- 13 monomials, all coefficients >= 0, constant term 221184
+[PASS] clm_stage2_step1 (main.tex 7931): |C| >= n_* + n_1 + 1 and at most n_1 - 1 bad rows leave >= n_* good rows  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] clm_stage2_step1 (main.tex 7931): n_1 >= 1 (the case split is meaningful)  -- 12 monomials, all coefficients >= 0, constant term 110591
+[PASS] clm_stage2_step1 (main.tex 7938): L - 2 = ell - 1 (length of the path of cor:timed-dense)  -- exact identity
+
+--- thm:hole (7639-7845) ---
+[PASS] thm_hole (main.tex 7649): the two families have order n_1 = 4 w_0 h_0  -- exact identity
+[PASS] thm_hole (main.tex 7657): h_0 <= n_1 (distinct F_1^+,...,F_{h_0}^+ in L exist)  -- 12 monomials, all coefficients >= 0, constant term 101376
+[PASS] thm_hole (main.tex 7657): P >= 1 middle stretch; 4 m_1 good windows chosen in each (b - 4r = 4 m_1 >= 4 m_1)  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] thm_hole (main.tex 7702): 4 m_1 sweeps, 2 types: pigeonhole gives ceil(4 m_1 / 2) = 2 m_1 of one type  -- exact identity
+[PASS] thm_hole (main.tex 7704): P = 4 K_2 stretches, 2 types: ceil(P/2) = 2 K_2 of one type  -- exact identity
+[PASS] thm_hole (main.tex 7707): |Z*| = n_1 = (4 h_0) * w_0 (partition into 4h_0 groups of w_0)  -- exact identity
+[PASS] thm_hole.groups (main.tex 7708-7710): generic: 2h_0 groups each meeting >= m_1+1 kept sweeps give 2h_0(m_1+1) > 2 m_1 h_0 pairs  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] thm_hole.groups (main.tex 7710): generic: 2m_1 sweeps meeting <= h_0-1 groups each give at most 2m_1(h_0-1) < 2m_1 h_0 pairs (contradiction)  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] thm_hole.groups (main.tex 7711): generic: 4h_0 - (2h_0 - 1) = 2h_0 + 1 > 2h_0 groups avoided by >= m_1 sweeps  -- 1 monomials, all coefficients >= 0, constant term 1
+[PASS] thm_hole.groups (main.tex 7712): generic double counting: 2K_2 (2h_0+1) pairs > 4h_0 K_2 (so some group is avoided in >= K_2+1 stretches)  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] thm_hole.groups (main.tex 7713): 2 m_1 - m_1 = m_1 sweeps avoid the group in each kept stretch  -- exact identity
+[PASS] thm_hole.prune (main.tex 7829-7831): (w_0 - 1) n_1^2 < (m_1 h_0)/2 (less than half of the m_1 h_0 pairs are removed)  -- 40 monomials, all coefficients >= 0, constant term 19025362944
+[PASS] thm_hole.prune (main.tex 7829-7831): m_1 h_0 - (w_0-1) n_1^2 > m_1 (h_0/2): averaging over m_1 crossers gives a chain > h_0/2  -- 40 monomials, all coefficients >= 0, constant term 19025362944
+[PASS] thm_hole.levels (main.tex 7836): K_2 h_0/2 > 2 L n_1  -- 16 monomials, all coefficients >= 0, constant term 221184
+[PASS] thm_hole.levels (main.tex 7836): (K_2 h_0/2)^2 > 2 w_0 L^2 n_1 K_2^2  -- 49 monomials, all coefficients >= 0, constant term 562607161344
+[PASS] thm_hole.levels (main.tex 7836): K_2 h_0/2 > 2 L n_1 is equivalent to K_2 > 16 w_0 L (ratio of the two sides)  -- exact identity
+[PASS] thm_hole.levels (main.tex 7836): (K_2 h_0/2)^2 > 2 w_0 L^2 n_1 K_2^2 is equivalent to h_0 > 32 w_0^2 L^2 (ratio)  -- exact identity
+[PASS] thm_hole.levels (main.tex 7833,7838): every Sigma >= K_2 h_0/2 satisfies Sigma >= 2 L y' (y' = n_1) of lem:levels  -- 17 monomials, all coefficients >= 0, constant term 221184
+[PASS] thm_hole.levels (main.tex 7833,7838): every Sigma >= K_2 h_0/2 satisfies Sigma^2 > 2 w_0 L^2 y' M^2 (M = K_2) of lem:levels  -- 66 monomials, all coefficients >= 0, constant term 562607161344
+[PASS] thm_hole (main.tex 7838-7839): lem:seqpath: L + 1 states give length L - 2 = ell - 1  -- exact identity
+
+--- proof of thm:closing, part 2 (7947-7994), lem:close-congestion (6938-6957) ---
+[PASS] thm_closing.part2 (main.tex 7960): 2 w_0 = 6w  -- exact identity
+[PASS] thm_closing.part2 (main.tex 7960): the bands B_1,...,B_{2w_0} exist: h_0 >= 2 w_0  -- 9 monomials, all coefficients >= 0, constant term 9210
+[PASS] thm_closing.part2 (main.tex 7970): w_0 <= w' (lem:spaced-routing with q = w_0) for every w' >= w_2'  -- 931 monomials, all coefficients >= 0, constant term 120032963515588733210507392727044820236438531817515504402089244882432093036524601341
+[PASS] thm_closing.part2 (main.tex 7970): q = w_0 >= 1  -- 2 monomials, all coefficients >= 0, constant term 2
+[PASS] lem_close_congestion (main.tex 6948-6949): a separator meets all 3w paths, each vertex on <= 3: size >= 3w/3 = w  -- exact identity
+[PASS] thm_closing.good (main.tex 6537): w' >= w_2' >= r_2 (a K of order r_2 exists in the last assertion)  -- 930 monomials, all coefficients >= 0, constant term 120032963515588733210507392711102022752133747207890816196145251871322970160654974976
+
+--- index counts of lem:locate-cut (7183-7197), lem:slice-or-cycle (7199-7368), lem:close-rows (7005-7049) ---
+[PASS] lem_slice_or_cycle.step_q (main.tex 7206): q' = max J - 2 = q + (2r+1) ell + 1 when |J| = s = (2r+1) ell + 4  -- exact identity
+[PASS] lem_slice_or_cycle.step_case2_Y (main.tex 7218): [q+2, q'] has (2r+1) ell indices  -- exact identity
+[PASS] lem_slice_or_cycle.step_q (main.tex 7208): q' >= 2r when q = min J >= 2r  -- 5 monomials, all coefficients >= 0, constant term 7
+[PASS] lem_slice_or_cycle.step_case2_Y (main.tex 7223): Y = [m-ell+1, m] inside [q+2, q'] has m >= q (so m in J)  -- 2 monomials, all coefficients >= 0, constant term 3
+[PASS] lem_slice_or_cycle.step_case2_Y (main.tex 7223): Y inside [q+2, q'] has min Y = m - ell + 1 >= 1 when q >= 0  -- 2 monomials, all coefficients >= 0, constant term 1
+[PASS] lem_slice_or_cycle.step_q (main.tex 7208): S_0,...,S_{2r} exist since l' > 2r, and 2r+1 > 2r (full cut fails (S1) at q')  -- 1 monomials, all coefficients >= 0, constant term 1
+[PASS] lem_slice_or_cycle.step_case1 (main.tex 7212-7213): case 1: m < q' gives m <= max J - 3 <= max J - 2  -- 1 monomials, all coefficients >= 0, constant term 1
+[PASS] lem_locate_cut.step_choose (main.tex 7191): keeping the 1st, 3rd, ..., (2r+1)-th of 2r+1 sorted vertices keeps (2r+2)/2 = r+1 of them  -- exact identity
+[PASS] lem_locate_cut.step_route (main.tex 7192): max f(U) <= m+1 and min f(U') >= m+3 give f(x) <= f(y) - 2  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] lem_locate_cut.step_route (main.tex 7192): r + 1 <= w' (since r < h <= w')  -- 931 monomials, all coefficients >= 0, constant term 120032963515588733210507392711102022752133747207890816196145251871322970160654974975
+[PASS] lem_locate_cut.step_route (main.tex 7193): r + 1 disjoint paths and |X(Omega)| <= r: one path avoids X  -- 1 monomials, all coefficients >= 0, constant term 1
+[PASS] lem_slice_or_cycle.step_splice_slice (main.tex 7328-7330): |X(Omega^m)| <= |X(Omega_{i-1})| + |X(Omega_i)| <= r + r = 2r  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] lem_close_rows (main.tex 7011): I of ell >= 2 integers: y_1 < y_2 = y_1 + ell - 1  -- 1 monomials, all coefficients >= 0, constant term 0
+[PASS] lem_close_rows (main.tex 7027): the part from S_{y_1} to S_{y_2} has ell clusters, length ell - 1  -- exact identity
+[PASS] lem_close_rows (main.tex 7011): w_0 <= w' (auxiliary linkages of order w_0)  -- 931 monomials, all coefficients >= 0, constant term 120032963515588733210507392727044820236438531817515504402089244882432093036524601341
+
+--- cross-check: exact evaluation from the raw definitions on 1 <= w <= 25, 2 <= ell <= 25 ---
+[PASS] grid cross-check (main.tex 6558-8059): 23400 exact checks on 600 grid points  -- all hold
+    smallest ratio lhs/rhs on the grid for the three inequalities of eq:stage2-hole-reserves:
+      K_2 > 16 w_0 L: 1.333333
+      h_0 > 32 w_0^2 L^2: 3.555556
+      m_1 > 2(w_0-1)n_1^2/h_0: 1.201201
+
+====================================================================================================
+SUMMARY: 169 checks, 169 PASS, 0 FAIL

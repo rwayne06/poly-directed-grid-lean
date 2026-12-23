@@ -1,0 +1,20 @@
+== fig:butterfly (lines 3924-3972)
+  uv only arc leaving u, not only arc entering v; result {ax, bx, cx, xd, ex}; cu, cv merged: PASS
+== def:cyl-grid (3984-3998)
+  k = 2..7: conditions, distinct v_ij, order along P_j, 2k^2 vertices, 4k^2-2k arcs, isomorphism
+  v_ij -> v_ij, k disjoint cycles of length 2k; k = 2..8: k x k grid in the underlying graph: PASS
+  (information: G_2 is not isomorphic to the variant J_2 of JRST Section 5)
+== prop:grid-lower-bound proof (line 4036): underlying graph of a butterfly contraction
+  22989 contractions (all digraphs with 2..5 vertices): PASS
+== par:butterfly-compose (3974-3981): def:butterfly minors = minors with interleaved deletions;
+   transitivity
+  839 digraphs (all with <= 4 vertices, 600 random with 5 vertices and 3..9 arcs); 89223 pairs (D, M)
+  the two notions agree and the relation is transitive: PASS (26s)
+== lem:butterfly-cycles (10015-10033)
+  22989 single contractions (all digraphs with <= 5 vertices) and 89223 pairs (D, minor M):
+  nu_l(M) <= nu_l(D) for every l >= 2: PASS (7s)
+== lem:butterfly-cycles on G_2: 2000 random sequences of butterfly contractions and deletions
+  nu_l(G_2) for l = 2..8: [2, 2, 2, 1, 1, 1, 1]; 8572 steps: nu_l never increases along a sequence: PASS
+
+checks: 554387, failures: 0, time 35s
+RESULT: PASS

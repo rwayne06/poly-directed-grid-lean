@@ -1,0 +1,123 @@
+% Scope of the validation (written by hand; the counts are those of the final audit log
+% report/logs/audit-revision2.log, which includes the kernel replay).
+The paper is \emph{Toward a human-friendly proof of a polynomial bound for the Directed Grid Theorem} by
+Campos, Ibiapina, Lopes, Nogueira and Sau, in the version of \texttt{paper/main.tex} after the authors'
+second revision (10\,390 lines; the first version had 10\,385 lines, and the version of the first revision
+10\,389). Line numbers in this report are those of the current version. The
+formalization uses Lean~4.36.0 and Mathlib~v4.36.0 (commit \texttt{fc4f59e577fe}), with no other
+dependency, in the Lake project \texttt{lean/} (library \texttt{Paper}).
+
+\paragraph{What was formalized.} Sections~1 and~3--15 of the paper. Every claim in the sense of the task
+has a Lean statement in \texttt{Paper.Statements}: every numbered result and remark that asserts
+something, every assertion of the text that comes with a justification, every step of a proof that the
+proof states and later uses, every assertion that a definition is well defined, and every computed value,
+bound and inequality between parameters, including the captions of the figures outside Section~2. In
+total there are 1228 claims, 962 definitions in \texttt{Paper.Defs}, and 28 statements of cited results in
+\texttt{Paper.Cited}, of which 24 are assumptions of the proofs (Section~\ref{sec:cited}). The theorems of
+the introduction (\texttt{thm:grid-main}, \texttt{thm:intro-stage1}, \texttt{thm:intro-stage2},
+\texttt{thm:intro-stage3}) are claims, proved from the later results that they restate.
+
+\paragraph{What was not formalized, and why.} Following the authors' scope instructions:
+\begin{itemize}
+\item Section~2 (the illustrated overview) is exposition. Instead of a formalization, each of its 435
+  mathematical claims is listed with the claim of the other sections that establishes it
+  (Section~\ref{sec:overview-claims}).
+\item Statements about the literature (who proved what, and where) are not formalized; they were
+  checked against the copies of the cited works where a copy is available.
+\item The running-time bounds of Section~15 (\texttt{thm:long-cycle-algorithm} and the cited
+  \texttt{prop:clms-width-test} and \texttt{prop:jrst-linkage}) cannot be stated in plain Lean. Everything
+  else about these algorithms is formalized: what they output, why the output is correct, the counts of
+  steps that the paper states, and the arithmetic of the exponents. The cost of each step was reviewed
+  separately (Section~\ref{sec:time}).
+\item LaTeX comments in \texttt{main.tex} are not part of the paper.
+\end{itemize}
+
+\paragraph{Outcome.} All 1228 claims are proved in Lean. Each proof follows the paper's proof: its
+hypotheses are the claims that the paper's proof uses, explicitly or tacitly, and every difference from
+the results that the paper's proof invokes is explained (Section~\ref{sec:structure}); for every claim
+$X$ the theorem \texttt{Paper.Main.X} derives it from the cited results alone. The audit
+\texttt{lean/scripts/audit.sh} passes in a single run: all 196 modules of the library build, no
+declaration depends on an axiom other than \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, the proof rule holds, and Lean's kernel accepts all 22\,994 declarations (final log
+\texttt{report/logs/audit-revision2.log}, which includes the kernel replay; the logs of the earlier states,
+\texttt{audit-round1.log} to \texttt{audit-round5.log} and \texttt{audit-revision1.log}, are kept for the
+record). Where the paper gives no argument for a step, or leaves it tacit, the Lean proof supplies one; the
+most substantial case is the restricted answer to Question~6.4 of [HKMM26b] (lines 328--330), where the
+paper argues in a cylindrical grid and the Lean proof carries the web, with the minimality of its
+horizontal paths, from the grid, a butterfly minor of the digraph, to the digraph itself.
+
+\paragraph{Findings.} None remain: no point keeps the paper, in its current version, from being
+validated. The earlier versions gave rise to the following findings.
+\begin{itemize}
+\item Resolved by the authors' revisions: the answer to Question~6.4 of [HKMM26b] (line 328), which the
+  first version claimed for all parameters and which is false in that form (refuted in Lean); the first
+  revision restricted it to the case $c\ge h$, the second added the argument of line 330, and the
+  restricted claim is proved in Lean along that argument. The remark after \texttt{lem:chain-of-cuts} (line 4480), which
+  attributed to the lemma more than it states. Three points of the overview: the portal linkage of line 1657
+  (OV-3), the length of the run of line 2926 (OV-7), and a footnote at line 607 on the degree of an
+  unpublished proof of Younger's conjecture (OV-1).
+\item Withdrawn on reconsideration after the second revision, by applying the criteria of the validation as
+  written (a terse step is not a defect, and neither is a reading that the text settles): the transfer of the
+  web of line 330 and of the minimality of its horizontal paths from the butterfly minor to the digraph, a
+  step that the paper leaves tacit and that the Lean proof supplies from what the paper has at that point;
+  the gloss of lines 383--384 (``That is, the end of the path can be routed back to its beginning''), whose
+  meaning is settled by ``That is'', which restates the definition given in the sentence before; the density
+  step of the overview stated for an arbitrary fraction $\delta$ (OV-2), which follows from
+  \texttt{thm:density} and \texttt{lem:dense-anchored} applied at $\delta'=1/\lceil1/\delta\rceil\le\delta$;
+  and the remark of line 602 that ordered webs give a clock (OV-9), a comparison with [HKMM26a] that agrees
+  with its Definition~9.1. The independent review of the second revision regarded the transfer as a gap in
+  the paper; this view was not adopted, for the reason just given (Section~\ref{sec:review-revision2}).
+\end{itemize}
+
+\paragraph{Revisions.} After reading the findings, the authors revised the paper twice.
+The first revision restricts the answer to Question~6.4 of [HKMM26b] to the case $c\ge h$ (lines
+328--329); states that the union of an acyclic grid is acyclic, as required in [ReedRST96] (line 8123, a
+new claim); rewords the remark of line 4480 after \texttt{lem:chain-of-cuts}, so that it states the
+conclusion of the lemma; corrects two sentences of the overview (lines 1657 and 2926); restates the
+summary of \texttt{lem:prune} (lines 4496--4497); adds that the butterfly minors of
+\texttt{def:butterfly} agree with [AKKW16, Definition~3.1] (line 10075); corrects the column of
+dependencies of \texttt{tab:prep-params} for (R2), where the earlier entry omitted $n$ (the validation
+had not flagged this omission: a test script recorded it only as information, and it was neither a
+reading nor a finding); changes the wording of line 610; and changes the bibliographic note of
+[Bonnet26]. The second revision adds the argument of line 330 for the restricted answer (if only $h$
+horizontal paths of the web constructed in a cylindrical grid in [HKMM26b, Observation~6.1] are kept, they
+form a linkage that is minimal with respect to the vertical paths, which is weakly $h$-minimal by
+[HKMM26b, Observation~2.6]); removes the footnote of line 607; and rewords the summary of
+\texttt{lem:prune} at line 4497, which now says that the total number of deleted lines is bounded
+independently of the number of crossers, as \texttt{lem:prune} states.
+
+Each revision was handled in the same way. Every reference to a line of \texttt{main.tex} in the
+formalization, the tests and the report was renumbered to the revised version, by the correspondence
+between the lines of the two versions (Section~\ref{sec:review-revision}), and the test scripts were run
+again. The statements of the changed claims were updated and the new claims stated: after the first
+revision, \lname{sec_intro.webs_questions.q64} (now the restricted answer), the restricted remark
+\lname{sec_intro.webs_questions.q64_remark}, which the paper's justification of line 328 needs and which
+[HKMM26b] does not state, and \lname{def_s3_grid.union_acyclic}; after the second,
+\lname{sec_intro.webs_questions.obs61} and \lname{sec_intro.webs_questions.obs26} (the two observations of
+[HKMM26b] cited at line 330, with the definitions of the web of Observation~6.1),
+\lname{sec_intro.webs_questions.grid_web_minimal} and
+\lname{sec_intro.webs_questions.grid_web_weakly_minimal} (the two halves of line 330). The docstrings of
+the claims concerned by the other changed sentences were updated. All new claims are proved in Lean, with
+new helper modules for webs in cylindrical grids and their lifting through butterfly minors
+(\texttt{Paper.Lib.WebGrid}, \texttt{Paper.Lib.WebContract} and \texttt{Paper.Lib.WebSplit} after the
+first revision; \texttt{Paper.Lib.WebGrid61} and \texttt{Paper.Lib.WebMinimal} after the second), and
+after the second revision the restricted remark was proved again, along the argument of line 330. The new
+sentences about the literature were checked against the copies of [ReedRST96], [AKKW16] and [HKMM26b]; the
+note of [Bonnet26] could not be checked, as no copy is available. The changes were then examined by
+independent reviewers: after the first revision, by two statement reviews and a hostile review in three
+parts; after the second, by one pass of two independent reviewers, restricted to substantive problems, one for the
+statements against the paper and the source, one for the hypotheses of the proofs and the helper lemmas
+(Sections~\ref{sec:review-revision} and~\ref{sec:review-revision2}). Their points were resolved, and the
+tag \texttt{frozen} was moved to the revised statements after each revision (the original freeze keeps
+the tag \texttt{frozen-r0}).
+
+\paragraph{Changes after the freeze.} The statements were first frozen after the statement review and the
+non-vacuity checks; that commit now carries the git tag \texttt{frozen-r0}. The independent review that
+followed the proofs found statements of proof steps that were weaker than the paper's wording, steps
+that the paper states and uses but that had no statement of their own, and docstrings with wrong line
+numbers or inaccurate readings. These were corrected in the frozen files; the two revisions of the paper
+then led to the changes described above. Every change since the original freeze is listed with its reason
+in Section~\ref{sec:frozen-changes}. The frozen files of the final state do not differ from the tag
+\texttt{frozen}, and their history since the original freeze, \texttt{git diff frozen-r0 frozen --
+lean/Paper/Defs lean/Paper/Cited lean/Paper/Statements}, is reproduced in the appendix (the two
+renumberings of line references, which are checked mechanically, excepted).

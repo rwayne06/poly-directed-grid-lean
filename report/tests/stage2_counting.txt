@@ -1,0 +1,28 @@
+====================================================================================================
+Section 12: counting steps of thm:hole, clm:stage2-step1 and the closing walks
+====================================================================================================
+
+--- Part A: sweeps (thm:hole, 7656-7669) ---
+[PASS] thm_hole.sweep (main.tex 7660-7663): the sweep ends at the first vertex where one family has h_0 paths; exactly h_0 of that family, < h_0 of the other  -- 20000 random paths Q_W, h_0 <= 5; forward type 16508, row type 3492: all hold
+
+--- Part B: the selection of stretches, sweeps and the group Z (thm:hole, 7701-7714, 7829) ---
+[PASS] thm_hole.groups (main.tex 7708-7710): extremal: 2m_1 sweeps meeting <= h_0-1 groups each: fewer than 2h_0 of the 4h_0 groups meet > m_1 of them  -- exact maximum (dynamic programming) < 2h_0 for all 1 <= m_1, h_0 <= 5; e.g. (m_1,h_0,max) = (1, 1, 0), (1, 5, 4), (5, 1, 0), (5, 5, 6)
+[PASS] thm_hole.groups (main.tex 7712): extremal: 2K_2 sets of >= 2h_0+1 of the 4h_0 groups: some group lies in more than K_2 of them  -- exact minimum (dynamic programming) of the largest frequency is >= K_2+1 for all 1 <= K_2 <= 5, 1 <= h_0 <= 4; e.g. (K_2,h_0,min) = (1, 1, 2), (1, 4, 2), (5, 1, 8), (5, 4, 6)
+[PASS] thm_hole (main.tex 7702-7703): each stretch has 2m_1 sweeps of one type among its 4m_1 [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole (main.tex 7704): 2K_2 of the 4K_2 middle stretches have the same type [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole (main.tex 7706): kept sweeps meet h_0 paths of L' and fewer than h_0 paths of Z* [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole.groups (main.tex 7708-7710): in each kept stretch fewer than 2h_0 groups meet more than m_1 kept sweeps [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole.groups (main.tex 7711): in each kept stretch more than 2h_0 groups are avoided by >= m_1 kept sweeps [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole.groups (main.tex 7712): some group Z is avoided in this way in more than K_2 kept stretches [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole.groups (main.tex 7713): K_2 such stretches with m_1 sweeps avoiding Z each can be kept [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+[PASS] thm_hole.prune (main.tex 7829): each web window has exactly m_1 h_0 pairs of a crosser and a line it meets [1500 random/adversarial instances, w_0 in {1,2,3,6}, h_0,m_1,K_2 <= 4]  -- all hold
+
+--- Part C: clm:stage2-step1, the case distinction (7920-7931) ---
+[PASS] clm_stage2_step1 (main.tex 7926-7938): either n_1 good rows meet < delta|V| paths each (they meet < |V|/4 paths, >= n_1 paths of V avoid them), or n_* good rows meet >= delta|V| each (>= delta|T||V| meeting pairs)  -- 20000 random incidence structures with |C| = n_*+n_1+1, |V| >= 2n_1; cases hole 16353, dense 3647
+
+--- Part D: lem:close-congestion (6947-6950) and the return walks of thm:closing (7989-7993) ---
+[PASS] lem_close_congestion (main.tex 6947-6950): 3w walks of vertex congestion <= 3 from distinct starts to distinct ends contain w disjoint start-end paths  -- 3000 random instances, w <= 4: all hold; the bound w is attained in 153 adversarial instances
+[PASS] lem_close_congestion (tightness) (main.tex 6949-6950): with w hubs each traversed by 3 walks, the maximum is exactly w (the count 3w/3 = w cannot be improved)  -- 153 instances
+
+====================================================================================================
+SUMMARY: 14 checks, 14 PASS, 0 FAIL

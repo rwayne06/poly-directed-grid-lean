@@ -1,0 +1,89 @@
+====================================================================================================
+Section 8 parameters: tab:prep-params (5506-5524), eq:prep-density-identity (5499-5502),
+lem:prep-size (5528-5540), sec:prep-check (5869-5899)
+====================================================================================================
+
+-- A1. eq:prep-density-identity (5499-5502): n_*(4w,delta) = w^2 gamma(4w,delta)^2 --
+[PASS] n_*(4w,delta) - w^2 gamma(4w,delta)^2 = 0 for every a > 0, L > 0 (first forms) -- identity
+[PASS] gamma(4w,delta) = 2^23 L^4 a^3 (closed form, independent of w except through a) -- identity
+
+-- A2. integrality and positivity (lem_prep_size.step_1, 5874-5876) --
+[PASS] 1/delta_0 = 2n: polynomial with positive integer coefficients in positive integers -- 2*n
+[PASS] gamma_0 = 2^23 L^4 a(4w,delta_0)^3: polynomial with positive integer coefficients in positive integers -- 8388608*L**4*a0**3
+[PASS] N_I = 128 n gamma_0 m: polynomial with positive integer coefficients in positive integers -- 128*gamma0*m*n
+[PASS] 1/rho_0 = 4 N_I: polynomial with positive integer coefficients in positive integers -- 4*N_I
+[PASS] q_0 = n + g: polynomial with positive integer coefficients in positive integers -- g + n
+[PASS] r = 8 q_0 N_I: polynomial with positive integer coefficients in positive integers -- 8*N_I*q0
+[PASS] 1/delta_1 = 2r: polynomial with positive integer coefficients in positive integers -- 2*r
+[PASS] gamma_1 = 2^23 L^4 a(4w,delta_1)^3: polynomial with positive integer coefficients in positive integers -- 8388608*L**4*a1**3
+[PASS] F = w^2 gamma_1^2: polynomial with positive integer coefficients in positive integers -- gamma1**2*w**2
+[PASS] K_1 = 2 gamma_1 F: polynomial with positive integer coefficients in positive integers -- 2*F*gamma1
+[PASS] n_g = 8 r K_1: polynomial with positive integer coefficients in positive integers -- 8*K1*r
+[PASS] Sigma = 2F(K_1 + 2): polynomial with positive integer coefficients in positive integers -- 2*F*K1 + 4*F
+   a(4w,delta_0) = max(4/delta_0, 2^13 w L) = max(8n, 2^13 w L), a(4w,delta_1) = max(8r, 2^13 w L),
+   m = max(2g, w^2 gamma_0^2) and N_p = n_g Sigma are maxima/products of positive integers.
+
+-- A3. N_p >= 4 (lem_prep_size.step_2, 5877): K_1 = 2 gamma_1 F >= 2 --
+[PASS] K_1 - 2 >= 0 for gamma_1, F >= 1 -- 3 monomial(s), all coefficients >= 0
+[PASS] N_p - 4 = 8 r K_1 * 2F(K_1 + 2) - 4 > 0 for r, gamma_1, F >= 1 -- 24 monomial(s), all coefficients >= 0, constant term > 0
+
+-- A4. r >= gamma_0 >= a(4w,delta_0) >= 2^13 w L (lem_prep_size.step_3, 5880) --
+[PASS] r - gamma_0 > 0 (r = 8(n+g) 128 n gamma_0 m, m >= 2g) -- 26 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] gamma_0 - a_0 > 0 (gamma_0 = 2^23 L^4 a_0^3, a_0 >= 2^13 w L) -- 70 monomial(s), all coefficients >= 0, constant term > 0
+[PASS] a_0 - 2^13 w L >= 0 -- 1 monomial(s), all coefficients >= 0
+[PASS] a_0 - 8n >= 0 (also a_0 >= 4/delta_0 = 8n) -- 1 monomial(s), all coefficients >= 0
+
+-- A5. a(4w,delta_1) = 8r and gamma_1 = 2^32 L^4 r^3 (lem_prep_size.step_4, 5881-5884) --
+[PASS] 8r - 2^13 w L >= 0 given r >= 2^13 w L (chain A4), so max(8r, 2^13 w L) = 8r -- 5 monomial(s), all coefficients >= 0
+[PASS] 4/delta_1 = 8r for delta_1 = 1/(2r) -- identity
+[PASS] gamma_1 = 2^23 L^4 (8r)^3 = 2^32 L^4 r^3 -- identity
+
+-- A6. F = w^2 gamma_1^2 >= gamma_1 >= r (lem_prep_size.step_5, 5885) --
+[PASS] F - gamma_1 = w^2 gamma_1^2 - gamma_1 >= 0 -- 189 monomial(s), all coefficients >= 0
+[PASS] gamma_1 - r = 2^32 L^4 r^3 - r > 0 (r >= 1) -- 20 monomial(s), all coefficients >= 0, constant term > 0
+
+-- A7. eq:prep-thresholds (5531-5534) and lem_prep_size.step_6/7 (5886-5888) --
+   m = max(2g, w^2 gamma_0^2) = max(2g, n_*(4w,delta_0)) by A1, so m >= max(2g, n_*(4w,delta_0)) (with equality); F = w^2 gamma_1^2 = n_*(4w,delta_1) by A1.
+[PASS] F - n_*(4w,delta_1) = 0 (F = w^2 gamma_1^2, identity A1 at a = a(4w,delta_1)) -- identity
+[PASS] r - 8 g N_I = 8 n N_I >= 0 -- 18 monomial(s), all coefficients >= 0
+[PASS] 8 g N_I - N_I >= 0 -- 20 monomial(s), all coefficients >= 0
+[PASS] N_I - m = 128 n gamma_0 m - m > 0 -- 12 monomial(s), all coefficients >= 0, constant term > 0
+   F >= r (A6) and r >= 8 g N_I give F >= 8 g N_I >= N_I >= m.
+
+-- A8. eq:prep-size (5536-5538) and lem_prep_size.step_8 (5890-5896) --
+[PASS] 2K_1 - (K_1 + 2) >= 0 for K_1 >= 2 -- 1 monomial(s), all coefficients >= 0
+[PASS] 32 r F K_1^2 - n_g Sigma = 16 r F K_1 (K_1 - 2) >= 0 -- 8 monomial(s), all coefficients >= 0
+[PASS] 32 r F K_1^2 = 2^7 r w^6 gamma_1^8 (K_1 = 2 gamma_1 F, F = w^2 gamma_1^2) -- identity
+[PASS] 2^7 r w^6 (2^32 L^4 r^3)^8 = 2^263 w^6 L^32 r^25 -- identity
+[PASS] exact: N_p = 2^262 w^6 L^32 r^25 + 2^166 w^4 L^20 r^16 (as a polynomial in w, L, r) -- total degree 63, leading coefficient 2^262
+[PASS] 2^263 w^6 L^32 r^25 - N_p >= 0 for w, r >= 1, L >= 5 (slack: factor 2 in the leading term) -- 6006 monomial(s), all coefficients >= 0
+[PASS] control rejected: the bound with 2^262 in place of 2^263 is false (N_p exceeds it by 2^166 w^4 L^20 r^16), and the certificate detects it -- 1785 negative coefficient(s), e.g. [((0, 0, 0), -8920298079412249256614287309059344602392166400000000000000000000), ((0, 0, 1), -142724769270595988105828596944949513638274662400000000000000000000)]
+
+-- A9. polynomial bound (lem_prep_size.step_9, 5897-5898) --
+[PASS] x + y - max(x, y) >= 0, branch max = x -- 1 monomial(s), all coefficients >= 0
+[PASS] x + y - max(x, y) >= 0, branch max = y -- 1 monomial(s), all coefficients >= 0
+[PASS] r has positive coefficients in (n, g, gamma_0, m) and gamma_0 in (L, a_0): r <= R(n,g,w,l) := 1024 n (n+g) G (2g + w^2 G^2), G = 2^23 L^4 (8n + 2^13 w L)^3
+[PASS] total degree of R(n,g,w,l) in (n,g,w,l) is 34 -- computed 34
+[INFO] hence N_p <= 2^263 w^6 (l+4)^32 R^25, a polynomial of total degree 6 + 32 + 25*34 = 888 in (n, g, w, l) (degree arithmetic only; the product is not expanded)
+[INFO] degree of R in n alone: 11, in g alone: 2
+
+-- A10. 'Depends on' column of tab:prep-params: each row lists exactly its direct dependencies --
+[PASS] (R1) 'Depends on' = ell, g, n, w -- direct dependencies of the definitions: ell, g, n, w
+[PASS] (R2) 'Depends on' = R1, n -- direct dependencies of the definitions: R1, n
+[PASS] (R3) 'Depends on' = R2, g, n -- direct dependencies of the definitions: R2, g, n
+[PASS] (R4) 'Depends on' = R3, ell, w -- direct dependencies of the definitions: R3, ell, w
+[PASS] (R5) 'Depends on' = R4, w -- direct dependencies of the definitions: R4, w
+[PASS] (R6) 'Depends on' = R3, R4, R5 -- direct dependencies of the definitions: R3, R4, R5
+[PASS] control: the previous column of (R2), '(R1)' only, is rejected by this check -- N_I = 128 n gamma_0 m uses the input n directly; the revised column lists 'n, (R1)'
+
+====================================================================================================
+Part B: exact evaluation of the table on a grid (first forms, Fractions)
+====================================================================================================
+[PASS] all 20 claims of lem:prep-size / sec:prep-check at 1584 grid points (w in {1,2,3,5}, l in {1,2,3,6}, n around the switch 2^10 w L of a_0, g around the switch of m) -- branches covered: {'a0=2^13wL,m=w^2g0^2': 768, 'a0=2^13wL,m=2g': 384, 'a0=8n,m=w^2g0^2': 288, 'a0=8n,m=2g': 144}
+[PASS] all four branch combinations of the two maxima were exercised -- ['a0=2^13wL,m=2g', 'a0=2^13wL,m=w^2g0^2', 'a0=8n,m=2g', 'a0=8n,m=w^2g0^2']
+   smallest inputs n=2, g=1, w=1, l=1: gamma_0 = 360287970189639680000000, m has 157 bits, r has 248 bits, N_p has 6520 bits
+   (grid evaluated in 0.3 s)
+
+====================================================================================================
+49 checks, 0 FAIL
+ALL PASS

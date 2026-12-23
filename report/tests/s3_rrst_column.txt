@@ -1,0 +1,13 @@
+prop:rrst-column on small acyclic digraphs (seed 8806)
+PASS  r=1, p=1: random DAGs, some path Z meets >= r of the U_c in a path  [500 instances]
+PASS  r=1, p=1: F = union of the U_c and Q, Q meeting the U_c in random vertex sets  [500 instances, 162 where Q itself meets fewer than r of the U_c in a path]
+PASS  r=2, p=3: random DAGs, some path Z meets >= r of the U_c in a path  [20000 instances]
+PASS  r=2, p=3: F = union of the U_c and Q, Q meeting the U_c in random vertex sets  [20000 instances, 9084 where Q itself meets fewer than r of the U_c in a path]
+PASS  r=3, p=6: random DAGs, some path Z meets >= r of the U_c in a path  [6000 instances]
+PASS  r=3, p=6: F = union of the U_c and Q, Q meeting the U_c in random vertex sets  [6000 instances, 2052 where Q itself meets fewer than r of the U_c in a path]
+PASS  r=4, p=10: random DAGs, some path Z meets >= r of the U_c in a path  [400 instances]
+PASS  r=4, p=10: F = union of the U_c and Q, Q meeting the U_c in random vertex sets  [600 instances, 114 where Q itself meets fewer than r of the U_c in a path]
+PASS  intersection semantics: common vertices not joined by a common arc do not form a path; an empty intersection is not a path
+PASS  hypothesis needed: without a path meeting all U_c the conclusion can fail (r=2, three isolated vertices)
+
+RESULT: all checks PASS

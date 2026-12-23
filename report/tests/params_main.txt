@@ -1,0 +1,74 @@
+==============================================================================
+Composition of the stages: Section 14 and the introduction (main.tex 320-428, 9894-9951, 10034-10171)
+==============================================================================
+
+-- input: W and C of lem:anchored-grid (9461-9479), w_3 and l_3 of eq:s3-thresholds (8074)
+PASS  degree table of lem:anchored-grid (w 4, q 2, N 5, L 4, M 6, Q 7, l_A 16, l_B 27)  [{'w': 4, 'q': 2, 'N': 5, 'L': 4, 'M': 6, 'Q': 7, 'l_A': 16, 'l_B': 27}]
+PASS  deg W = 10, deg C = 29, positive leading coefficients, integer coefficients  [lc W = 256, lc C = 25165824]
+PASS  deg w_3 = 20, deg l_3 = 58, lc(w_3) = 11^10 lc W, lc(l_3) = 11^29 lc C
+NOTE  w_3(k) = W(11k^2) = (N-1)^2 + 1 >= 1 at every integer k (a square plus one)
+PASS  C(K) >= K for K >= 2 (all coefficients of C(2+t) - (2+t) are >= 0)  [30 terms, min coeff 25165824]
+PASS  hence l_3(k) = C(11k^2) + 1 >= 11k^2 + 1 >= 45 >= 2 for k >= 2 (11k^2 >= 44 >= 2 is in the range of C)
+     lc(w_3) = 6639980697856 = {2: 8, 11: 10}
+     lc(l_3) = 39920780582181454779196617174426845184 = {2: 23, 3: 1, 11: 29}
+PASS  thm:intro-stage3: 0 < w_3(k) <= (sum|coeff|) k^20 and 2 <= l_3(k) <= (sum|coeff|) k^58, exact for 1 <= k < 400 (the bound |q(k)| <= (sum|q_i|) k^deg q holds for every k >= 1)  [w_3 has 6 negative coefficients, l_3 has 14]
+
+-- input: Stage 2 closed forms (def:closing-params 6558-6575, 8003-8014, rem:closing-size 8021-8037)
+PASS  4/delta = 16 n1 = 3*2^16 w^3 L^2 >= 3*2^11 w L = 2^11 w0 L (so a = 3*2^16 w^3 L^2)
+PASS  n_* = 2^138 3^8 w^20 L^20 (from the definitions of eq:dense-params)
+PASS  gamma = 2^71 3^3 w^9 L^10
+PASS  eq:stage2-closed: r_2 = 2 n_* = 2^139 3^8 w^20 L^20, w_2' = 2 gamma r_2 = 2^211 3^11 w^29 L^30
+PASS  h_0 = n1/(4 w0) = 2^10 w^2 L^2
+PASS  rem:closing-size: 4 m_1 <= r_2 on w >= 1, l >= 2  [441 terms, min coeff 4572349663986231825987995237088934370023047168]
+PASS  rem:closing-size: b <= 5 r_2 <= 8 r_2 on w >= 1, l >= 2  [441 terms, min coeff 18289398655944927303951980948355737480092188672]
+PASS  rem:closing-size: P + 2 <= 2^9 w L on w >= 1, l >= 2  [4 terms, min coeff 256]
+PASS  rem:closing-size: s <= 4 r_2 L on w >= 1, l >= 2  [462 terms, min coeff 9144699327972463651975990474177868740046094336]
+PASS  rem:closing-size: 4 r_2 L <= b g on w >= 1, l >= 2  [552 terms, min coeff 18728344223687605559246828491116275179614401200128]
+PASS  2^23 w^3 L^4 r_2 = 2^162 3^8 w^23 L^24
+PASS  eq:stage2-ell2bound: l_2' = (P+2)(bg+s) <= 2^162 3^8 w^23 (l+1)^24 on the whole range w >= 1, l >= 2  [600 terms, min coeff 33561192848848189162170316656080365121869006950629376]
+
+-- thm:intro-stage2 (406-408): O(w^29 l^30) and O(w^23 l^24), uniformly on w >= 1, l >= 2
+PASS  l + 1 <= (3/2) l for l >= 2 (equality at l = 2)  [1 terms, min coeff 1]
+     w_2' <= 2^211 3^11 (3/2)^30 w^29 l^30 = 2^181 3^41 w^29 l^30
+     l_2' <= 2^162 3^8 (3/2)^24 w^23 l^24 = 2^138 3^32 w^23 l^24
+PASS  constants: 2^211 3^11 (3/2)^30 = 2^181 3^41, 2^162 3^8 (3/2)^24 = 2^138 3^32
+
+-- eq:main-wl, eq:pk and the thresholds in the proof of thm:grid-main (9939-9943)
+PASS  w_2'(w_3(k), l_3(k)) = w'(k): the closed form at w = w_3(k), l = l_3(k) is eq:main-wl
+PASS  l_2'(w_3(k), l_3(k)) <= l'(k): eq:stage2-ell2bound at w = w_3(k) >= 1, l = l_3(k) >= 2 is eq:main-wl
+PASS  p(k) of eq:pk is the bound of thm:stage1 at w = w'(k), l = l'(k) (same expression)
+     thm:stage1 needs w'(k), l'(k) >= 1 (integers): products of positive integers for k >= 2, below;
+     thm:closing needs w = w_3(k) >= 1 and l = l_3(k) >= 2: checked above.
+
+-- lem:pk-degree (9914-9931): degrees and leading coefficients by the degree rules over Z
+PASS  deg w' = 29*20 + 30*58 = 2320, leading coefficient > 0
+PASS  deg l' = 23*20 + 24*58 = 1852, leading coefficient > 0
+PASS  deg p = 4512*2320 + (2100+3064)*1852 = 20031568, leading coefficient > 0
+     lc(w') = {2: 1133, 3: 41, 11: 1160};  lc(l') = {2: 898, 3: 32, 11: 926}
+     log2 lc(p) = 45007533.7 (kept factored, never expanded)
+PASS  sec_intro_stages.stage1_cost (427): 20031568 = 4512*2320 + 5164*1852 = 10467840 + 9563728
+PASS  degree rules cross-checked by exact expansion of w_3^2 (l_3 + 1)^3 (degree 2*20 + 3*58 = 214, lc as predicted)
+     positivity for k >= 2 (9928-9930): w_3(k) >= 1 and l_3(k) >= 2 are integers, so w'(k), l'(k) are
+     products of positive integers, and p(k) = 6*2^54126 w'^4512 l'^2100 (l'+4)^3064 as well.
+PASS  w'(k), l'(k), p(k) are products of positive integer factors for k >= 2 (integer constants 2^211 3^11, 2^162 3^8, 6*2^54126)
+
+-- thm:grid-main (320-321): f(k) = p(k) for k >= 2 is O(k^20031568)
+     for every integer polynomial q of degree d and k >= 1: |q(k)| <= (sum_i |q_i|) k^d; with deg p = 20031568
+     this gives f(k) <= C k^20031568 for k >= 2 (f(0), f(1) are arbitrary natural numbers).
+PASS  the generic bound |q(k)| <= (sum|q_i|) k^deg q, checked on w_3, l_3 above and on 2000 random integer polynomials
+
+-- cor:younger (10034-10053) and the introduction (338-341)
+PASS  integers: dtw >= -1, dtw < p(k), 0 <= nu <= k-1  =>  0 <= dtw + 1 <= p(k), (dtw+1) nu <= (k-1) p(k)  [2772 cases]
+NOTE  k = 1: D has no cycle, tau(D) = 0 = (k-1) p(1), whatever the value p(1) is (p(1) is not used)
+PASS  deg(n p(n+1)) = deg p + 1 = 20031569, leading coefficient lc(p) > 0
+PASS  composition rule checked on an example: deg(n q(n+1)) = deg q + 1 and same leading coefficient
+
+-- cor:strong-pattern (10081-10089, 10169-10171)
+PASS  s >= 2, k >= 1 implies sk >= 2 (so p(sk) is a positive integer and thm:grid-main applies)
+PASS  w = p(sk) - 1 >= 0 and k (w + 1) = k p(sk) (prop:akkw bound with w = p(sk) - 1)
+PASS  s = 2: deg_k(k p(sk)) = 20031569, leading coefficient lc(p) s^20031568 > 0
+PASS  s = 3: deg_k(k p(sk)) = 20031569, leading coefficient lc(p) s^20031568 > 0
+PASS  s = 10: deg_k(k p(sk)) = 20031569, leading coefficient lc(p) s^20031568 > 0
+PASS  composition rule checked on an example: deg(k q(3k)) = deg q + 1, lc = lc(q) 3^deg q
+
+RESULT: PASS (all checks)

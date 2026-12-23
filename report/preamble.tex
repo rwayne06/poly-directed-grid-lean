@@ -1,0 +1,26 @@
+% Report preamble. Keep it; add only the paper's own macros at the end.
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools,stmaryrd,mathrsfs}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fvextra}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setmonofont{JuliaMono-Regular.ttf}[Scale=0.85]   % covers the Unicode of Lean and mathlib
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+\def\UrlBreaks{\do\.\do\_}
+
+% Lean code, verbatim: \begin{leancode} ... \end{leancode}
+\DefineVerbatimEnvironment{leancode}{Verbatim}{fontsize=\footnotesize,breaklines=true,
+  breakanywhere=false,frame=leftline,framesep=2mm,rulecolor=\color{gray}}
+% A statement quoted from the paper.
+\newenvironment{paperstatement}{\begin{quote}\itshape}{\end{quote}}
+% A Lean name that may need line breaks: \lname{Foo.bar_baz}
+\newcommand{\lname}[1]{{\small\nolinkurl{#1}}}
+% A table column with ragged right text of the given width.
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1\textwidth}}
+
+% ---- macros of the paper (copy from its preamble what the quoted statements need) ----

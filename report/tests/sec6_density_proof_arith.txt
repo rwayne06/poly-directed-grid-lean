@@ -1,0 +1,130 @@
+====================================================================================================
+Part A: numeric steps of the proofs, certified over their whole range
+====================================================================================================
+
+-- thm_density.d_bound (lines 4946-4947): (G4) => w0 r + d <= nu h/8, d <= h/8, r <= h --
+[PASS] nu h/8 - (w0 r + d) >= 0 -- 1 monomial(s), all coefficients >= 0
+[PASS] h/8 - d >= 0  (uses nu <= 1) -- 6 monomial(s), all coefficients >= 0
+[PASS] h - r >= 0  (uses 8 w0/nu >= 1) -- 7 monomial(s), all coefficients >= 0
+
+-- thm_density.slots_exist (4954-4955): e(J) >= delta - 2K nu >= 2 eps >= nu --
+[PASS] delta - 2(i-1) nu - (delta - 2K nu) >= 0 for 1 <= i <= K -- 2 monomial(s), all coefficients >= 0
+[PASS] delta - 2K nu - 2 eps >= 0 -- 1 monomial(s), all coefficients >= 0
+[PASS] 2 eps - nu >= 0 (K >= 1) -- 2 monomial(s), all coefficients >= 0
+   slot_sum (4956): sum of K values < 2 nu each is < 2K nu = 2 eps: identity 2K nu = 2 eps
+[PASS] 2 K nu - 2 eps = 0 -- identity
+
+-- thm_density.retained (4960-4964): |V \ V'| <= (K+1) xi = d and |V'| >= h - d >= 7h/8 --
+[PASS] (h - d) - 7h/8 >= 0 given d <= h/8   [d = h/8 - t] -- 1 monomial(s), all coefficients >= 0
+
+-- thm_density.orientation_bounds (4971-4976) --
+[PASS] forward: r_B = h >= n_* -- 2 monomial(s), all coefficients >= 0
+[PASS] second: r_B = r >= n_* -- 1 monomial(s), all coefficients >= 0
+[PASS] second: |B| = |T| = r >= 7 r_B/8 = 7r/8 -- 2 monomial(s), all coefficients >= 0
+[PASS] r_A r_B = r h in both orientations -- identity
+
+-- thm_density.weight_sum, breaks (4998-5010): sum m < 2 eps r_A, #breaks < 2 eps r_A/rho <= r_A/80 --
+[PASS] r_A/80 - 2 eps r_A/rho >= 0 given rho >= 160 eps (eps > 0 cancelled) -- 1 monomial(s), all coefficients >= 0
+
+-- thm_density.uncovered (5031-5036): sum <= |Q_i| nu y/16 + (w0-1)|Y|^2 <= nu y r_B/16 + w0 y^2 --
+[PASS] nu y r_B/16 + w0 y^2 - (|Q_i| nu y/16 + (w0-1)|Y|^2) >= 0 -- 7 monomial(s), all coefficients >= 0
+
+-- thm_density.forward_count (5045-5050): nu r h - d r - nu r h/16 - w0 r^2 >= (3/4) nu r h --
+[PASS] difference >= 0 given w0 r + d <= nu h/8  [d = nu h/8 - w0 r - S] -- 2 monomial(s), all coefficients >= 0
+   (f_i > 0 follows: (3/4) nu r h > 0 since nu, r, h > 0)
+
+-- thm_density.cauchy_schwarz (5051-5056): nu Phi >= nu K^2/sum f > 2^9 L/5 > 1 --
+[PASS] nu K^2 = (K nu) K = eps K = 2^9 L^2 (from K nu = eps and K eps = 2^9 L^2) -- identity
+[PASS] 2^9 L^2/sum f - 2^9 L/5 > 0 given sum f < 5L  [sum f = 5L/(1+x), x > 0] -- (expr)/x: 2 monomial(s), all coefficients >= 0, constant term 1536; strict since x > 0
+[PASS] 2^9 L/5 - 1 > 0 for L >= 3 -- 2 monomial(s), all coefficients >= 0, constant term 1531/5
+[PASS] 2^9 L/5 - 1 > 0 even for L >= 1 -- 2 monomial(s), all coefficients >= 0, constant term 507/5
+
+-- thm_density.alpha (5057-5062): (3/4) nu r h/|R_i| = (3/4) nu h/f_i, |R_i| = f_i r --
+[PASS] (3/4) nu r h/(f_i r) = (3/4) nu h/f_i -- identity
+
+-- thm_density.range_count (5067-5068) --
+[PASS] 81h/80 - (|V'| + h/80) >= 0 given |V'| <= h -- 1 monomial(s), all coefficients >= 0
+[PASS] (|V'| - h/80) - h/4 >= 0 given |V'| >= 7h/8 -- 2 monomial(s), all coefficients >= 0
+[PASS] h/4 - h_1 >= 0 given h >= n_* >= 4 h_1 -- 1 monomial(s), all coefficients >= 0
+[PASS] 7/8 - 1/80 = 69/80 -- identity
+
+-- thm_density.chosen_mean (5069-5075): ((3/4)x - 1/80)/(81/80) >= x/2 for x = nu Phi > 1 --
+[PASS] ((3/4)x - 1/80)/(81/80) - x/2 >= 0 for x >= 1 -- 2 monomial(s), all coefficients >= 0, constant term 37/162
+[PASS] exact threshold of this inequality is x >= 2/39 (< 1) -- [2/39]
+[PASS] total score lower bound (3/4) nu h Phi - h/80 > 0 when nu Phi >= 1 (so dividing by the upper bound 81h/80 on the number of ranges is valid) -- 4 monomial(s), all coefficients >= 0, constant term 59/80
+
+-- thm_density.second_uncovered (5077-5079): nu h_1 r/16 + w0 h_1^2 <= nu r h_1/8 --
+[PASS] nu r h_1/8 - (nu h_1 r/16 + w0 h_1^2) >= 0 given r >= 16 w0 h_1/nu -- 1 monomial(s), all coefficients >= 0
+[PASS] (nu r h_1/8)/|R_i| = nu h_1/(8 f_i) with |R_i| = f_i r (slot_alpha_bound, 5085) -- identity
+
+-- thm_density.second_sum (5088-5093): sum b_i >= nu Phi/2 - nu Phi/8 = (3/8) nu Phi > 5L --
+[PASS] 1/2 - 1/8 = 3/8 -- identity
+[PASS] (3/8) nu Phi - 5L > 0 given nu Phi > 2^9 L/5, L >= 3 -- 3 monomial(s), all coefficients >= 0, constant term 501/5
+[PASS] (3/8) nu Phi - 5L > 0 given nu Phi > 2^9 L/5, even for L >= 1 -- 3 monomial(s), all coefficients >= 0, constant term 167/5
+
+-- thm_density.y_ge_h1 and replace (5095-5105) --
+[PASS] y = r >= n_* >= 4 h_1 >= h_1 -- 3 monomial(s), all coefficients >= 0
+[PASS] y + y/80 <= 2y -- 1 monomial(s), all coefficients >= 0
+
+-- thm_density.M_s (5107-5111): M <= 16 Sigma/nu, s >= (Sigma - 1/80) y >= (9/10) Sigma y >= 4 L y --
+[PASS] sum_i 16|C_i|/(nu y) = 16 Sigma/nu with Sigma = sum |C_i|/y -- identity
+[PASS] (Sigma - 1/80) y - (9/10) Sigma y >= 0 for Sigma >= 5L -- 3 monomial(s), all coefficients >= 0
+[PASS] (9/10) Sigma y - 4 L y >= 0 for Sigma >= 5L -- 3 monomial(s), all coefficients >= 0
+
+-- thm_density.levels_hyp (5112-5119), hypotheses of lem:levels with y' = 2y --
+[PASS] 2 w0 L^2 (2y) (16 Sigma/nu)^2 = 1024 w0 L^2 y Sigma^2/nu^2 -- identity
+[PASS] 1024 w0 L^2 y Sigma^2/nu^2 = (1/2) h_1 y Sigma^2 -- identity
+[PASS] s - 2 L y' >= 0 with y' = 2y, given s >= 4 L y -- 1 monomial(s), all coefficients >= 0
+[PASS] s^2 - 2 w0 L^2 (2y) M^2 > 0 at the extreme s = (9/10) Sigma y, M = 16 Sigma/nu, y >= h_1 -- 348 monomial(s), all coefficients >= 0, constant term 2369676902400
+
+-- thm_density.D3 (5134-5138): w0 L rho r_B = r_B/8, |B| - r_B/8 >= 3 r_B/4 >= w0 --
+[PASS] w0 L rho r_B = r_B/8 with rho = 1/(8 w0 L) -- identity
+[PASS] (|B| - r_B/8) - w0 >= 0 given |B| >= 7 r_B/8, r_B >= 4 w0 -- 4 monomial(s), all coefficients >= 0
+[PASS] 7 r_B/8 - r_B/8 = 3 r_B/4 -- identity
+   at most w0 L pieces in U_1..U_L: L sets of w0 pieces each (|U_i| = w0 by construction)
+
+-- cor_timed_dense.G4 (5271-5276): 8(w0 r + c(K+1))/nu <= 24 K c/nu <= gamma c <= h --
+[PASS] 24Kc/nu - 8(w0 r + c(K+1))/nu >= 0 given r <= c, w0 <= K -- 10 monomial(s), all coefficients >= 0
+[PASS] gamma c - 24 K c/nu >= 0 -- 12 monomial(s), all coefficients >= 0
+
+-- cor_timed_dense.G2 (5278): nu h >= 1 (needs c >= 1; c >= r >= n_* >= 1), so |Pi({i})| <= r <= nu r h --
+[PASS] nu h - 1 >= 0 given h >= 24Kc/nu, c >= 1, K >= 1 -- 13 monomial(s), all coefficients >= 0, constant term 23
+[PASS] nu r h - r >= 0 given nu h >= 1 -- 1 monomial(s), all coefficients >= 0
+   edge case c = 0: impossible, since c >= |T| >= n_* >= 1 (positivity of n_*, sec6_density_params.py)
+
+-- cor_acyclic (5303-5309) --
+[PASS] h_M = 8 w0 r/nu with r = n_* (first form of h_M, line 4836) -- identity
+[PASS] (G4) with xi = 0 is h >= 8(w0 r + 0)/nu, i.e. h >= h_M -- identity
+[PASS] nu r h - 1 >= 0 given h >= 8 w0 r/nu, r >= 1 -- 14 monomial(s), all coefficients >= 0, constant term 7
+   (G2): an injective numbering gives |Pi({i})| <= 1 <= nu r h.
+[PASS] (G5): (n_*/|T|) * delta |T| h = delta n_* h = delta r h (obs:dens-rows with n = n_*) -- identity
+
+-- controls: deliberately false variants must be rejected (the certificate is discriminating) --
+[PASS] control rejected: forward_count with 7/8 instead of 3/4 -- certificate fails and a counterexample point exists: [5.904902583349141, 8.169034241358878, 0.8941141362115236, 675.6934958802067, 0.0]
+[PASS] control rejected: chosen_mean with (3/4) x on the right-hand side -- certificate fails and a counterexample point exists: [0.13514628719887178]
+[PASS] control rejected: D3 with |B| >= r_B/8 only -- certificate fails and a counterexample point exists: [610.3478626785035, 4.478594825982283, 0.0]
+
+====================================================================================================
+Part B: counting mechanisms of the proof on small abstract instances (fixed seeds)
+====================================================================================================
+
+-- B1 thm_density.e_mono_subadd / slot_bounds / slots_exist / slot_sum (4948-4956) --
+[PASS] e is monotone and subadditive on 5913 random pairs of sets
+[PASS] slot construction on 1971 random instances (G2, G5, K nu <= delta/4): all K slots exist, nu <= e(J_i) < 2nu, remaining e >= delta - 2(i-1)nu, sum e(J_i) < 2K nu
+[INFO] control: with K nu > delta/4 (hypothesis violated) the K slots fail to exist in 9/300 instances, so the test above is not vacuous
+
+-- B2 thm_density.breaks / ranges / eq:dens-piece / score_sum (4996-5018, 5064-5066) --
+[PASS] break scan on 4000 random lines (exact rationals, incl. weights equal to rho, zero weights, K = 1): rho*#breaks <= sum m; #ranges <= #breaks + 1; one range if no break; every range has weight < rho; < rho r_B crossers meet a piece; range scores >= sum alpha - #breaks
+
+-- B3 thm_density.cover_chains / uncovered (5025-5036) --
+[PASS] covering process on 54445 (instance, processing order) pairs, all orders for <= 5 crossers: recorded sets partition C(J), one per crosser at most, at most |C|/theta of them (theta = nu y/16), every Y^-(q) minus C(J) has < theta elements
+
+-- B4 thm_density.cauchy_schwarz (AM-HM) and chosen_mean (top-h_1 mean >= mean) --
+[PASS] Phi * sum f_i >= K^2 (AM-HM) on 5000 random positive vectors incl. equality cases; mean of the h_1 largest scores >= overall mean
+
+-- B5 obs_dens_rows (5286-5290): keeping the n rows meeting most columns keeps >= n/|T| of the pairs --
+[PASS] exhaustive over all 0/1 row-column incidence matrices with <= 4 rows and <= 4 columns and all 1 <= n <= |T| (294376 cases); ties are irrelevant (equal row sums)
+
+====================================================================================================
+61 checks, 0 FAIL
+ALL PASS

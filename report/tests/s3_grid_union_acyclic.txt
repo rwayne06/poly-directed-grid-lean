@@ -1,0 +1,35 @@
+def:s3-grid (lines 8109-8120) and line 8123: the union of an acyclic grid is acyclic (seed 8122)
+
+-- Part A: exhaustive, F = complete digraph on n vertices, rows fixed up to renaming
+PASS  K = 1, n = 1: every acyclic grid has an acyclic union; potential of the proof as stated  [1 grids (1 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 2: every acyclic grid has an acyclic union; potential of the proof as stated  [6 grids (12 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 3: every acyclic grid has an acyclic union; potential of the proof as stated  [26 grids (123 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 4: every acyclic grid has an acyclic union; potential of the proof as stated  [110 grids (1264 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 5: every acyclic grid has an acyclic union; potential of the proof as stated  [519 grids (13605 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 6: every acyclic grid has an acyclic union; potential of the proof as stated  [2884 grids (155676 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 7: every acyclic grid has an acyclic union; potential of the proof as stated  [18948 grids (1902607 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 1, n = 8: every acyclic grid has an acyclic union; potential of the proof as stated  [144612 grids (24847488 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 4: every acyclic grid has an acyclic union; potential of the proof as stated  [1 grids (24 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 5: every acyclic grid has an acyclic union; potential of the proof as stated  [17 grids (2040 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 6: every acyclic grid has an acyclic union; potential of the proof as stated  [180 grids (109800 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 7: every acyclic grid has an acyclic union; potential of the proof as stated  [1636 grids (4839240 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 8: every acyclic grid has an acyclic union; potential of the proof as stated  [14735 grids (192032400 on the labelled vertex set [n]), cyclic unions: 0, potential violations: 0]
+PASS  K = 2, n = 3: no acyclic grid (four cells need four vertices)  [0 grids]
+
+-- Part B: random acyclic grids, K = 1..4
+PASS  K = 1: every acyclic grid found has an acyclic union; potential as stated  [20000 samples, 15411 acyclic grids (changed by a mutation: 5267; host F with a cycle: 15297; with a cell of >= 2 vertices: 8453), cyclic unions: 0, potential violations: 0]
+PASS  K = 2: every acyclic grid found has an acyclic union; potential as stated  [60000 samples, 35237 acyclic grids (changed by a mutation: 10460; host F with a cycle: 35237; with a cell of >= 2 vertices: 34592), cyclic unions: 0, potential violations: 0]
+PASS  K = 3: every acyclic grid found has an acyclic union; potential as stated  [60000 samples, 31948 acyclic grids (changed by a mutation: 8799; host F with a cycle: 31948; with a cell of >= 2 vertices: 31945), cyclic unions: 0, potential violations: 0]
+PASS  K = 4: every acyclic grid found has an acyclic union; potential as stated  [40000 samples, 20415 acyclic grids (changed by a mutation: 5370; host F with a cycle: 20415; with a cell of >= 2 vertices: 20415), cyclic unions: 0, potential violations: 0]
+
+-- Part C: controls
+PASS  C1 (W1) reduced to 'U_x and Z_y have a common vertex', exhaustive: cyclic unions found  [K = 1, n = 2: 1 of 7 cyclic; K = 1, n = 3: 12 of 40 cyclic; K = 1, n = 4: 105 of 236 cyclic; K = 2, n = 4: 0 of 1 cyclic; K = 2, n = 5: 4 of 21 cyclic; first example: U = [[0, 1]], Z = [[1, 0]], cycle [1, 0]]
+PASS  C1 (W1) reduced to 'U_x and Z_y have a common vertex', random structured and mutated grids, K = 2, 3: cyclic unions found, none of them an acyclic grid  [28835 grids for the reduced condition, 3448 with a cyclic union; example: U = [[3, 11, 2, 1], [7, 9, 13, 16, 15, 5, 14]], Z = [[11, 3, 8, 0, 7, 9, 6, 12], [4, 2, 1, 15, 5, 10]], cycle [11, 3]]
+PASS  C2 (W1) reduced to 'the common vertices form a segment of U_x and of Z_y', exhaustive: cyclic unions found  [K = 1, n = 2: 1 of 7 cyclic; K = 1, n = 3: 10 of 36 cyclic; K = 1, n = 4: 68 of 178 cyclic; K = 2, n = 4: 0 of 1 cyclic; K = 2, n = 5: 4 of 21 cyclic; first example: U = [[0, 1]], Z = [[1, 0]], cycle [1, 0]]
+PASS  C2 (W1) reduced to 'the common vertices form a segment of U_x and of Z_y', random structured and mutated grids, K = 2, 3: cyclic unions found, none of them an acyclic grid  [24982 grids for the reduced condition, 2650 with a cyclic union; example: U = [[3, 12, 14, 15, 13, 7, 16, 8], [5, 1, 10, 9, 17, 18]], Z = [[12, 14, 10, 4, 11], [21, 6, 16, 7, 13, 2, 0, 9, 17, 20, 19]], cycle [7, 13]]
+PASS  C3 rows not disjoint: U_1 = (r11, a, r12), U_2 = (r21, r22, a), Z_1 = (r11, r21), Z_2 = (r12, r22) satisfy (W1)-(W3) and the other conditions, the rows share a, and the union has the cycle a, r12, r22
+PASS  intersection semantics: U = (0, 1), Z = (1, 0): common vertices 0, 1 but no common arc, so U cap Z is not a path (and the union has the cycle 0, 1)
+PASS  intersection semantics: U = (0, 1, 2), Z = (0, 3, 2): common vertices 0, 2, no common arc, not a path; U = (5, 0, 1, 6), Z = (7, 0, 1, 8): the path 0, 1
+PASS  K = 0 is not an acyclic grid (K >= 1 is part of the definition)
+
+RESULT: all checks PASS

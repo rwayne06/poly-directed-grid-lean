@@ -1,0 +1,28 @@
+Restricted Question 6.4 of [HKMM26b] (lines 328-329): the web in G_k and its lift (seed 328)
+
+-- Part A: the web of WebGrid in G_k, k = max(2v', h' + v'), 1 <= h', v' <= 5
+PASS  the 25 webs are split webs of G_k (IsSplitWeb)
+PASS  the derived decompositions make them 2-horizontal webs (IsTwoHorizontalWebHKMM26b)
+PASS  |H| = h' and |V| = v' (distinct paths)
+PASS  arc-cut certificate: the vertices of level > l contain V(L1), miss V(L2), and at most h' arcs of the union leave them (HasCutCert)  [375 splits]
+PASS  arc-cut certificate by maximum flow: at most h' arcs leave a set separating V(L1) from V(L2)
+PASS  the separator of CONV (tails of the arcs other than e leaving S) has at most h' - 1 vertices and separates V(L1) from V(L2) in (H u V) - e
+PASS  weak h'-minimality by maximum flow (IsWeaklyMinimalHKMM26b H D(V) h')  [networkx agrees on every split]
+PASS  the least c with H weakly c-minimal with respect to V lies between 1 and h'
+INFO  least c for h' = 1, v' = 1..5: 1, 1, 1, 1, 1
+INFO  least c for h' = 2, v' = 1..5: 1, 2, 2, 2, 2
+INFO  least c for h' = 3, v' = 1..5: 2, 2, 2, 3, 3
+INFO  least c for h' = 4, v' = 1..5: 2, 2, 2, 3, 3
+INFO  least c for h' = 5, v' = 1..5: 2, 3, 3, 3, 3
+PASS  boundary: with k - 1 the lists of the construction are not all paths of G_{k-1}
+
+-- Part B: random reverse butterfly contractions and subgraph steps
+PASS  every split is the inverse of a butterfly contraction: uv contractible in F and contract F u v is the digraph before the split  [800 runs, 56046 steps (44770 vertex splits), up to 309 vertices]
+PASS  the lifted webs are split webs (IsSplitWeb) after every step  [blocks used in the lifts: [u] 16415, [v] 16792, [u, v] 14947]
+PASS  the lifted webs are 2-horizontal webs (IsTwoHorizontalWebHKMM26b) after every step
+PASS  the lifted horizontal paths are weakly h'-minimal (maximum flow), every fifth step and at the end  [least c at the end: c = h' in 352 runs, 1 <= c < h' in 448 runs]
+PASS  arc-cut certificates of size h' exist for the lifted webs (maximum flow)
+PASS  control: keeping the paths unchanged instead of lifting them (every block [u]) does not give a split web of F in general  [not a split web after 26580 of 39125 splits of a vertex of the web]
+PASS  the lifted webs keep h' horizontal and v' vertical paths
+
+RESULT: all checks PASS

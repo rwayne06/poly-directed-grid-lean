@@ -1,0 +1,74 @@
+====================================================================================================
+Section 6 parameters: eq:dense-params (4831-4838), eq:gamma (4839-4842), facts 4843-4860
+====================================================================================================
+
+-- 1. closed forms (eq_dense_params.closed_forms, eq:gamma) --
+[PASS] closed form of nu (line 4835): first form == closed form -- first form simplifies to 1/(512*L**2*a**2)
+[PASS] closed form of h1 (line 4835): first form == closed form -- first form simplifies to 536870912*L**6*a**4*w0
+[PASS] closed form of nstar (line 4836): first form == closed form -- first form simplifies to 4398046511104*L**8*a**6*w0**2
+[PASS] closed form of hM (line 4836): first form == closed form -- first form simplifies to 18014398509481984*L**10*a**8*w0**3
+[PASS] closed form of gamma (line 4841): first form == closed form -- first form simplifies to 8388608*L**4*a**3
+[PASS] line 4843: 1/nu = K/eps = 2^9 L^2 a^2
+
+-- 2. K eps = 2^9 L^2 and K nu = eps (sec_density.K_eps_nu, line 4850) --
+[PASS] K*eps = 2^9 L^2 (line 4850)
+[PASS] K*nu = eps (line 4850)
+[PASS] w_0 L rho = 1/8 (used in (D3), line 5135)
+[PASS] n_* = (16 w_0/nu) h_1 (line 4851)
+[PASS] 1024 w_0 L^2/nu^2 = h_1/2 (line 5116, uses the first form of h_1)
+
+-- 3. integrality and positivity (sec_density.a_integer 4845, params_pos_int 4846) --
+[PASS] K is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 512*L**2*a
+[PASS] 1/nu is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 512*L**2*a**2
+[PASS] h1 is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 536870912*L**6*a**4*w0
+[PASS] nstar is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 4398046511104*L**8*a**6*w0**2
+[PASS] hM is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 18014398509481984*L**10*a**8*w0**3
+[PASS] gamma is a monomial in (w0,L,a) with positive integer coefficient (line 4846) -- 8388608*L**4*a**3
+[PASS] 4/delta = 4N and 2^11 w0 L are integer polynomials in (N, w0, L), so a = max of two integers when 1/delta = N is an integer (line 4845)
+[PASS] 1/nu >= 1, i.e. 0 < nu <= 1 (line 4846), over w0>=1, L>=3, a>=2^11 w0 L -- numerator: 26 monomials, all coefficients >= 0, constant term 173946175487 > 0
+
+-- 4. a >= 2^11 w0 L, a >= 4/delta, a <= 4/delta + 2^11 w0 L (lines 4845, 4847, 4848) --
+[PASS] a - 2^11 w0 L >= 0 [case 4/delta >= 2^11 w0 L] -- numerator: 1 monomials, all coefficients >= 0
+[PASS] a - 4/delta >= 0 [case 4/delta >= 2^11 w0 L] -- difference is identically 0
+[PASS] 4/delta + 2^11 w0 L - a >= 0 (params_poly, line 4847) [case 4/delta >= 2^11 w0 L] -- numerator: 4 monomials, all coefficients >= 0
+[PASS] a - 2^11 w0 L >= 0 [case 4/delta <= 2^11 w0 L] -- difference is identically 0
+[PASS] a - 4/delta >= 0 [case 4/delta <= 2^11 w0 L] -- numerator: 4 monomials, all coefficients >= 0
+[PASS] 4/delta + 2^11 w0 L - a >= 0 (params_poly, line 4847) [case 4/delta <= 2^11 w0 L] -- numerator: 4 monomials, all coefficients >= 0
+   explicit polynomial bounds in (w0, L, N = 1/delta), from a <= 4N + 2^11 w0 L:
+[PASS] K <= 2048*L**2*(512*L*w0 + N) (d/da has positive coefficients) -- bounding polynomial has total degree 4 in (w0, L, 1/delta)
+[PASS] 1/nu <= 8192*L**2*(512*L*w0 + N)**2 (d/da has positive coefficients) -- bounding polynomial has total degree 6 in (w0, L, 1/delta)
+[PASS] h1 <= 137438953472*L**6*w0*(512*L*w0 + N)**4 (d/da has positive coefficients) -- bounding polynomial has total degree 15 in (w0, L, 1/delta)
+[PASS] nstar <= 18014398509481984*L**8*w0**2*(512*L*w0 + N)**6 (d/da has positive coefficients) -- bounding polynomial has total degree 22 in (w0, L, 1/delta)
+[PASS] hM <= 1180591620717411303424*L**10*w0**3*(512*L*w0 + N)**8 (d/da has positive coefficients) -- bounding polynomial has total degree 29 in (w0, L, 1/delta)
+[PASS] gamma <= 536870912*L**4*(512*L*w0 + N)**3 (d/da has positive coefficients) -- bounding polynomial has total degree 10 in (w0, L, 1/delta)
+
+-- 5. eps <= delta/4 (sec_density.eps_le_delta, line 4848) --
+[PASS] delta/4 - eps >= 0 for a = 4N + A, N = 1/delta >= 1 -- numerator: 1 monomials, all coefficients >= 0
+
+-- 6. 160 eps <= 160/(2^11 w0 L) <= 1/(8 w0 L) = rho (sec_density.eps_le_rho, 4849) --
+[PASS] 160/(2^11 w0 L) - 160 eps >= 0 for a >= 2^11 w0 L -- numerator: 1 monomials, all coefficients >= 0
+[PASS] 1/(8 w0 L) - 160/(2^11 w0 L) > 0 -- numerator: 1 monomials, all coefficients >= 0, constant term 3 > 0
+[PASS] rho = 1/(8 w0 L) (definition)
+
+-- 7. eq:nstar (lines 4851-4854): w0 <= K, 4 h_1 <= n_*, 4 w0 <= n_* --
+[PASS] K - w0 >= 0 over w0>=1, L>=3, a>=2^11 w0 L -- numerator: 11 monomials, all coefficients >= 0, constant term 28311551 > 0
+[PASS] n_* - 4 h_1 >= 0 over w0>=1, L>=3, a>=2^11 w0 L -- numerator: 532 monomials, all coefficients >= 0, constant term 1552162182070860814827729211137806303232 > 0
+[PASS] n_* - 4 w0 >= 0 over w0>=1, L>=3, a>=2^11 w0 L -- numerator: 532 monomials, all coefficients >= 0, constant term 1552162182073091622975304968579594584060 > 0
+[PASS] 16 w0/nu - 4 >= 0 (the factor in n_* = (16 w0/nu) h_1) -- numerator: 38 monomials, all coefficients >= 0, constant term 2783138807804 > 0
+
+-- 8. params_at (lines 4856-4860): same facts at (w', L, delta') --
+[PASS] gamma(w', delta') = 2^23 L^4 a(w',delta')^3 depends on w' only through a (line 4858)
+[PASS] n_*(w', delta') = 2^42 w'^2 L^8 a(w',delta')^6 (line 4858)
+
+-- 9. exact evaluation on a grid (Fractions), including the switch of the maximum --
+[PASS] all 19 facts at 960 grid points (w0 in 1..8, L in 3..12, 1/delta in {1,2,3,5,8,100,1000, 2^9 w0 L - 1, 2^9 w0 L, 2^9 w0 L + 1, 7*2^9 w0 L+3, 10^6}) -- no failure
+   smallest case w0=1, L=3, delta=1: a=6144, K=28311552, 1/nu=173946175488, h1 ~ 5.577e+26, n_* ~ 1.552e+39, h_M ~ 2.160e+51, gamma ~ 1.576e+20
+
+-- 10. boundary of the hypothesis '1/delta is an integer' (informational) --
+   delta = 3/4000 (1/delta not an integer): a = 6144, integer: True  -> integrality of a needs the hypothesis only when 4/delta > 2^11 w0 L
+   delta = 3/40000 (1/delta not an integer): a = 160000/3, integer: False  -> integrality of a needs the hypothesis only when 4/delta > 2^11 w0 L
+[INFO] without '1/delta integer' a can be a non-integer (delta = 3/40000, w0=1, L=3); the paper assumes the hypothesis, so this is not a defect
+
+====================================================================================================
+42 checks, 0 FAIL
+ALL PASS

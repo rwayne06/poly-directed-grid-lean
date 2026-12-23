@@ -1,0 +1,49 @@
+tools/time_residual_cuts.py: Computational tests for Section 4.2 (sec:time-cuts) of paper/main.tex, first part.
+(deterministic: fixed seeds; the saved output was produced with pypy3)
+
+fig:residual (lines 4158-4196, caption 4191-4194)
+  w is not a vertex of a row                                             PASS
+  the drawn arcs of each type are exactly the arcs of N of that type     PASS
+  V(N) consists of the eight drawn copies                                PASS
+  the (N1),(N2) arcs from R form the reverse of seq(R)                   PASS
+  seq(R) is read from left to right                                      PASS
+  (N1),(N2) arcs point backward (right to left)                          PASS
+  (N3),(N4) arcs point forward (left to right)                           PASS
+fig:simple-row (lines 4215-4245, caption 4240-4243)
+  R is simple at Omega                                                           PASS
+  V(R) cap Bef(Omega) = {v1}                                                     PASS
+  V(R) cap X(Omega) = {v2}                                                       PASS
+  v2 is the first vertex of R outside Bef(Omega), as in lem:order-at-cut (ii)    PASS
+  segment ending with a positive copy (or empty): no vertex of X(Omega) on R     PASS
+  segment ending with a negative copy v_j^-: V(R) cap X(Omega) = {v_j}           PASS
+Exhaustive: every instance with at most 4 vertices (rows up to relabelling, all arc sets
+  of G, V(G) = all vertices), every subset Omega of V(N)
+  n=0: 1 instances, failures so far 0
+  n=1: 2 instances, failures so far 0
+  n=2: 16 instances, failures so far 0
+  n=3: 448 instances, failures so far 0
+  n=4: 49152 instances, failures so far 0
+Seeded random instances with 5 vertices, every subset Omega of V(N)
+  failures so far 0
+Random instances with 5 to 9 vertices (seeded): random sets, closed sets, cuts, chain cuts
+
+Counts:
+  (i) pairs (closed Omega, path Q of G avoiding X)                   75379094
+  (ii) pairs (row simple at Omega)                                   38971300
+  (iii) equality |X(Omega)| = r >= 1 attained                        321888
+  INFO (i) fails for some non-closed Omega: hypothesis needed        15216853
+  INFO (i) fails if Q meets X(Omega): hypothesis needed              201044422
+  INFO (ii) fails for a row that is not simple: hypothesis needed    9945493
+  Omega: closed                                                      12026741
+  Omega: cuts                                                        2235176
+  exhaustive instances                                               49619
+  random Omegas                                                      1308883
+  random instances                                                   10000
+  random instances with 5 vertices, all Omega                        20000
+
+def:residual types disjoint, bipartite (4146), no loops (4147), seq distinct (4148)      PASS
+flow interpretation (4152-4156)                                                          PASS
+def:cuts closed (4201), cut closed (4211), reach-closed (4212)                           PASS
+lem:order-at-cut (i), (ii), (iii), backward path (4249-4277)                             PASS
+figures fig:residual, fig:simple-row                                                     PASS
+RESULT: PASS

@@ -1,0 +1,60 @@
+==============================================================================
+sec:gdl parameter arithmetic (main.tex 4832-4842, 6110-6131, 6188-6199)
+==============================================================================
+
+-- eq:dense-params / eq:gamma closed forms (lines 4832-4842), from the definitions
+PASS  closed form of nu (eq:dense-params/eq:gamma)  [1/(512*L**2*a**2)]
+PASS  closed form of h1 (eq:dense-params/eq:gamma)  [536870912*L**6*a**4*w0]
+PASS  closed form of nstar (eq:dense-params/eq:gamma)  [4398046511104*L**8*a**6*w0**2]
+PASS  closed form of hM (eq:dense-params/eq:gamma)  [18014398509481984*L**10*a**8*w0**3]
+PASS  closed form of gamma (eq:dense-params/eq:gamma)  [8388608*L**4*a**3]
+
+-- sec_gdl.params (lines 6114-6118)
+     a(theta) = max(4/theta, 2^11 w0 L) = max(4T, 2^11 w0 L): a maximum of two integers, hence an
+     integer, and >= 2^11 w0 L by definition of the maximum.
+PASS  1/nu_theta = 2^9 L^2 a^2 (a polynomial with integer coefficients, positive for a, L >= 1)  [512*L**2*a**2]
+
+-- eq:gdl-params (6120-6124) and the facts after it (6125)
+PASS  n_A, h_A are monomials with positive integer coefficients (positive integers for integers >= 1)
+PASS  h_A >= n_A on w0>=1, L>=3, a>=2^11 w0 L  [9956 terms, min coeff 2854495385411919762116571938898990272765493248]
+PASS  h_A / n_A = 2^34 w0 L^6 a^4
+PASS  h_A >= n_A already for w0, L, a >= 1 (the paper's argument 'as w0, L, a >= 1', line 6190)  [2204 terms, min coeff 2854495385245766262643457454786014390230450176]
+
+-- verification of eq:gdl-ineq (lines 6188-6199), step by step
+PASS  line 6191: L^2 a^2 >= w0 L (from a >= 2^11 w0 L >= w0 and L, a >= 1)  [26 terms, min coeff 1]
+PASS  line 6192: 4/nu_theta = 2^11 L^2 a^2
+PASS  line 6192: 2^11 L^2 a^2 >= 2^11 w0 L, hence a(nu_theta) = max(4/nu_theta, 2^11 w0 L) = 2^11 L^2 a^2  [26 terms, min coeff 2048]
+PASS  1/nu(nu_theta) = 2^9 L^2 a(nu_theta)^2 = 2^31 L^6 a^4 (so the parameters at nu_theta are defined)
+PASS  line 6195: n_*(nu_theta)/nu_theta = 2^42 w0^2 L^8 (2^11 L^2 a^2)^6 * 2^9 L^2 a^2
+PASS  line 6195: ... = n_A = 2^117 w0^2 L^22 a^14   (42+66+9=117, 8+12+2=22, 12+2=14)
+PASS  line 6196: h_M(nu_theta)/nu_theta = 2^54 w0^3 L^10 (2^11 L^2 a^2)^8 * 2^9 L^2 a^2
+PASS  line 6196: ... = h_A = 2^151 w0^3 L^28 a^18  (54+88+9=151, 10+16+2=28, 16+2=18)
+PASS  line 6198: n_*(theta) = 2^42 w0^2 L^8 a^6 <= n_A on the whole range  [4780 terms, min coeff 166153499473114484112975882535043072]
+PASS          ratio n_A / n_*(theta) = 2^75 L^14 a^8
+PASS  line 6198: 8 w0 n_A / nu_theta = 2^129 w0^3 L^24 a^16
+PASS  line 6198: 8 w0 n_A / nu_theta <= h_A on the whole range (ratio 2^22 L^4 a^2)  [9956 terms, min coeff 2854495385411919762116571938898990272765493248]
+
+-- eq:gdl-ineq (lines 6126-6131) as stated
+PASS  n_A >= n_*(theta)
+PASS  nu_theta n_A = n_*(nu_theta)
+PASS  h_A >= 8 w0 n_A / nu_theta
+PASS  nu_theta h_A = h_M(nu_theta)
+
+-- uses of eq:gdl-ineq in the proof of thm:gdl
+     case 1 (line 6160): thm:density at (w0, L, theta) with xi = 0, r = n_A, h = |V| >= h_A.
+     (G4) asks r >= n_*(theta) and h >= 8 (w0 r + 0 (K+1)) / nu(theta), nu(theta) = nu_theta.
+PASS  (G4) holds: n_A >= n_*(theta), and h >= h_A >= 8 w0 n_A / nu_theta
+     case 2 (lines 6173-6179): cor:acyclic at density nu_theta needs |T_c| >= n_*(nu_theta),
+     |V_c| >= h_M(nu_theta) and >= nu_theta |T_c||V_c| meeting pairs.  From nu r h < e <= r_c h_c,
+     r_c <= r = n_A and h_c <= h one gets r_c > nu r = n_*(nu) and h_c > nu h >= nu h_A = h_M(nu).
+PASS  brute force: nu r h < e <= r_c h_c, r_c <= r, h_c <= h  =>  r_c > nu r, h_c > nu h, e/(r_c h_c) > nu  [29732 integer configurations, r, h <= 8, 1/nu <= 6]
+PASS  1/nu_theta = 2^9 L^2 a^2 is an integer (cor:acyclic requires 1/delta integer at delta = nu_theta)
+
+-- exact evaluation from the definitions at sample points (both branches of the maximum)
+PASS  all facts of sec:gdl hold exactly at 270 sample points  [branches: {'a=4/theta': 114, 'a=2^11 w0 L': 155, 'tie': 1}; failures: []]
+
+-- edge point w0 = 1, L = 3, theta = 1 (smallest admissible values)
+     a = 6144, 1/nu_theta = 173946175488, log2 n_A = 328.06, log2 h_A = 421.91
+PASS  a(1) = max(4, 2^11*3) = 6144
+
+RESULT: PASS (all checks)

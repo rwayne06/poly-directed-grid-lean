@@ -1,0 +1,32 @@
+== def:dtw (lines 3806-3817): exact values on families
+  dtw(empty digraph) = -1 (convention of line 3817): PASS
+  directed cycles C_n (n=2..6): 1; bidirected K_n (n=1..6): n-1; bidirected paths: 1;
+  bidirected cycles (n>=3): 2; transitive tournaments: 0.  Checked: PASS
+== fig:normal (lines 3821-3888): arborescence data of panel (a)
+  Y has 7 vertices; subtree below e = {z, y1, y2}; black walk allowed, purple walk forbidden: PASS
+== fig:jrst-example (lines 10327-10373): every caption claim
+  width 2, strong-component property under every arc, nice (CLMS22 Def. 2.4), no valid numbering: PASS
+  (information: dtw of this digraph is 1; the caption does not claim optimality)
+== rem:clms (lines 3901-3912): g(N) arithmetic, N = 2..2000
+  identity checked for N = 2..2000 (and it is linear in g(N)): PASS
+== sec:algorithms (10304-10309, 10375-10383): refinements of the width test, 3000 runs
+  4654 refinements; 4654 refined vertices checked: decomposition valid, at least one child, Theta^y = T u X,
+  V(B) disjoint from T u X, unions below are strong components of D - Theta^y, numbering exists: PASS
+== prop:dtw-bidirected (lines 4016-4021): dtw(bidirected U) = tw(U)
+  graphs tested: 249 (all graphs with <= 6 vertices, incl. the empty graph, + 40 random on 7)
+  note: for the graph with no vertex, tw = -1 (empty bag) and dtw = -1 by convention (line 3817).
+== exhaustive tests on all digraphs with at most 5 vertices (up to isomorphism)
+   and 3000 random digraphs on 6 vertices (seeded)
+   and 300 random digraphs on 7 vertices (seeded)
+  digraphs tested: 13147 (of which acyclic: 1150), time 367s
+  def:dtw: optimal decompositions re-checked independently; 0 <= dtw <= n-1 for n >= 1;
+    acyclic digraphs have dtw 0, the empty digraph -1.
+  prop:haven-dtw: dtw - (h-1) histogram (h = largest haven order): [(0, 13147)]
+    (all values >= 0 required)
+  prop:clms-width-test / JRST (3.3): pairs (h, dtw) seen: [((1, 0), 1149), ((2, 1), 6661), ((3, 2), 4401), ((4, 3), 747), ((5, 4), 184), ((6, 5), 4)]
+    (dtw <= 3(h+1)-2 required)
+  prop:cycle-packing: max ratio tau/((dtw+1)nu) = 0.667 at (3, [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)], 2, 2, 1); equality cases: 0
+  fig:normal (line 3885) and normal-set facts: 893926 pairs (W, Theta) with W Theta-normal, n <= 5
+
+checks: 3792154, failures: 0, time 389s
+RESULT: PASS

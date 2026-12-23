@@ -1,0 +1,137 @@
+==============================================================================
+Section 13 parameter arithmetic (main.tex lines 8072-8080, 8422-8442, 8598-8608,
+8639-8650, 9141-9171, 9302-9454, 9461-9624, 9774-9888)
+==============================================================================
+
+-- lem:s3-assembly (lines 8640, 8649-8650): w_K=(K^2-1)^2+1, q_K=2K(K-1)
+PASS  C43 deg w_K = 4, LC 1  [w_K = K**4 - 2*K**2 + 2]
+PASS  C43 deg q_K = 2, LC 2  [q_K = 2*K**2 - 2*K]
+PASS  C43 w_K >= K^2 for all K >= 2  [5 terms, min coeff 1, constant 6]
+PASS  C43 K^2 >= 2K for all K >= 2  [2 terms, min coeff 1, constant 0]
+PASS  C43 factorization w_K - K^2 = (K-1)(K+1)(K^2-2)
+PASS  C43 boundary: K=1 violates w_K >= 2K (hypothesis K>=2 needed)  [w_1=1, w_2=10]
+
+-- lem:s3-column (lines 8422-8442): P=(h-1)^2+1, b=(h-1)^4
+PASS  lem_s3_column.param_b: (P-1)^2 = b
+PASS  lem_s3_column.param_rrst: 2P - h(h+1) = (h-1)(h-4)
+PASS  lem_s3_column.param_rrst: (h-1)(h-4) >= 0 for all h >= 4  [2 terms, min coeff 1, constant 0]
+PASS  lem_s3_column: P >= h(h+1)/2 fails exactly for h in {2,3} among h in [1,11]  [fails at [2, 3]]
+PASS  lem_s3_column.step_walks h=4: the P-1 blocks of P-1 clusters tile [1,b]  [P=10, b=81]
+PASS  lem_s3_column.step_walks h=5: the P-1 blocks of P-1 clusters tile [1,b]  [P=17, b=256]
+PASS  lem_s3_column.step_walks h=6: the P-1 blocks of P-1 clusters tile [1,b]  [P=26, b=625]
+PASS  lem_s3_column.step_walks h=7: the P-1 blocks of P-1 clusters tile [1,b]  [P=37, b=1296]
+PASS  lem_s3_column.step_walks h=8: the P-1 blocks of P-1 clusters tile [1,b]  [P=50, b=2401]
+
+-- lem:s3-clean-columns (lines 8598-8608): block intervals
+PASS  lem_s3_clean_columns: alpha_{nu+1} = beta_nu + 2
+PASS  lem_s3_clean_columns: alpha_1 = 0
+PASS  lem_s3_clean_columns: last block has >= b clusters (ell = m(b+1)-2+e, e >= 0)  [last - b = e]
+PASS  lem_s3_clean_columns: blocks and joints partition [0,ell], blocks >= b (b,m<=6, 6 values of ell)
+
+-- thm:s3-extraction (lines 9302-9454): N=4(4p-7)(w-1), T=4p-3, L=(12p+1)p^3, M=2Lp^2, Q=3+M(T+1)
+PASS  thm_s3_extraction.step_N: N >= 4(w-1) for w >= p >= 2  [3 terms, min coeff 16, constant 0]
+PASS  thm_s3_extraction.step_N: 4(w-1) >= w for w >= 2  [3 terms, min coeff 2, constant 2]
+PASS  thm_s3_extraction.step_N: w >= p (range)  [1 terms, min coeff 1, constant 0]
+PASS  thm_s3_extraction.step_N: 4p-7 >= 1 for p >= 2  [1 terms, min coeff 4, constant 0]
+PASS  thm_s3_extraction.step_words_L: 2p^3 <= L for p >= 2  [5 terms, min coeff 12, constant 184]
+PASS  thm_s3_extraction.step_layout: last index of J_M = g+1+M(T+1) = g+Q-2
+PASS  thm_s3_extraction.step_layout: J_M = [g+1, g+Q-2] for M<=5, T<=7, both halves
+PASS  fig_s3_extraction: M=2, T=3 gives Q=11, appended clusters {3,7,14,18}, blocks {4-6,8-10,15-17,19-21}, reserved {1,11,12,22}
+PASS  thm_s3_extraction.step_binomial: (1+1/(2L))^(2L) >= 2, exact for L in [1,150]
+PASS  thm_s3_extraction.step_binomial: first two binomial terms give 1 + 2L*(1/(2L)) = 2
+PASS  thm_s3_extraction.step_contradiction: 2^(p^2) > p^p >= p! for p in [1,300] (exact integers)
+PASS  thm_s3_extraction.step_contradiction: general argument 2^p > p (p>=1) and p^p >= p!
+PASS  thm_s3_extraction.step_contradiction: M = 2L p^2 so (1+1/2L)^M = ((1+1/2L)^(2L))^(p^2)
+PASS  thm_s3_extraction.step_contradiction p=2 (L=200, M=1600): (1+1/2L)^M > p!/2  [value ~ 54.33]
+PASS  thm_s3_extraction.step_contradiction p=3 (L=999, M=17982): (1+1/2L)^M > p!/2  [value ~ 8085]
+
+-- lem:s3-window (lines 9106-9134) with N >= 4(4p-7)(w-1), N = 4(4p-7)(w-1) + n0, n0 >= 0
+PASS  lem_s3_window.step_segment_count: N-2w+2 >= (8p-15)(2w-2)  [1 terms, min coeff 1, constant 0]
+PASS  lem_s3_window.step_segment_count: (8p-15)(2w-2) >= 1  [5 terms, min coeff 1, constant 1]
+PASS  lem_s3_window.step_failing_segments: (4p-8)(2w-2) < (N-2w+2)/2 (strict)  [4 terms, min coeff 1/2, constant 1]
+PASS  lem_s3_window.step_averaging/step_direction: >|F|/2 with |F|>=4p-3 gives >=2p-1, pigeonhole >=p
+PASS  lem_s3_window.step_missing_edges: Lambda's two parts are disjoint (N-p+3 > p-2), so 2|Lambda| = 4p-8  [6 terms, min coeff 1, constant 4]
+PASS  fig_s3_window: 4(4p-7)(w-1) = 108 for p = w = 4
+PASS  thm_s3_extraction.step_case_no_long_pair: N=4(4p-7)(w-1) and |F_i|=T=4p-3 meet lem:s3-window's hypotheses
+
+-- lem:s3-short-words (lines 9141-9171): length bounds
+PASS  lem_s3_short_words.step_length: l + 2p(l+1) increasing in l, at l=p(p-1)/2 equals (2p+1)p(p-1)/2+2p
+PASS  lem_s3_short_words.step_length: (2p+1)p(p-1)/2 + 2p <= p^3 + 2p (p >= 1)  [3 terms, min coeff 1/2, constant 1]
+PASS  lem_s3_short_words.step_length: p^3 + 2p <= 2p^3 for p >= 2  [4 terms, min coeff 1, constant 4]
+PASS  lem_s3_short_words.step_length: p^3+2p <= 2p^3 fails at p=1 (p>=2 needed)
+PASS  lem_s3_short_words.step_N/step_select: N >= 2p-1 and the p+1 labels exist (p<=8, all N,u,v)
+
+-- lem:anchored-grid (lines 9461-9479, table at 9484-9489)
+PASS  lem_anchored_grid table: deg_K w = 4, LC > 0  [deg 4, LC 1]
+PASS  lem_anchored_grid table: deg_K q = 2, LC > 0  [deg 2, LC 2]
+PASS  lem_anchored_grid table: deg_K N = 5, LC > 0  [deg 5, LC 16]
+PASS  lem_anchored_grid table: deg_K L = 4, LC > 0  [deg 4, LC 12]
+PASS  lem_anchored_grid table: deg_K M = 6, LC > 0  [deg 6, LC 24]
+PASS  lem_anchored_grid table: deg_K Q = 7, LC > 0  [deg 7, LC 96]
+PASS  lem_anchored_grid table: deg_K l_A = 16, LC > 0  [deg 16, LC 1]
+PASS  lem_anchored_grid table: deg_K l_B = 27, LC > 0  [deg 27, LC 12582912]
+PASS  lem_anchored_grid table: deg_K T = 1, LC > 0  [deg 1, LC 4]
+PASS  C079 lem_anchored_grid.degrees: deg W = 10  [LC 256]
+PASS  C079 lem_anchored_grid.degrees: deg C = 29  [LC 25165824]
+PASS  C079 leading coefficient of W is 256 = 16^2
+PASS  C079 leading coefficient of C is 2*2*96*16^4 = 25165824
+PASS  C080 W, C have integer coefficients (integer values at integers)
+PASS  C080 w(K) > 0 for all K >= 2  [5 terms, min coeff 1, constant 10]
+PASS  C080 q(K) > 0 for all K >= 2  [3 terms, min coeff 2, constant 4]
+PASS  C080 N(K) > 0 for all K >= 2  [6 terms, min coeff 16, constant 36]
+PASS  C080 T(K) > 0 for all K >= 2  [2 terms, min coeff 4, constant 5]
+PASS  C080 L(K) > 0 for all K >= 2  [5 terms, min coeff 12, constant 200]
+PASS  C080 M(K) > 0 for all K >= 2  [7 terms, min coeff 24, constant 1600]
+PASS  C080 Q(K) > 0 for all K >= 2  [8 terms, min coeff 96, constant 9603]
+PASS  C080 l_A(K) > 0 for all K >= 2  [17 terms, min coeff 1, constant 6561]
+PASS  C080 l_B(K) > 0 for all K >= 2  [28 terms, min coeff 12582912, constant 28821022955]
+PASS  C080 W(K) > 0 for all K >= 2  [11 terms, min coeff 256, constant 1226]
+PASS  C080 C(K) > 0 for all K >= 2  [30 terms, min coeff 25165824, constant 144105141027]
+PASS  C081 C(K) >= K for all K >= 2  [30 terms, min coeff 25165824, constant 144105141025]
+PASS  C081 C(K) >= 2q for all K >= 2  [30 terms, min coeff 25165824, constant 144105141019]
+PASS  C081 2q >= K for all K >= 2  [3 terms, min coeff 4, constant 6]
+PASS  lem_anchored_grid: w >= 2K for K >= 2  [5 terms, min coeff 1, constant 6]
+PASS  lem_anchored_grid: 2K >= 4 for K >= 2  [1 terms, min coeff 2, constant 0]
+PASS  lem_anchored_grid: Q >= 3 for K >= 2  [8 terms, min coeff 96, constant 9600]
+PASS  lem_anchored_grid: N >= 4(w-1) for K >= 2  [5 terms, min coeff 16, constant 0]
+PASS  lem_anchored_grid: 4(w-1) >= w for K >= 2  [5 terms, min coeff 3, constant 26]
+PASS  lem_anchored_grid: 4K-7 >= 1 for K >= 2  [1 terms, min coeff 4, constant 0]
+PASS  C085 step_buffers: h = N >= w for K >= 2  [6 terms, min coeff 16, constant 26]
+PASS  C085 step_buffers: w >= K^2 for K >= 2  [5 terms, min coeff 1, constant 6]
+PASS  C085 step_buffers: K^2 >= 4 for K >= 2  [2 terms, min coeff 1, constant 0]
+PASS  C085 step_buffers: K^2 >= K >= 2 (thm:s3-extraction applies with p=K <= w)  [3 terms, min coeff 1, constant 2]
+PASS  C085 W(K) = P of lem:s3-clean-columns at h = N
+PASS  C085 l_B = m(b+1)-1 of lem:s3-clean-columns at h = N, m = 2Q
+PASS  C086 step_actives: (w-1)^2+1 <= W(K) (restriction possible)  [11 terms, min coeff 256, constant 1144]
+PASS  C086 step_actives: l_A = b of lem:s3-column at h = w
+PASS  C086 step_actives: h = w >= 4  [5 terms, min coeff 1, constant 6]
+PASS  C084 step_partition: (q+1) buffers of l_B, q actives of l_A, 2q joints give C(K)
+PASS  fig_s3_scales: l_A = (w-1)^4 < (N-1)^4 (N > w)  [6 terms, min coeff 16, constant 25]
+PASS  fig_s3_scales: l_B = 2Q (N-1)^4 + (2Q-1): 2Q blocks of (N-1)^4 and 2Q-1 joints
+
+-- thm:stage3 / eq:s3-thresholds (lines 8072-8080, 9871-9877)
+PASS  C2 thm_stage3.degrees: deg w_3 = 20  [LC 6639980697856]
+PASS  C2 thm_stage3.degrees: deg l_3 = 58  [LC 39920780582181454779196617174426845184]
+PASS  C2 LC(w_3) = 256*11^10
+PASS  C2 LC(l_3) = 25165824*11^29
+PASS  C2 w_3, l_3 have integer coefficients
+PASS  C2 w_3, l_3 contain only even powers of k
+PASS  C2 thm_stage3.values: w_3(k) > 0 for all k >= 2  [21 terms, min coeff 6639980697856, constant 6406447462373017802]
+PASS  C2 thm_stage3.values: l_3(k) >= 2 for all k >= 2  [59 terms, min coeff 39920780582181454779196617174426845184, constant 9432541309002129993150552478387488571125711069620911322]
+PASS  C105 thm_stage3.step_params: l_3(k) = C(K)+1 >= K+1 for K = 11k^2, k >= 2  [59 terms, min coeff 39920780582181454779196617174426845184, constant 9432541309002129993150552478387488571125711069620911279]
+PASS  C105/C107 thm_stage3: K = 11k^2 >= 2q + k^2 + k with q = 4k^2 (k >= 2)  [3 terms, min coeff 2, constant 6]
+PASS  C105 thm_stage3: 11k^2 - (2q+k^2+k) = k(2k-1)
+PASS  C105 thm_stage3: K = 11k^2 >= 2  [3 terms, min coeff 11, constant 42]
+PASS  thm_stage3: w_3(2), l_3(2) are integers > 0 (values computed, sizes only)  [w_3(2) has 19 digits, l_3(2) has 55 digits]
+
+-- lem:close-grid (lines 9774-9868): q=4k^2, K >= 2q+k^2+k; K = 2q+k^2+k+e, e >= 0
+PASS  C097 step_monotone_returns: q = 4k^2 > (2k-1)^2 (Erdos-Szekeres with r=r'=2k)  [2 terms, min coeff 4, constant 6]
+PASS  C097: q >= 2k (enough rows on each side)  [3 terms, min coeff 4, constant 12]
+PASS  C097: q < K - q  [4 terms, min coeff 1, constant 5]
+PASS  C099 step_params: c_k = q + k^2 + k <= K - q  [1 terms, min coeff 1, constant 0]
+PASS  C099 step_params: y_{k-1} + k = k^2 + 3k
+PASS  C099 step_params: k^2 + 3k <= K  [4 terms, min coeff 1, constant 28]
+PASS  C100 step_staircases: all jump columns distinct, phases separated (k in [2,29])
+PASS  C102 step_crossing_paths: odd row ranges [c_i+1, c_i+k] avoid rows c_1..c_k (k in [2,29])
+
+RESULT: all checks PASS
