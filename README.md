@@ -8,8 +8,10 @@ The proofs assume 24 results from other papers and books, and nothing else. Only
 Lean statements say what the paper says.
 
 - **The paper:** [`paper/main.pdf`](paper/main.pdf) is the version validated here, and the validation
-  applies only to it. The versions on [arXiv](https://arxiv.org/abs/2611.34710) and in the
-  [main repository](https://github.com/victoitor/poly-directed-grid-theorem) may differ from it. The
+  applies only to it. It is the version tagged
+  [`lean-v1`](https://github.com/victoitor/poly-directed-grid-theorem/tree/lean-v1) in the main repository
+  of the paper, and the tag `lean-v1` of this repository marks the Lean proofs for it. The current version
+  in the main repository and the one on [arXiv](https://arxiv.org/abs/2611.34710) may differ from it. The
   arXiv version will only be updated after major changes to the text.
 - **The report:** [`report/report.pdf`](report/report.pdf) puts each Lean statement beside the paper's
   wording. GitHub may not display it because of its length (1283 pages), so download it instead.
